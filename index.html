@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Orçamento Preliminar - Estoque Braudock</title>
+<style>
+  :root { --primary: #1a365d; --accent: #2b6cb0; --bg: #f7fafc; --card: #ffffff; --border: #e2e8f0; --text: #2d3748; --muted: #718096; --success: #38a169; }
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 20px; line-height: 1.5; }
+  .container { max-width: 900px; margin: 0 auto; }
+  header { background: linear-gradient(135deg, var(--primary), var(--accent)); color: white; padding: 32px 28px; border-radius: 12px; margin-bottom: 24px; }
+  header h1 { margin: 0 0 8px; font-size: 1.8rem; }
+  header p { margin: 0; opacity: 0.9; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+  h2 { margin-top: 0; color: var(--primary); font-size: 1.3rem; }
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; }
+  th, td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--border); }
+  th { background: #edf2f7; font-weight: 600; }
+  .total-row { font-weight: bold; background: #f0fff4; }
+  .note { background: #fffbeb; border-left: 4px solid #d69e2e; padding: 14px 16px; border-radius: 0 8px 8px 0; margin: 16px 0; font-size: 0.95rem; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  footer { text-align: center; color: var(--muted); font-size: 0.85rem; margin-top: 32px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>Orçamento Preliminar — Prateleiras de Estoque</h1>
+    <p>Braudock Store · Espaços 1–4 · Preparado para compartilhamento com Emerson</p>
+    <p style="margin-top:8px;font-size:0.9rem;">Data de referência: 29/12/2026 · Preços sujeitos a alteração e estoque</p>
+  </header>
+
+  <div class="card">
+    <h2>1. Resumo das Quantidades</h2>
+    <table>
+      <tr><th>Item</th><th>Quantidade</th><th>Observação</th></tr>
+      <tr><td>Tábuas de pinus 3 m × 15 cm (≈ 2,5 cm espessura)</td><td>50</td><td>Referência inicial para módulos de 1,20 m</td></tr>
+      <tr><td>Mãos francesas reforçadas 35–40 cm</td><td>138</td><td>4 níveis, laterais, corredor livre</td></tr>
+      <tr><td>Buchas Fischer DuoPower 10 mm + parafusos</td><td>≈ 300</td><td>2 pontos por mão francesa + margem</td></tr>
+    </table>
+    <div class="note">Antes de fechar a compra: confirme a resistência da alvenaria (tijolo cerâmico), a carga real das mercadorias e o espaçamento final entre suportes. Materiais de chumbador químico ou pés apoiados no piso (para caixas muito pesadas) devem ser orçados separadamente se necessários.</div>
+  </div>
+
+  <div class="card">
+    <h2>2. Melhores preços encontrados (referência atual)</h2>
+    <table>
+      <tr><th>Item</th><th>Melhor faixa de preço</th><th>Onde / Observação</th></tr>
+      <tr><td>Tábua pinus 3 m × 15 cm</td><td>R$ 13,90 – 16,99</td><td>Babá Materiais (à vista), Capobiango, Carmo Sion, madeireiras locais</td></tr>
+      <tr><td>Mão francesa reforçada 35–40 cm</td><td>R$ 5 – 8 (em kit)</td><td>Mercado Livre — kits de 40+ unidades são mais baratos</td></tr>
+      <tr><td>DuoPower 10 mm + parafuso</td><td>R$ 0,80 – 1,20 / un</td><td>Mercado Livre — kits de 100 peças com frete grátis frequente</td></tr>
+    </table>
+    <p><strong>Total estimado (sem frete):</strong> R$ 1.800 – 2.300</p>
+    <div class="note">
+      <strong>Frete:</strong> Muitos anúncios no Mercado Livre têm frete grátis acima de R$ 19 ou para primeira compra. Madeira em volume (50 tábuas) tem frete calculado por CEP — na capital paulista costuma ser viável, especialmente com madeireiras locais ou Beija-Flor (frete grátis acima de R$ 1.300 em alguns casos).
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>3. Links dos lugares mais baratos</h2>
+    <ul>
+      <li><a href="https://www.capobiango.com.br/1101" target="_blank">Tábua pinus 3m × 15cm — Capobiango (≈ R$ 14,69)</a></li>
+      <li><a href="https://www.babamateriais.com.br/05925-tabua-de-pinus-15-cm---3-metros/p" target="_blank">Tábua pinus — Babá Materiais (R$ 13,90 à vista)</a></li>
+      <li><a href="https://lista.mercadolivre.com.br/mao-francesa-35cm-reforcada" target="_blank">Busca Mercado Livre — Mãos francesas 35 cm reforçadas</a></li>
+      <li><a href="https://lista.mercadolivre.com.br/bucha-fischer-duopower-10mm" target="_blank">Busca Mercado Livre — Buchas DuoPower 10 mm + parafuso</a></li>
+    </ul>
+    <p style="font-size:0.9rem;color:var(--muted);">Recomendado: priorize kits com frete grátis e vendedores com boa avaliação. Para madeira, confirme se é seca e reta.</p>
+  </div>
+
+  <div class="card">
+    <h2>4. Mensagem para solicitar desconto no atacado</h2>
+    <pre style="background:#f7fafc;padding:16px;border-radius:8px;white-space:pre-wrap;font-family:monospace;font-size:0.92rem;">Boa tarde! Estou montando um estoque comercial e gostaria de solicitar um orçamento com preço de atacado para:
+
+- 50 tábuas de pinus de 3 metros, 15 cm de largura e preferencialmente 2,5 cm de espessura, madeira seca e reta
+- 140 mãos francesas reforçadas de 35–40 cm
+- 300 conjuntos de bucha Fischer DuoPower 10 mm + parafuso compatível (ou equivalente de alta qualidade) para alvenaria de tijolo cerâmico
+
+Qual o melhor valor à vista no Pix, incluindo entrega na capital paulista?</pre>
+  </div>
+
+  <div class="card">
+    <h2>5. Observações importantes</h2>
+    <ul>
+      <li>Prioridade: madeira de pinus seca e reta; mãos francesas com barra diagonal e capacidade declarada pelo fabricante.</li>
+      <li>Fixação: preferir buchas de expansão dual (DuoPower ou similar) para tijolo furado.</li>
+      <li>Organização: caixas maiores e mais pesadas nos níveis inferiores; corredor central livre.</li>
+      <li>Este é um orçamento preliminar. Confirme medidas reais da alvenaria e carga antes de fechar grandes volumes.</li>
+    </ul>
+  </div>
+
+  <footer>
+    Documento gerado para uso interno · Braudock Store · Compartilhar com Emerson<br>
+    Preços e disponibilidade sujeitos a alteração. Sempre confirme com o fornecedor.
+  </footer>
+</div>
+</body>
+</html>
