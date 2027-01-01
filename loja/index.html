@@ -3,54 +3,73 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BRAUDOCK STORE — Entrega Express</title>
-<meta name="description" content="BRAUDOCK STORE: você não precisa até ver funcionando. Produtos com entrega express e calculadora de frete.">
+<title>BRAUDOCK STORE — Você não precisa até ver funcionando</title>
+<meta name="description" content="BRAUDOCK STORE Entrega Express: Game Stick, Câmera Lâmpada, Projetor e Lanterna com entrega rápida.">
 <style>
-:root{--bg:#070510;--panel:#120e24;--panel2:#1a1433;--ink:#f5f3ff;--muted:#a7a3c7;--orange:#ff7a18;--amber:#ffb300;--purple:#a855f7;--violet:#7c3aed;--green:#22ff88;--green2:#00c853;--radius:26px}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:radial-gradient(1000px 520px at 90% -10%,#7c3aed55,transparent 60%),radial-gradient(900px 500px at -10% 20%,#ff7a1833,transparent 60%),radial-gradient(800px 500px at 50% 110%,#00c85326,transparent 60%),var(--bg);min-height:100vh}
+:root{--bg:#070510;--panel:#120e24;--panel2:#1d1640;--ink:#f7f5ff;--muted:#ada8cc;--orange:#ff7a18;--amber:#ffb300;--pink:#e91e63;--purple:#a855f7;--violet:#7c3aed;--green:#22ff88;--green2:#00c853}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:radial-gradient(1000px 520px at 90% 30%,#7c3aed44,transparent 60%),radial-gradient(900px 500px at -10% 55%,#ff7a1826,transparent 60%),var(--bg);overflow-x:hidden}
 a{color:inherit}.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
-header{position:sticky;top:0;z-index:30;background:rgba(7,5,16,.82);backdrop-filter:blur(14px);border-bottom:1px solid #a855f733}
-.nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0}
-.logo{font-weight:1000;font-size:clamp(1.5rem,4.5vw,2.3rem);letter-spacing:1px;line-height:1;background:linear-gradient(92deg,#ffb300,#ff7a18 35%,#e879f9 70%,#22ff88);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 14px #a855f766)}
-.logo small{display:block;font-size:.68rem;letter-spacing:5px;color:var(--green);-webkit-text-fill-color:var(--green);margin-top:3px}
-.btn{display:inline-block;text-decoration:none;font-weight:900;padding:14px 24px;border-radius:999px;color:#07130b;background:linear-gradient(135deg,var(--green),var(--green2));box-shadow:0 0 24px #22ff8855,0 14px 30px #0008;transition:transform .15s,filter .15s}.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
-.btn.alt{color:#fff;background:linear-gradient(135deg,var(--orange),#e91e63 60%,var(--violet));box-shadow:0 0 26px #ff7a1855,0 14px 30px #0008}
-.hero{position:relative;overflow:hidden;padding:76px 0 70px;text-align:center}
-.hero:before{content:"";position:absolute;inset:-40% -10% auto;height:560px;background:conic-gradient(from 180deg at 50% 50%,transparent,#a855f733,#ff7a1833,transparent,#22ff8826,transparent);filter:blur(50px);pointer-events:none}
-.hero>*{position:relative}
-.pill{display:inline-block;padding:8px 16px;border:1px solid #22ff8866;border-radius:999px;color:var(--green);font-weight:900;letter-spacing:2px;font-size:.8rem;background:#22ff8814;box-shadow:0 0 20px #22ff8833 inset}
-.brand{font-size:clamp(3rem,11vw,7.5rem);font-weight:1000;line-height:.95;letter-spacing:1px;margin:22px 0 6px;background:linear-gradient(92deg,#fff 5%,#ffb300 30%,#ff7a18 48%,#e879f9 72%,#22ff88 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 34px #a855f766)}
-.hero h1{font-size:clamp(1.7rem,5vw,3.2rem);line-height:1.12;margin:10px auto 14px;max-width:880px}.hero h1 em{font-style:normal;color:var(--amber);text-shadow:0 0 24px #ffb30088}
-.hero p{color:var(--muted);font-size:clamp(1rem,2.6vw,1.3rem);max-width:720px;margin:0 auto}
-.hero .acoes{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:30px}
-.stats{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:40px}
-.stat{background:linear-gradient(160deg,#ffffff14,#ffffff05);border:1px solid #ffffff22;border-radius:18px;padding:16px 22px;min-width:150px}.stat b{display:block;font-size:1.55rem;color:#fff}.stat span{color:var(--muted);font-size:.85rem}
-section{padding:56px 0}h2{font-size:clamp(2rem,5.5vw,3.2rem);margin:0 0 8px;font-weight:1000}h2 .grad{background:linear-gradient(90deg,var(--orange),#e879f9,var(--green));-webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{color:var(--muted);margin:0 0 30px;font-size:1.05rem}
+header{position:fixed;inset:0 0 auto;z-index:50;background:linear-gradient(#070510e8,#07051099,transparent);backdrop-filter:blur(10px)}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0}
+.logo{font-weight:1000;font-size:clamp(1.35rem,4.5vw,2.2rem);letter-spacing:1px;line-height:1;background:linear-gradient(92deg,#ffb300,#ff7a18 35%,#e879f9 70%,#22ff88);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 14px #a855f766)}
+.logo small{display:block;font-size:.62rem;letter-spacing:5px;color:var(--green);-webkit-text-fill-color:var(--green);margin-top:3px}
+.btn{display:inline-block;border:0;cursor:pointer;text-decoration:none;text-align:center;font-weight:1000;padding:15px 26px;border-radius:999px;color:#07130b;background:linear-gradient(135deg,var(--green),var(--green2));box-shadow:0 0 26px #22ff8855,0 16px 34px #0009;transition:transform .15s,filter .15s;font-size:1rem}.btn:hover{transform:translateY(-2px) scale(1.02);filter:brightness(1.1)}
+.btn.alt{color:#fff;background:linear-gradient(135deg,var(--orange),var(--pink) 60%,var(--violet));box-shadow:0 0 30px #ff7a1866,0 16px 34px #0009}
+.btn.ghost{color:#fff;background:#ffffff14;border:1px solid #ffffff44;box-shadow:none;backdrop-filter:blur(8px)}
+.hero{min-height:100svh;display:flex;align-items:center;position:relative;padding:118px 0 72px;background:linear-gradient(100deg,#070510f2 22%,#07051099 55%,#7c3aed33),linear-gradient(transparent 55%,var(--bg)),url("https://lh3.googleusercontent.com/drive-storage/AJQWtBPOWcLPmKJAp4Ht8qBVUojdWAxQYKGSzXzMYs-hrqJbe2qhVowZCYzKcm9fcoRS_EjO2Ayz10LEQr2Nhvv5o-w-tFJ-Lvx75KyiO1bWC6rwxFInrA=s800") center/cover no-repeat}
+.pill{display:inline-block;padding:8px 16px;border:1px solid #22ff8877;border-radius:999px;color:var(--green);font-weight:1000;letter-spacing:2px;font-size:.78rem;background:#07130bcc;box-shadow:0 0 22px #22ff8844}
+.brand{font-size:clamp(2.9rem,11vw,7.6rem);font-weight:1000;line-height:.92;letter-spacing:1px;margin:20px 0 8px;background:linear-gradient(92deg,#fff 4%,#ffb300 30%,#ff7a18 48%,#e879f9 72%,#22ff88 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 8px 36px #000c)}
+.hero h1{font-size:clamp(1.9rem,5.6vw,3.6rem);line-height:1.08;margin:8px 0 14px;max-width:760px;text-shadow:0 4px 30px #000}.hero h1 em{font-style:normal;color:var(--amber);text-shadow:0 0 28px #ffb300aa}
+.hero p.lead{color:#e7e4ff;font-size:clamp(1.02rem,2.7vw,1.32rem);max-width:640px;line-height:1.5;text-shadow:0 2px 18px #000}
+.count{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:26px 0;padding:16px 20px;max-width:640px;border-radius:20px;background:#070510b8;border:1px solid #ffb30066;box-shadow:0 0 30px #ffb30033;backdrop-filter:blur(10px)}
+.count b{color:var(--amber);letter-spacing:1px}.relogio{font-size:2rem;font-weight:1000;font-variant-numeric:tabular-nums;color:#fff;text-shadow:0 0 20px #ffb30088}.count span{color:var(--muted)}
+.acoes{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px}
+.prova{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}.prova div{background:#070510b8;border:1px solid #ffffff2b;border-radius:16px;padding:13px 18px;backdrop-filter:blur(8px)}.prova b{display:block;font-size:1.3rem}.prova span{color:var(--muted);font-size:.82rem}
+.marquee{overflow:hidden;border-block:1px solid #a855f744;background:linear-gradient(90deg,#ff7a1822,#a855f722,#22ff8822);padding:13px 0;font-weight:900;white-space:nowrap}.marquee div{display:inline-block;animation:rola 26s linear infinite}@keyframes rola{to{transform:translateX(-50%)}}
+section{padding:64px 0}h2{font-size:clamp(2rem,5.8vw,3.4rem);margin:0 0 8px;font-weight:1000;line-height:1.05}h2 .grad{background:linear-gradient(90deg,var(--orange),#e879f9,var(--green));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);margin:0 0 30px;font-size:1.05rem;max-width:720px;line-height:1.5}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .7s ease,transform .7s ease}.reveal.on{opacity:1;transform:none}
+.carrossel{position:relative}.trilho{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px;scrollbar-width:none}.trilho::-webkit-scrollbar{display:none}
+.slide{flex:0 0 min(86vw,720px);scroll-snap-align:center;border-radius:28px;overflow:hidden;position:relative;height:min(62vw,440px);box-shadow:0 30px 70px #000b;border:1px solid #ffffff26}.slide img{width:100%;height:100%;object-fit:cover;display:block}
+.slide figcaption{position:absolute;inset:auto 0 0;padding:54px 24px 20px;background:linear-gradient(transparent,#070510f0);font-size:1.5rem;font-weight:1000}.slide figcaption small{display:block;color:var(--green);font-size:1rem;margin-top:4px}
+.setas{display:flex;gap:10px;justify-content:center}.setas button{width:52px;height:52px;border-radius:50%;border:1px solid #a855f766;background:var(--panel2);color:#fff;font-size:1.3rem;cursor:pointer}.setas button:hover{background:var(--violet)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:22px}
-.card{position:relative;border-radius:var(--radius);overflow:hidden;background:linear-gradient(170deg,var(--panel2),var(--panel));border:1px solid #ffffff1f;box-shadow:0 24px 50px #000a;transition:transform .18s,box-shadow .18s;display:flex;flex-direction:column}
-.card:hover{transform:translateY(-6px) scale(1.01);box-shadow:0 30px 60px #000c,0 0 34px #a855f744}
-.visual{height:285px;position:relative;overflow:hidden;background:linear-gradient(140deg,#2a1b52,#120e24)}
-.visual img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}.card:hover .visual img{transform:scale(1.07)}
-.visual:after{content:"";position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(transparent,#120e24e6);pointer-events:none}
-.tag{position:absolute;top:14px;left:14px;z-index:2;background:#000c;color:var(--green);border:1px solid #22ff8866;font-weight:900;font-size:.75rem;letter-spacing:1px;padding:6px 11px;border-radius:999px;backdrop-filter:blur(6px)}
-.corpo{padding:22px;display:flex;flex-direction:column;gap:9px;flex:1}
-.badges{display:flex;gap:8px;flex-wrap:wrap}.badge{font-size:.78rem;font-weight:800;padding:5px 10px;border-radius:999px;background:#a855f722;color:#e9d5ff;border:1px solid #a855f755}.badge.estrela{background:#ffb30022;color:#ffd54f;border-color:#ffb30066}.badge.vendidos{background:#22ff881c;color:var(--green);border-color:#22ff8855}
+.card{border-radius:26px;overflow:hidden;background:linear-gradient(170deg,var(--panel2),var(--panel));border:1px solid #ffffff1f;box-shadow:0 24px 50px #000a;transition:transform .18s,box-shadow .18s;display:flex;flex-direction:column}.card:hover{transform:translateY(-6px);box-shadow:0 32px 64px #000c,0 0 36px #a855f744}
+.visual{height:285px;position:relative;overflow:hidden}.visual img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}.card:hover .visual img{transform:scale(1.07)}
+.visual:after{content:"";position:absolute;inset:auto 0 0;height:42%;background:linear-gradient(transparent,#120e24e6)}
+.tag{position:absolute;top:14px;left:14px;z-index:2;background:#000c;color:var(--green);border:1px solid #22ff8866;font-weight:900;font-size:.74rem;letter-spacing:1px;padding:6px 11px;border-radius:999px}
+.corpo{padding:22px;display:flex;flex-direction:column;gap:9px;flex:1}.badges{display:flex;gap:8px;flex-wrap:wrap}.badge{font-size:.78rem;font-weight:800;padding:5px 10px;border-radius:999px}.badge.estrela{background:#ffb30022;color:#ffd54f;border:1px solid #ffb30066}.badge.vendidos{background:#22ff881c;color:var(--green);border:1px solid #22ff8855}
 .card h3{margin:2px 0 0;font-size:1.55rem;font-weight:1000}.card p{color:var(--muted);margin:0;flex:1;line-height:1.45}
 .preco{font-size:2.35rem;font-weight:1000;line-height:1;background:linear-gradient(90deg,#ffb300,#ff7a18,#e879f9);-webkit-background-clip:text;background-clip:text;color:transparent}.preco small{font-size:.85rem;color:var(--muted);-webkit-text-fill-color:var(--muted);font-weight:700}
-.choose{border:0;cursor:pointer;color:#fff;font-weight:1000;font-size:1.05rem;padding:15px;border-radius:16px;background:linear-gradient(135deg,var(--orange),#e91e63 60%,var(--violet));box-shadow:0 12px 26px #0008,0 0 20px #ff7a1844;transition:transform .15s,filter .15s}.choose:hover{transform:translateY(-2px);filter:brightness(1.12)}
-.calc{border-radius:30px;padding:30px;display:grid;grid-template-columns:1fr 1fr;gap:30px;background:linear-gradient(165deg,#1d1640,#0d0a1f);border:1px solid #a855f744;box-shadow:0 30px 70px #000b,0 0 44px #7c3aed33}
+.kit{padding:26px}.kit .fotos{display:grid;grid-template-columns:1fr 1fr;gap:8px;height:210px}.kit .fotos img{width:100%;height:100%;object-fit:cover;border-radius:16px}
+.kit h3{font-size:1.7rem;margin:18px 0 4px}.kit .para{color:var(--green);font-weight:900;letter-spacing:1px;font-size:.8rem}
+.depo{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:18px}.depo article{background:linear-gradient(165deg,#ffffff10,#ffffff05);border:1px solid #ffffff22;border-radius:22px;padding:24px}.depo .estrelas{color:var(--amber);font-size:1.15rem;letter-spacing:2px}.depo p{line-height:1.55;color:#e7e4ff}.depo b{color:var(--green)}
+.ba{position:relative;border-radius:28px;overflow:hidden;height:min(78vw,520px);box-shadow:0 30px 70px #000b;border:1px solid #ffffff2b;--pos:50%}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.ba .antes{filter:grayscale(1) brightness(.45) contrast(.85)}.ba .depois{clip-path:inset(0 0 0 var(--pos));filter:saturate(1.35) contrast(1.08)}
+.ba .linha{position:absolute;top:0;bottom:0;left:var(--pos);width:4px;background:#fff;box-shadow:0 0 22px #22ff88;transform:translateX(-2px);pointer-events:none}.ba .linha:after{content:"↔";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--green),var(--green2));color:#07130b;font-weight:1000;font-size:1.3rem;box-shadow:0 0 26px #22ff8888}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba .rotulo{position:absolute;top:16px;z-index:2;background:#000b;padding:7px 14px;border-radius:999px;font-weight:1000;letter-spacing:1px}.ba .r-antes{left:16px;color:#cbd5e1}.ba .r-depois{right:16px;color:var(--green)}
+.painel{border-radius:30px;padding:30px;background:linear-gradient(165deg,#1d1640,#0d0a1f);border:1px solid #a855f744;box-shadow:0 30px 70px #000b,0 0 44px #7c3aed33}
+.duo{display:grid;grid-template-columns:1.15fr .85fr;gap:30px}
+.item{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid #ffffff1c}.item img{width:64px;height:64px;object-fit:cover;border-radius:14px}.item .info{flex:1}.item small{color:var(--muted);display:block}
+.qtd{display:flex;align-items:center;gap:8px}.qtd button{width:34px;height:34px;border-radius:50%;border:1px solid #a855f766;background:#0a0718;color:#fff;font-size:1.1rem;cursor:pointer}
+.remover{background:none;border:0;color:#ff8a80;cursor:pointer;font-weight:800;padding:4px}
+.vazio{color:var(--muted);text-align:center;padding:34px 10px;font-size:1.05rem}
 label{font-weight:800;display:block;margin:18px 0 7px}label:first-child{margin-top:0}
-select,input[type=number]{width:100%;padding:15px;border:1.5px solid #a855f766;border-radius:14px;font-size:1.05rem;background:#0a0718;color:#fff;outline:none}select:focus,input:focus{border-color:var(--green);box-shadow:0 0 0 3px #22ff8833}
+input[type=number]{width:100%;padding:15px;border:1.5px solid #a855f766;border-radius:14px;font-size:1.05rem;background:#0a0718;color:#fff;outline:none}input:focus{border-color:var(--green);box-shadow:0 0 0 3px #22ff8833}
 .check{display:flex;align-items:center;gap:11px;font-weight:800;margin-top:20px;cursor:pointer}.check input{width:22px;height:22px;accent-color:var(--orange)}
-.result{border-radius:22px;padding:26px;background:radial-gradient(420px 220px at 100% 0,#22ff8826,transparent),#070510;border:1px solid #22ff8844}
-.result div{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:11px 0;border-bottom:1px solid #ffffff1c;font-size:1.05rem}
-.result .total{border:0;font-size:1.35rem;font-weight:1000}.result .total span:last-child{font-size:2.2rem;background:linear-gradient(90deg,var(--green),#a3e635);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 16px #22ff8866)}
-.note{color:var(--muted);font-size:.92rem}.result .btn{margin-top:16px;width:100%;text-align:center;font-size:1.1rem}
-table{width:100%;border-collapse:collapse;border-radius:18px;overflow:hidden;background:var(--panel);box-shadow:0 20px 44px #0009}th,td{padding:15px 18px;text-align:left;border-bottom:1px solid #ffffff14}th{background:linear-gradient(90deg,#ff7a1833,#a855f733,#22ff8826);letter-spacing:.5px}td:last-child{font-weight:800;color:#ffd54f}
-footer{border-top:1px solid #ffffff1a;color:var(--muted);padding:38px 0 96px;text-align:center}
-.whats{position:fixed;right:18px;bottom:18px;z-index:40;background:linear-gradient(135deg,var(--green),var(--green2));color:#07130b;font-weight:1000;text-decoration:none;padding:16px 22px;border-radius:999px;box-shadow:0 0 28px #22ff8866,0 16px 34px #000a}
-@media(max-width:760px){.calc{grid-template-columns:1fr;padding:22px}.hero{padding:52px 0 48px}.visual{height:260px}.nav .btn{padding:11px 16px}section{padding:42px 0}}
+.result{border-radius:22px;padding:24px;background:radial-gradient(420px 220px at 100% 0,#22ff8826,transparent),#070510;border:1px solid #22ff8844;margin-top:22px}
+.result div{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:10px 0;border-bottom:1px solid #ffffff1c}
+.result .total{border:0;font-weight:1000}.result .total span:last-child{font-size:2.15rem;background:linear-gradient(90deg,var(--green),#a3e635);-webkit-background-clip:text;background-clip:text;color:transparent}
+.note{color:var(--muted);font-size:.92rem}.result .btn{width:100%;margin-top:14px}
+table{width:100%;border-collapse:collapse;border-radius:18px;overflow:hidden;background:var(--panel)}th,td{padding:15px 18px;text-align:left;border-bottom:1px solid #ffffff14}th{background:linear-gradient(90deg,#ff7a1833,#a855f733,#22ff8826)}td:last-child{font-weight:800;color:#ffd54f}
+footer{border-top:1px solid #ffffff1a;color:var(--muted);padding:40px 0 110px;text-align:center}
+.stickybar{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;display:flex;gap:10px}.stickybar a,.stickybar button{flex:1;padding:16px 10px;border-radius:999px;font-weight:1000;text-decoration:none;text-align:center;border:0;cursor:pointer;font-size:1rem}
+.stickybar .whats{background:linear-gradient(135deg,var(--green),var(--green2));color:#07130b;box-shadow:0 0 28px #22ff8866,0 16px 34px #000a}
+.stickybar .carrinho{background:linear-gradient(135deg,var(--orange),var(--pink),var(--violet));color:#fff;box-shadow:0 16px 34px #000a}
+.toast{position:fixed;left:50%;bottom:92px;transform:translate(-50%,20px);z-index:70;background:#07130bee;color:var(--green);border:1px solid #22ff8877;font-weight:900;padding:13px 22px;border-radius:999px;opacity:0;pointer-events:none;transition:.3s;box-shadow:0 0 28px #22ff8855;max-width:92vw;text-align:center}.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:760px){.duo{grid-template-columns:1fr}.painel{padding:22px}section{padding:46px 0}.hero{padding-top:104px}.visual{height:260px}.nav .btn{padding:11px 15px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -59,41 +78,62 @@ footer{border-top:1px solid #ffffff1a;color:var(--muted);padding:38px 0 96px;tex
 <a class="btn" href="https://wa.me/55XXXXXXXXXXX" target="_blank" rel="noopener">💬 WhatsApp</a>
 </div></header>
 <div class="hero"><div class="wrap">
-<span class="pill">⚡ ENTREGA EXPRESS • DEMO</span>
+<span class="pill">⚡ OFERTA DE HOJE • ENTREGA EXPRESS</span>
 <div class="brand">BRAUDOCK<br>STORE</div>
 <h1>Você não precisa <em>até ver funcionando</em></h1>
-<p>Tecnologia que chega rápido na sua porta. Escolha o produto, calcule o frete pela distância e peça pelo WhatsApp — preço claro, sem surpresa no total.</p>
-<div class="acoes"><a class="btn alt" href="#produtos">🔥 Ver produtos</a><a class="btn" href="#frete">🧮 Calcular frete</a></div>
-<div class="stats">
-<div class="stat"><b>🚀 Express</b><span>entrega rápida</span></div>
-<div class="stat"><b>⭐ 4,9/5</b><span>avaliação média</span></div>
-<div class="stat"><b>+2.500</b><span>produtos vendidos</span></div>
-<div class="stat"><b>💬 WhatsApp</b><span>pedido direto</span></div>
+<p class="lead">Tecnologia de verdade, foto real do produto e entrega rápida na sua porta. Monte seu carrinho, calcule o frete e peça pelo WhatsApp.</p>
+<div class="count"><b>⏳ A oferta de hoje termina em</b><span class="relogio" id="relogio">--:--:--</span><span>aproveite antes da meia-noite</span></div>
+<div class="acoes"><a class="btn alt" href="#produtos">🔥 Ver produtos</a><a class="btn ghost" href="#kits">🎁 Kits por profissão</a></div>
+<div class="prova">
+<div><b>⭐ 4,9/5</b><span>1.922 avaliações</span></div>
+<div><b>+2.500</b><span>produtos vendidos</span></div>
+<div><b>🚀 Express</b><span>entrega no mesmo dia*</span></div>
+<div><b>💬 WhatsApp</b><span>atendimento direto</span></div>
 </div></div></div>
-<section id="produtos"><div class="wrap">
-<h2>Produtos <span class="grad">em destaque</span> 🔥</h2>
-<p class="sub">Toque em “Quero este” para calcular o frete e o total na hora.</p>
+<div class="marquee" aria-hidden="true"><div>⭐⭐⭐⭐⭐ “Chegou rapidinho!” &nbsp;•&nbsp; 🔥 +2.500 vendidos &nbsp;•&nbsp; 🚀 Entrega Express &nbsp;•&nbsp; 💬 Peça pelo WhatsApp &nbsp;•&nbsp; 🎮 Game Stick &nbsp;•&nbsp; 📽️ Projetor &nbsp;•&nbsp; ⭐⭐⭐⭐⭐ “Chegou rapidinho!” &nbsp;•&nbsp; 🔥 +2.500 vendidos &nbsp;•&nbsp; 🚀 Entrega Express &nbsp;•&nbsp; 💬 Peça pelo WhatsApp &nbsp;•&nbsp; 🎮 Game Stick &nbsp;•&nbsp; 📽️ Projetor &nbsp;•&nbsp;</div></div>
+<section class="reveal"><div class="wrap">
+<h2>Veja de perto <span class="grad">📸 fotos reais</span></h2><p class="sub">Arraste para o lado e confira cada produto como ele é de verdade.</p>
+<div class="carrossel"><div class="trilho" id="trilho"></div>
+<div class="setas"><button id="ant" aria-label="Foto anterior">‹</button><button id="prox" aria-label="Próxima foto">›</button></div></div>
+</div></section>
+<section id="produtos" class="reveal" style="padding-top:6px"><div class="wrap">
+<h2>Produtos <span class="grad">em destaque</span> 🔥</h2><p class="sub">Adicione ao carrinho e veja o total com frete na hora.</p>
 <div class="grid" id="grid"></div>
 </div></section>
-<section id="frete" style="padding-top:6px"><div class="wrap">
-<h2>Calculadora de <span class="grad">frete</span> 🧮</h2>
-<p class="sub">Informe a distância em km. Entrega urgente tem acréscimo de 30% sobre o frete.</p>
-<div class="calc">
+<section id="kits" class="reveal" style="padding-top:6px"><div class="wrap">
+<h2>Kits por <span class="grad">profissão</span> 🎁</h2><p class="sub">Combinações prontas para o seu dia a dia — um toque e o kit inteiro vai para o carrinho.</p>
+<div class="grid" id="kitsGrid"></div>
+</div></section>
+<section class="reveal" style="padding-top:6px"><div class="wrap">
+<h2>Antes e <span class="grad">depois</span> ✨</h2><p class="sub">Arraste o controle e veja a diferença que um Projetor BRAUDOCK faz na sua sala.</p>
+<div class="ba" id="ba">
+<img class="antes" src="https://lh3.googleusercontent.com/drive-storage/AJQWtBOyhmASeB_aROUgcNLoNnv1B5PgZB97xYcKCKyY2eJgAXxFtDWI-lSHMLrx5sAWkafAdXSiPFhVNHqfk4PiJZJNPGgBHyzZeMSa4i1Ap0DXSZJTGw=s800" alt="Antes: sala sem projetor" referrerpolicy="no-referrer">
+<img class="depois" src="https://lh3.googleusercontent.com/drive-storage/AJQWtBOyhmASeB_aROUgcNLoNnv1B5PgZB97xYcKCKyY2eJgAXxFtDWI-lSHMLrx5sAWkafAdXSiPFhVNHqfk4PiJZJNPGgBHyzZeMSa4i1Ap0DXSZJTGw=s800" alt="Depois: cinema em casa com projetor" referrerpolicy="no-referrer">
+<span class="rotulo r-antes">ANTES</span><span class="rotulo r-depois">DEPOIS ✨</span><div class="linha"></div>
+<input type="range" id="baRange" min="0" max="100" value="50" aria-label="Comparar antes e depois">
+</div></div></section>
+<section class="reveal" style="padding-top:6px"><div class="wrap">
+<h2>Quem comprou, <span class="grad">aprovou</span> ⭐</h2><p class="sub">Prova social de clientes da BRAUDOCK STORE.</p>
+<div class="depo">
+<article><div class="estrelas">★★★★★</div><p>“O Game Stick chegou no mesmo dia e já joguei com meu filho. Funcionando perfeito!”</p><b>— Carlos M.</b></article>
+<article><div class="estrelas">★★★★★</div><p>“Instalei a Câmera Lâmpada na loja em 5 minutos. Imagem ótima pelo celular.”</p><b>— Juliana R.</b></article>
+<article><div class="estrelas">★★★★★</div><p>“Projetor virou o cinema da família. Preço justo e entrega express de verdade.”</p><b>— Família Souza</b></article>
+</div></div></section>
+<section id="carrinho" class="reveal" style="padding-top:6px"><div class="wrap">
+<h2>Seu carrinho <span class="grad">+ frete</span> 🛒</h2><p class="sub">Adicione produtos, informe a distância em km e veja o total final. Urgente: +30% no frete.</p>
+<div class="painel duo">
+<div><h3 style="margin-top:0">🛒 Carrinho</h3><div id="itens"></div></div>
 <div>
-<label for="produto">Produto</label><select id="produto"></select>
-<label for="qtd">Quantidade</label><input id="qtd" type="number" min="1" step="1" value="1">
 <label for="km">Distância (km)</label><input id="km" type="number" min="0" step="0.1" value="3" placeholder="Ex.: 5">
 <label class="check"><input id="urgente" type="checkbox"> ⚡ Entrega urgente (+30% no frete)</label>
-</div>
 <div class="result" aria-live="polite">
-<div><span>Produto</span><strong id="rProduto">—</strong></div>
+<div><span>Subtotal</span><strong id="rSub">R$ 0,00</strong></div>
 <div><span>Frete</span><strong id="rFrete">—</strong></div>
-<div class="total"><span>Total</span><span id="rTotal">—</span></div>
+<div class="total"><span>Total</span><span id="rTotal">R$ 0,00</span></div>
 <p class="note" id="rNota"></p>
-<a class="btn" id="btnWhats" href="https://wa.me/55XXXXXXXXXXX" target="_blank" rel="noopener">💬 Pedir pelo WhatsApp</a>
-</div></div>
-<h2 style="margin-top:52px">Tabela de <span class="grad">frete</span></h2>
-<p class="sub">Valores por distância, antes do acréscimo de urgência.</p>
+<a class="btn" id="btnWhats" href="https://wa.me/55XXXXXXXXXXX" target="_blank" rel="noopener">💬 Finalizar pelo WhatsApp</a>
+</div></div></div>
+<h2 style="margin-top:52px">Tabela de <span class="grad">frete</span></h2><p class="sub">Valores por distância, antes do acréscimo de urgência.</p>
 <table><thead><tr><th>Distância</th><th>Frete</th></tr></thead><tbody>
 <tr><td>Até 3 km</td><td>R$ 12,00</td></tr>
 <tr><td>De 3 a 8 km</td><td>R$ 12,00 + R$ 2,00/km acima de 3 km</td></tr>
@@ -102,8 +142,12 @@ footer{border-top:1px solid #ffffff1a;color:var(--muted);padding:38px 0 96px;tex
 <tr><td>⚡ Urgente</td><td>+30% sobre o frete</td></tr>
 </tbody></table>
 </div></section>
-<footer><div class="wrap"><div class="logo" style="font-size:1.8rem">BRAUDOCK STORE</div><p>Entrega Express — página de demonstração. Preços, avaliações e frete sujeitos à confirmação no pedido.</p></div></footer>
-<a class="whats" href="https://wa.me/55XXXXXXXXXXX" target="_blank" rel="noopener">💬 WhatsApp</a>
+<footer><div class="wrap"><div class="logo" style="font-size:1.9rem">BRAUDOCK STORE</div><p>Entrega Express — página de demonstração. *Consulte disponibilidade. Preços, avaliações e frete sujeitos à confirmação no pedido.</p></div></footer>
+<div class="stickybar">
+<button class="carrinho" id="btnCarrinho">🛒 Carrinho (<span id="qtdCarrinho">0</span>)</button>
+<a class="whats" id="stickyWhats" href="https://wa.me/55XXXXXXXXXXX" target="_blank" rel="noopener">💬 WhatsApp</a>
+</div>
+<div class="toast" id="toast"></div>
 <script>
 const produtos=[
  {nome:"Game Stick",preco:123.41,img:"https://lh3.googleusercontent.com/drive-storage/AJQWtBPOWcLPmKJAp4Ht8qBVUojdWAxQYKGSzXzMYs-hrqJbe2qhVowZCYzKcm9fcoRS_EjO2Ayz10LEQr2Nhvv5o-w-tFJ-Lvx75KyiO1bWC6rwxFInrA=s800",tag:"MAIS VENDIDO",nota:"4,9",avaliacoes:"812",vendidos:"+1.200 vendidos",desc:"Videogame portátil para TV: plugue, jogue e divirta-se com milhares de clássicos."},
@@ -111,33 +155,55 @@ const produtos=[
  {nome:"Projetor",preco:170.91,img:"https://lh3.googleusercontent.com/drive-storage/AJQWtBOyhmASeB_aROUgcNLoNnv1B5PgZB97xYcKCKyY2eJgAXxFtDWI-lSHMLrx5sAWkafAdXSiPFhVNHqfk4PiJZJNPGgBHyzZeMSa4i1Ap0DXSZJTGw=s800",tag:"CINEMA EM CASA",nota:"4,9",avaliacoes:"389",vendidos:"+600 vendidos",desc:"Cinema em casa: projete filmes, séries e jogos em tela gigante."},
  {nome:"Lanterna",preco:29.90,img:"https://lh3.googleusercontent.com/drive-storage/AJQWtBNMeaiMjWC_TWOVrBQ7gpg-yIDtdEEptlrhk3URcicXiF_JUZYIkZq9MdIVz3Hc4FZGxlDbjHmab9I2yqdzjQm38VssByMBJ0XkofsgodpLiKt8ig=s800",tag:"OFERTA • SKU054",nota:"4,7",avaliacoes:"254",vendidos:"+500 vendidos",desc:"Lanterna potente e recarregável, pronta para qualquer emergência."}
 ];
+const kits=[
+ {nome:"Kit Mecânico",para:"🔧 PARA MECÂNICOS",itens:[3,1],desc:"Lanterna potente para enxergar cada detalhe + Câmera Lâmpada vigiando a oficina."},
+ {nome:"Kit Família",para:"👨‍👩‍👧 PARA A FAMÍLIA",itens:[0,2],desc:"Game Stick para jogar junto + Projetor para o cinema em casa de sexta à noite."},
+ {nome:"Kit Loja Segura",para:"🏪 PARA LOJISTAS",itens:[1,3],desc:"Câmera Lâmpada monitorando a loja + Lanterna para emergências e estoque."}
+];
 const brl=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
-const grid=document.getElementById("grid"),sel=document.getElementById("produto");
+const grid=document.getElementById("grid"),trilho=document.getElementById("trilho"),kitsGrid=document.getElementById("kitsGrid");
 produtos.forEach((p,i)=>{
- grid.innerHTML+=`<article class="card"><div class="visual"><span class="tag">${p.tag}</span><img src="${p.img}" alt="${p.nome}" loading="lazy" referrerpolicy="no-referrer"></div><div class="corpo"><div class="badges"><span class="badge estrela">⭐ ${p.nota} (${p.avaliacoes})</span><span class="badge vendidos">🔥 ${p.vendidos}</span></div><h3>${p.nome}</h3><p>${p.desc}</p><div class="preco">${brl(p.preco)} <small>à vista</small></div><button class="choose" onclick="escolher(${i})">🛒 Quero este</button></div></article>`;
- sel.innerHTML+=`<option value="${i}">${p.nome} — ${brl(p.preco)}</option>`;
+ trilho.innerHTML+=`<figure class="slide"><img src="${p.img}" alt="${p.nome}" loading="lazy" referrerpolicy="no-referrer"><figcaption>${p.nome}<small>${brl(p.preco)} • ⭐ ${p.nota} • ${p.vendidos}</small></figcaption></figure>`;
+ grid.innerHTML+=`<article class="card"><div class="visual"><span class="tag">${p.tag}</span><img src="${p.img}" alt="${p.nome}" loading="lazy" referrerpolicy="no-referrer"></div><div class="corpo"><div class="badges"><span class="badge estrela">⭐ ${p.nota} (${p.avaliacoes})</span><span class="badge vendidos">🔥 ${p.vendidos}</span></div><h3>${p.nome}</h3><p>${p.desc}</p><div class="preco">${brl(p.preco)} <small>à vista</small></div><button class="btn alt" onclick="adicionar(${i})">🛒 Adicionar ao carrinho</button></div></article>`;
 });
-function frete(km){
- if(!(km>=0))return null;
- if(km<=3)return 12;
- if(km<=8)return 12+(km-3)*2;
- if(km<=15)return 22+(km-8)*2.20;
- if(km<=25)return 37+(km-15)*2.50;
- return null;
-}
-function escolher(i){sel.value=i;calcular();document.getElementById("frete").scrollIntoView({behavior:"smooth"});}
-function calcular(){
- const p=produtos[sel.value],qtd=Math.max(1,parseInt(document.getElementById("qtd").value)||1);
- const km=parseFloat(document.getElementById("km").value),urg=document.getElementById("urgente").checked;
- let f=frete(km);const sub=p.preco*qtd;
- document.getElementById("rProduto").textContent=p.nome+" x "+qtd+" = "+brl(sub);
- if(f===null){document.getElementById("rFrete").textContent="consultar";document.getElementById("rTotal").textContent=brl(sub)+" + frete";document.getElementById("rNota").textContent="Acima de 25 km, consulte a entrega pelo WhatsApp.";}
+kits.forEach((k,ki)=>{
+ const total=k.itens.reduce((s,i)=>s+produtos[i].preco,0);
+ kitsGrid.innerHTML+=`<article class="card kit"><div class="para">${k.para}</div><h3>${k.nome}</h3><p>${k.desc}</p><div class="fotos">${k.itens.map(i=>`<img src="${produtos[i].img}" alt="${produtos[i].nome}" loading="lazy" referrerpolicy="no-referrer">`).join("")}</div><p>${k.itens.map(i=>produtos[i].nome).join(" + ")}</p><div class="preco">${brl(total)} <small>o kit</small></div><button class="btn alt" onclick="adicionarKit(${ki})">🎁 Adicionar kit</button></article>`;
+});
+let carrinho={};
+function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),2200);}
+function adicionar(i){carrinho[i]=(carrinho[i]||0)+1;render();toast("✅ "+produtos[i].nome+" no carrinho!");}
+function adicionarKit(ki){kits[ki].itens.forEach(i=>carrinho[i]=(carrinho[i]||0)+1);render();toast("🎁 "+kits[ki].nome+" adicionado!");document.getElementById("carrinho").scrollIntoView({behavior:"smooth"});}
+function mudar(i,d){carrinho[i]=(carrinho[i]||0)+d;if(carrinho[i]<=0)delete carrinho[i];render();}
+function remover(i){delete carrinho[i];render();toast("🗑️ "+produtos[i].nome+" removido.");}
+function frete(km){if(!(km>=0))return null;if(km<=3)return 12;if(km<=8)return 12+(km-3)*2;if(km<=15)return 22+(km-8)*2.20;if(km<=25)return 37+(km-15)*2.50;return null;}
+function render(){
+ const box=document.getElementById("itens"),ids=Object.keys(carrinho);
+ const qtdTotal=ids.reduce((s,i)=>s+carrinho[i],0),sub=ids.reduce((s,i)=>s+produtos[i].preco*carrinho[i],0);
+ document.getElementById("qtdCarrinho").textContent=qtdTotal;
+ box.innerHTML=ids.length?ids.map(i=>{const p=produtos[i];return `<div class="item"><img src="${p.img}" alt="${p.nome}" referrerpolicy="no-referrer"><div class="info"><strong>${p.nome}</strong><small>${brl(p.preco)} un. • ${brl(p.preco*carrinho[i])}</small><button class="remover" onclick="remover(${i})">remover</button></div><div class="qtd"><button onclick="mudar(${i},-1)" aria-label="Diminuir">−</button><strong>${carrinho[i]}</strong><button onclick="mudar(${i},1)" aria-label="Aumentar">+</button></div></div>`;}).join(""):"<div class=\"vazio\">🛒 Seu carrinho está vazio.<br>Adicione um produto ou kit acima!</div>";
+ const km=parseFloat(document.getElementById("km").value),urg=document.getElementById("urgente").checked;let f=frete(km);
+ document.getElementById("rSub").textContent=brl(sub);
+ if(!ids.length){document.getElementById("rFrete").textContent="—";document.getElementById("rTotal").textContent=brl(0);document.getElementById("rNota").textContent="Adicione itens para calcular o frete.";}
+ else if(f===null){document.getElementById("rFrete").textContent="consultar";document.getElementById("rTotal").textContent=brl(sub)+" + frete";document.getElementById("rNota").textContent="Acima de 25 km, consulte a entrega pelo WhatsApp.";}
  else{if(urg)f*=1.30;document.getElementById("rFrete").textContent=brl(f)+(urg?" (urgente +30%)":"");document.getElementById("rTotal").textContent=brl(sub+f);document.getElementById("rNota").textContent="Distância: "+km+" km.";}
- const msg=encodeURIComponent("Olá, BRAUDOCK STORE! Quero "+p.nome+" (x"+qtd+"). Frete: "+document.getElementById("rFrete").textContent+". Total: "+document.getElementById("rTotal").textContent+".");
+ const linhas=ids.map(i=>produtos[i].nome+" x"+carrinho[i]+" ("+brl(produtos[i].preco*carrinho[i])+")").join(", ");
+ const msg=encodeURIComponent("Olá, BRAUDOCK STORE! Quero: "+(linhas||"(carrinho vazio)")+". Subtotal: "+brl(sub)+". Frete: "+document.getElementById("rFrete").textContent+". Total: "+document.getElementById("rTotal").textContent+".");
  document.getElementById("btnWhats").href="https://wa.me/55XXXXXXXXXXX?text="+msg;
+ document.getElementById("stickyWhats").href="https://wa.me/55XXXXXXXXXXX?text="+msg;
 }
-["produto","qtd","km","urgente"].forEach(id=>document.getElementById(id).addEventListener("input",calcular));
-calcular();
+["km","urgente"].forEach(id=>document.getElementById(id).addEventListener("input",render));
+document.getElementById("btnCarrinho").onclick=()=>document.getElementById("carrinho").scrollIntoView({behavior:"smooth"});
+const passo=()=>trilho.querySelector(".slide").offsetWidth+18;
+document.getElementById("ant").onclick=()=>trilho.scrollBy({left:-passo(),behavior:"smooth"});
+document.getElementById("prox").onclick=()=>trilho.scrollBy({left:passo(),behavior:"smooth"});
+setInterval(()=>{if(document.hidden)return;const fim=trilho.scrollLeft+trilho.clientWidth>=trilho.scrollWidth-10;trilho.scrollTo({left:fim?0:trilho.scrollLeft+passo(),behavior:"smooth"});},4500);
+const ba=document.getElementById("ba");document.getElementById("baRange").addEventListener("input",e=>ba.style.setProperty("--pos",e.target.value+"%"));
+function tick(){const agora=new Date(),fim=new Date(agora);fim.setHours(23,59,59,999);let s=Math.max(0,Math.floor((fim-agora)/1000));const h=String(Math.floor(s/3600)).padStart(2,"0"),m=String(Math.floor(s%3600/60)).padStart(2,"0"),ss=String(s%60).padStart(2,"0");document.getElementById("relogio").textContent=h+":"+m+":"+ss;}
+tick();setInterval(tick,1000);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target);}}),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+render();
 </script>
 </body>
 </html>
