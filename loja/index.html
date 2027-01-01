@@ -203,4 +203,59 @@ document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
 render();
 </script>
 </body>
+ 
 </html>
+<!-- Auditoria fase 1: melhorias sem expandir catálogo -->
+<style id="auditoria-css">
+img{max-width:100%}body{padding-bottom:104px;overflow-x:hidden}
+.hero{min-height:auto;padding:118px 0 54px}.prova{margin:24px 0 8px}
+:focus-visible{outline:3px solid #ffd166!important;outline-offset:3px;border-radius:6px}
+button,input,select,summary{min-height:44px}.qtd button{width:44px;height:44px;font-size:20px;font-weight:700}.qtd span{font-size:17px;min-width:28px;text-align:center}
+#grid,#kitsGrid{min-width:0}.card{min-width:0;overflow-wrap:anywhere}.card img,.slide img{cursor:zoom-in}
+.busca{display:grid;grid-template-columns:1fr;gap:10px;margin:18px 0}.busca label{font-weight:700;display:block;margin-bottom:6px}.busca input,.busca select{width:100%;padding:12px;border-radius:12px;border:1px solid #888;font-size:16px;background:#fff;color:#111}
+.info-extra{font-size:14px;line-height:1.45;margin-top:10px;padding:0 22px 18px}.kit .info-extra{padding:0}.info-extra details{margin-top:8px}.info-extra summary{cursor:pointer;font-weight:700;padding:8px 0}
+.nota-auditoria{font-size:14px;line-height:1.5;opacity:.92;margin:12px 0}.politicas{max-width:1100px;margin:32px auto;padding:0 18px;line-height:1.55}.politicas details{border-top:1px solid rgba(128,128,128,.4);padding:6px 0}.politicas summary{cursor:pointer;font-weight:700;padding:10px 0}
+#pausaCarrossel{margin:10px 0;padding:10px 16px;border-radius:999px;font-weight:700;cursor:pointer}
+dialog#lightbox{border:0;border-radius:16px;padding:14px;max-width:min(94vw,900px);background:#111;color:#fff}dialog#lightbox::backdrop{background:rgba(0,0,0,.82)}dialog#lightbox img{width:100%;max-height:78vh;object-fit:contain}dialog#lightbox button{float:right;padding:10px 16px;border-radius:999px;font-weight:700;cursor:pointer}
+@media(max-width:640px){.hero{padding:104px 0 40px}.hero h1{font-size:32px!important;line-height:1.1!important}.brand{font-size:44px!important}body{padding-bottom:118px}.grid{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:641px){.busca{grid-template-columns:2fr 1fr;align-items:end}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.reveal{opacity:1!important;transform:none!important}}
+</style>
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+<script id="auditoria-js">
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const norm=s=>(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+if(!document.querySelector('link[rel=canonical]')){const l=document.createElement('link');l.rel='canonical';l.href='https://braudock.github.io/orcamento-estoque-braudock/loja/';document.head.appendChild(l);}
+const ld=document.createElement('script');ld.type='application/ld+json';ld.textContent=JSON.stringify({'@context':'https://schema.org','@type':'Store',name:'BRAUDOCK STORE',url:'https://braudock.github.io/orcamento-estoque-braudock/loja/',description:'Loja fase 1 com 4 produtos. Disponibilidade sujeita à confirmação no WhatsApp.',makesOffer:produtos.map(p=>({'@type':'Offer',priceCurrency:'BRL',price:p.preco,itemOffered:{'@type':'Product',name:p.nome}}))});document.head.appendChild(ld);
+const km=$('#km');
+if(km){km.value='';km.placeholder='Ex.: 5';km.setAttribute('inputmode','decimal');km.setAttribute('aria-label','Distância em quilômetros');const aviso=document.createElement('p');aviso.className='nota-auditoria';aviso.id='avisoKm';aviso.setAttribute('aria-live','polite');km.insertAdjacentElement('afterend',aviso);const upd=()=>{const v=parseFloat(km.value);aviso.textContent=(isFinite(v)&&v>25)?'Acima de 25 km: frete e prazo a consultar. Informe a distância e se é urgente na solicitação pelo WhatsApp.':'';};km.addEventListener('input',upd);km.dispatchEvent(new Event('input',{bubbles:true}));}
+const cats=['Games','Segurança','Cinema','Iluminação'];const skus=['confirmar no WhatsApp','confirmar no WhatsApp','confirmar no WhatsApp','054'];
+const grid=$('#grid');
+if(grid){const wrap=document.createElement('div');wrap.className='busca';wrap.innerHTML='<div><label for="buscaProd">Buscar produto</label><input id="buscaProd" type="search" placeholder="Ex.: projetor, câmera, lanterna" autocomplete="off"></div><div><label for="filtroCat">Categoria</label><select id="filtroCat"><option value="">Todas as categorias</option>'+[...new Set(cats)].map(c=>'<option>'+c+'</option>').join('')+'</select></div><p id="resultadoBusca" class="nota-auditoria" aria-live="polite"></p>';grid.insertAdjacentElement('beforebegin',wrap);
+const cards=$$('#grid .card');cards.forEach((card,i)=>{card.dataset.cat=cats[i]||'';card.dataset.nome=norm(card.textContent+' '+cats[i]);const info=document.createElement('div');info.className='info-extra';info.innerHTML='<p><strong>Categoria:</strong> '+cats[i]+' · <strong>SKU:</strong> '+skus[i]+'</p><p>Disponibilidade sujeita à confirmação no WhatsApp.</p><details><summary>Especificações, garantia e acessórios</summary><p>Confirmar especificações, garantia, acessórios inclusos e compatibilidade no WhatsApp antes de fechar a compra. Não presumimos itens não confirmados nesta página.</p></details>';card.appendChild(info);});
+const filtrar=()=>{const q=norm($('#buscaProd').value),c=$('#filtroCat').value;let n=0;cards.forEach(card=>{const ok=(!q||card.dataset.nome.includes(q))&&(!c||card.dataset.cat===c);card.style.display=ok?'':'none';if(ok)n++;});$('#resultadoBusca').textContent=n?n+' produto(s) encontrado(s).':'Nenhum produto encontrado. Limpe a busca ou escolha outra categoria.';};
+$('#buscaProd').addEventListener('input',filtrar);$('#filtroCat').addEventListener('change',filtrar);filtrar();}
+$$('#kitsGrid .card').forEach((card,i)=>{const d=document.createElement('div');d.className='info-extra';d.innerHTML='<p><strong>Kit identificado:</strong> '+(kits[i]?kits[i].nome:'Kit')+' (composição acima, 10% OFF já aplicado no preço do kit).</p><p>Disponibilidade dos itens sujeita à confirmação no WhatsApp.</p>';card.appendChild(d);});
+const ba=$('#ba');if(ba){const p=document.createElement('p');p.className='nota-auditoria';p.textContent='Imagem ilustrativa de demonstração. O resultado pode variar conforme ambiente, instalação e uso; não é garantia de resultado.';(ba.closest('section')||ba).appendChild(p);}
+const pol=document.createElement('section');pol.className='politicas';pol.id='politicas';pol.setAttribute('aria-label','Políticas da loja');pol.innerHTML='<h2>Políticas e informações</h2><details><summary>Compra e confirmação</summary><p>Esta página envia uma solicitação pelo WhatsApp. A compra só é confirmada após retorno da loja confirmando disponibilidade, preço final, frete, prazo e forma de pagamento.</p></details><details><summary>Entrega e frete</summary><p>Valores de frete exibidos são estimativas pela distância informada. Acima de 25 km, frete e prazo são consultados no WhatsApp.</p></details><details><summary>Troca, devolução e garantia</summary><p>Troca, devolução e garantia seguem a legislação aplicável e as condições confirmadas no atendimento. Confirme prazo e cobertura de garantia de cada produto no WhatsApp antes da compra.</p></details><details><summary>Privacidade</summary><p>Os dados enviados na solicitação são usados apenas para atendimento do pedido pelo WhatsApp.</p></details>';const foot=$('footer');if(foot)foot.insertAdjacentElement('beforebegin',pol);else document.body.appendChild(pol);
+const dlg=document.createElement('dialog');dlg.id='lightbox';dlg.setAttribute('aria-label','Foto ampliada');dlg.innerHTML='<button type="button" id="fecharFoto">Fechar</button><img alt=""><p id="legendaFoto"></p>';document.body.appendChild(dlg);
+const abrirFoto=img=>{dlg.querySelector('img').src=img.src;dlg.querySelector('img').alt=img.alt||'Foto do produto';dlg.querySelector('#legendaFoto').textContent=img.alt||'';if(dlg.showModal)dlg.showModal();dlg.querySelector('#fecharFoto').focus();};
+dlg.querySelector('#fecharFoto').onclick=()=>dlg.close();dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
+$$('#grid img,#kitsGrid img,#trilho img').forEach(img=>{img.tabIndex=0;img.setAttribute('role','button');img.setAttribute('aria-label','Ampliar foto: '+(img.alt||'produto'));img.addEventListener('click',()=>abrirFoto(img));img.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();abrirFoto(img);}});});
+const trilhoEl=$('#trilho');
+if(trilhoEl){let pausado=matchMedia('(prefers-reduced-motion: reduce)').matches,manual=pausado;const orig=trilhoEl.scrollTo.bind(trilhoEl);trilhoEl.scrollTo=function(){if(!pausado)return orig.apply(null,arguments);};const btn=document.createElement('button');btn.type='button';btn.id='pausaCarrossel';const rotulo=()=>{btn.textContent=pausado?'Retomar carrossel':'Pausar carrossel';btn.setAttribute('aria-pressed',String(pausado));};btn.onclick=()=>{pausado=!pausado;manual=pausado;rotulo();};trilhoEl.insertAdjacentElement('beforebegin',btn);rotulo();trilhoEl.addEventListener('pointerenter',()=>{pausado=true;rotulo();});trilhoEl.addEventListener('pointerleave',()=>{pausado=manual;rotulo();});trilhoEl.addEventListener('focusin',()=>{pausado=true;rotulo();});trilhoEl.addEventListener('focusout',()=>{pausado=manual;rotulo();});}
+[['#ant','Foto anterior'],['#prox','Próxima foto'],['#btnCarrinho','Ir para o carrinho']].forEach(([s,t])=>{const e=$(s);if(e)e.setAttribute('aria-label',t);});
+const toastEl=$('#toast');if(toastEl){toastEl.setAttribute('role','status');toastEl.setAttribute('aria-live','polite');}
+if(!('IntersectionObserver' in window))$$('.reveal').forEach(e=>e.classList.add('on'));
+const LIM=10,msgLim=()=>toast('Limite de '+LIM+' por item nesta solicitação. Para mais, confirme no WhatsApp.');
+const _add=adicionar;adicionar=function(i){if((carrinho[i]||0)>=LIM)return msgLim();_add(i);};
+const _addKit=adicionarKit;adicionarKit=function(ki){if((carrinho['k'+ki]||0)>=LIM)return msgLim();_addKit(ki);};
+const _mudar=mudar;mudar=function(i,d){if(d>0&&(carrinho[i]||0)>=LIM)return msgLim();_mudar(i,d);};
+let num=sessionStorage.getItem('braudock-solicitacao');if(!num){const d=new Date();num='BRD-'+d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'-'+Math.random().toString(36).slice(2,6).toUpperCase();sessionStorage.setItem('braudock-solicitacao',num);}
+const btnW=$('#btnWhats');
+if(btnW){const p=document.createElement('p');p.className='nota-auditoria';p.id='numSolicitacao';p.textContent='Número da solicitação: '+num+'. Envio pelo WhatsApp sujeito à confirmação de disponibilidade, frete e prazo.';btnW.insertAdjacentElement('beforebegin',p);}
+const ajustarMsg=a=>{if(!a||a.getAttribute('aria-disabled')==='true')return;try{const u=new URL(a.href);let t=u.searchParams.get('text')||'';t=t.replace('Quero fazer um pedido:','Quero enviar uma solicitação de compra:');if(!t.includes(num)){const v=km?parseFloat(km.value):NaN;const extra=['','Número da solicitação: '+num,'Solicitação sujeita à confirmação de disponibilidade, preço final, frete e prazo.'];if(isFinite(v)&&v>25)extra.push('Distância acima de 25 km ('+v+' km): frete e prazo a consultar. Urgência: '+(($('#urgente')||{}).checked?'sim':'não')+'.');t+=extra.join('\n');}u.searchParams.set('text',t);a.href=u.toString();}catch(e){}};
+[btnW,$('#stickyWhats')].forEach(a=>{if(a)a.addEventListener('click',()=>ajustarMsg(a));});
+})();
+</script>
