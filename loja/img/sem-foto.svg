@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1A1033"/>
+      <stop offset="100%" stop-color="#0B0718"/>
+    </linearGradient>
+    <linearGradient id="ac" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FF7A00"/>
+      <stop offset="100%" stop-color="#7C3AED"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="480" fill="url(#bg)"/>
+  <rect x="44" y="44" width="392" height="392" rx="28" fill="none" stroke="#FFFFFF22" stroke-width="2" stroke-dasharray="10 8"/>
+  <circle cx="240" cy="200" r="52" fill="none" stroke="url(#ac)" stroke-width="6"/>
+  <path d="M214 200l18-20 14 16 10-11 16 15" fill="none" stroke="#FF9A2E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="240" y="294" text-anchor="middle" font-family="system-ui,Arial,sans-serif" font-weight="800" font-size="24" fill="#FFFFFF">BRAUDOCK STORE</text>
+  <text x="240" y="328" text-anchor="middle" font-family="system-ui,Arial,sans-serif" font-weight="600" font-size="18" fill="#C2BDD6">Foto sob consulta</text>
+</svg>
