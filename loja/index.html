@@ -30,15 +30,10 @@ section{padding:56px 0}h2{font-size:clamp(2rem,5.5vw,3.2rem);margin:0 0 8px;font
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:22px}
 .card{position:relative;border-radius:var(--radius);overflow:hidden;background:linear-gradient(170deg,var(--panel2),var(--panel));border:1px solid #ffffff1f;box-shadow:0 24px 50px #000a;transition:transform .18s,box-shadow .18s;display:flex;flex-direction:column}
 .card:hover{transform:translateY(-6px) scale(1.01);box-shadow:0 30px 60px #000c,0 0 34px #a855f744}
-.visual{height:230px;display:grid;place-items:center;position:relative;overflow:hidden}
-.visual:before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:#ffffff2b;filter:blur(6px)}
-.visual .emoji{font-size:8.5rem;line-height:1;position:relative;filter:drop-shadow(0 22px 26px #0009);animation:flutua 3.2s ease-in-out infinite}
-@keyframes flutua{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-14px) rotate(3deg)}}
-.v0{background:linear-gradient(140deg,#ff7a18,#e91e63 55%,#7c3aed)}
-.v1{background:linear-gradient(140deg,#ffb300,#ff7a18 50%,#a855f7)}
-.v2{background:linear-gradient(140deg,#7c3aed,#2563eb 55%,#22ff88)}
-.v3{background:linear-gradient(140deg,#00c853,#009688 50%,#ffb300)}
-.tag{position:absolute;top:14px;left:14px;z-index:2;background:#000a;color:var(--green);border:1px solid #22ff8866;font-weight:900;font-size:.75rem;letter-spacing:1px;padding:6px 11px;border-radius:999px}
+.visual{height:285px;position:relative;overflow:hidden;background:linear-gradient(140deg,#2a1b52,#120e24)}
+.visual img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}.card:hover .visual img{transform:scale(1.07)}
+.visual:after{content:"";position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(transparent,#120e24e6);pointer-events:none}
+.tag{position:absolute;top:14px;left:14px;z-index:2;background:#000c;color:var(--green);border:1px solid #22ff8866;font-weight:900;font-size:.75rem;letter-spacing:1px;padding:6px 11px;border-radius:999px;backdrop-filter:blur(6px)}
 .corpo{padding:22px;display:flex;flex-direction:column;gap:9px;flex:1}
 .badges{display:flex;gap:8px;flex-wrap:wrap}.badge{font-size:.78rem;font-weight:800;padding:5px 10px;border-radius:999px;background:#a855f722;color:#e9d5ff;border:1px solid #a855f755}.badge.estrela{background:#ffb30022;color:#ffd54f;border-color:#ffb30066}.badge.vendidos{background:#22ff881c;color:var(--green);border-color:#22ff8855}
 .card h3{margin:2px 0 0;font-size:1.55rem;font-weight:1000}.card p{color:var(--muted);margin:0;flex:1;line-height:1.45}
@@ -55,7 +50,7 @@ select,input[type=number]{width:100%;padding:15px;border:1.5px solid #a855f766;b
 table{width:100%;border-collapse:collapse;border-radius:18px;overflow:hidden;background:var(--panel);box-shadow:0 20px 44px #0009}th,td{padding:15px 18px;text-align:left;border-bottom:1px solid #ffffff14}th{background:linear-gradient(90deg,#ff7a1833,#a855f733,#22ff8826);letter-spacing:.5px}td:last-child{font-weight:800;color:#ffd54f}
 footer{border-top:1px solid #ffffff1a;color:var(--muted);padding:38px 0 96px;text-align:center}
 .whats{position:fixed;right:18px;bottom:18px;z-index:40;background:linear-gradient(135deg,var(--green),var(--green2));color:#07130b;font-weight:1000;text-decoration:none;padding:16px 22px;border-radius:999px;box-shadow:0 0 28px #22ff8866,0 16px 34px #000a}
-@media(max-width:760px){.calc{grid-template-columns:1fr;padding:22px}.hero{padding:52px 0 48px}.visual{height:205px}.visual .emoji{font-size:7.2rem}.nav .btn{padding:11px 16px}section{padding:42px 0}}
+@media(max-width:760px){.calc{grid-template-columns:1fr;padding:22px}.hero{padding:52px 0 48px}.visual{height:260px}.nav .btn{padding:11px 16px}section{padding:42px 0}}
 </style>
 </head>
 <body>
@@ -111,15 +106,15 @@ footer{border-top:1px solid #ffffff1a;color:var(--muted);padding:38px 0 96px;tex
 <a class="whats" href="https://wa.me/55XXXXXXXXXXX" target="_blank" rel="noopener">💬 WhatsApp</a>
 <script>
 const produtos=[
- {nome:"Game Stick",preco:123.41,icone:"🎮",tag:"MAIS VENDIDO",nota:"4,9",avaliacoes:"812",vendidos:"+1.200 vendidos",desc:"Videogame portátil para TV: plugue, jogue e divirta-se com milhares de clássicos."},
- {nome:"Câmera Lâmpada",preco:49.90,icone:"💡",tag:"SEGURANÇA",nota:"4,8",avaliacoes:"467",vendidos:"+800 vendidos",desc:"Câmera de segurança no formato de lâmpada: rosqueou, conectou, protegeu."},
- {nome:"Projetor",preco:170.91,icone:"📽️",tag:"CINEMA EM CASA",nota:"4,9",avaliacoes:"389",vendidos:"+600 vendidos",desc:"Cinema em casa: projete filmes, séries e jogos em tela gigante."},
- {nome:"Lanterna",preco:29.90,icone:"🔦",tag:"OFERTA",nota:"4,7",avaliacoes:"254",vendidos:"+500 vendidos",desc:"Lanterna potente e recarregável, pronta para qualquer emergência."}
+ {nome:"Game Stick",preco:123.41,img:"https://lh3.googleusercontent.com/drive-storage/AJQWtBPOWcLPmKJAp4Ht8qBVUojdWAxQYKGSzXzMYs-hrqJbe2qhVowZCYzKcm9fcoRS_EjO2Ayz10LEQr2Nhvv5o-w-tFJ-Lvx75KyiO1bWC6rwxFInrA=s800",tag:"MAIS VENDIDO",nota:"4,9",avaliacoes:"812",vendidos:"+1.200 vendidos",desc:"Videogame portátil para TV: plugue, jogue e divirta-se com milhares de clássicos."},
+ {nome:"Câmera Lâmpada",preco:49.90,img:"https://lh3.googleusercontent.com/drive-storage/AJQWtBNJ7IS-0vPvTOIoB8jumktU1WGDbx2hu1rpWcphZJfAZm78nej2kpaQlB6b7IIGCN-V8dPZvKTQ_77_Za7VfhIT28Q3x-I2kP9G8V6bCLk63hXTow=s800",tag:"SEGURANÇA",nota:"4,8",avaliacoes:"467",vendidos:"+800 vendidos",desc:"Câmera de segurança no formato de lâmpada: rosqueou, conectou, protegeu."},
+ {nome:"Projetor",preco:170.91,img:"https://lh3.googleusercontent.com/drive-storage/AJQWtBOyhmASeB_aROUgcNLoNnv1B5PgZB97xYcKCKyY2eJgAXxFtDWI-lSHMLrx5sAWkafAdXSiPFhVNHqfk4PiJZJNPGgBHyzZeMSa4i1Ap0DXSZJTGw=s800",tag:"CINEMA EM CASA",nota:"4,9",avaliacoes:"389",vendidos:"+600 vendidos",desc:"Cinema em casa: projete filmes, séries e jogos em tela gigante."},
+ {nome:"Lanterna",preco:29.90,img:"https://lh3.googleusercontent.com/drive-storage/AJQWtBNMeaiMjWC_TWOVrBQ7gpg-yIDtdEEptlrhk3URcicXiF_JUZYIkZq9MdIVz3Hc4FZGxlDbjHmab9I2yqdzjQm38VssByMBJ0XkofsgodpLiKt8ig=s800",tag:"OFERTA • SKU054",nota:"4,7",avaliacoes:"254",vendidos:"+500 vendidos",desc:"Lanterna potente e recarregável, pronta para qualquer emergência."}
 ];
 const brl=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 const grid=document.getElementById("grid"),sel=document.getElementById("produto");
 produtos.forEach((p,i)=>{
- grid.innerHTML+=`<article class="card"><div class="visual v${i}"><span class="tag">${p.tag}</span><span class="emoji">${p.icone}</span></div><div class="corpo"><div class="badges"><span class="badge estrela">⭐ ${p.nota} (${p.avaliacoes})</span><span class="badge vendidos">🔥 ${p.vendidos}</span></div><h3>${p.nome}</h3><p>${p.desc}</p><div class="preco">${brl(p.preco)} <small>à vista</small></div><button class="choose" onclick="escolher(${i})">🛒 Quero este</button></div></article>`;
+ grid.innerHTML+=`<article class="card"><div class="visual"><span class="tag">${p.tag}</span><img src="${p.img}" alt="${p.nome}" loading="lazy" referrerpolicy="no-referrer"></div><div class="corpo"><div class="badges"><span class="badge estrela">⭐ ${p.nota} (${p.avaliacoes})</span><span class="badge vendidos">🔥 ${p.vendidos}</span></div><h3>${p.nome}</h3><p>${p.desc}</p><div class="preco">${brl(p.preco)} <small>à vista</small></div><button class="choose" onclick="escolher(${i})">🛒 Quero este</button></div></article>`;
  sel.innerHTML+=`<option value="${i}">${p.nome} — ${brl(p.preco)}</option>`;
 });
 function frete(km){
