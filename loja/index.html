@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BRAUDOCK STORE — Você não precisa até ver funcionando</title>
-  <meta name="description" content="BRAUDOCK STORE Entrega Express: Game Stick, Câmera Lâmpada, Projetor e Lanterna 35 LEDs com fotos reais, cálculo de frete por km e solicitação pelo WhatsApp.">
+  <title>BRAUDOCK STORE — Catálogo Completo Entrega Express</title>
+  <meta name="description" content="BRAUDOCK STORE: catálogo completo com 154 produtos únicos do estoque (45 com preço definido e itens sob consulta), fotos reais, kits com 10% OFF, cálculo de frete por km e solicitação pelo WhatsApp.">
   <meta name="theme-color" content="#05060A">
   <link rel="canonical" href="https://braudock.github.io/orcamento-estoque-braudock/loja/">
   <link rel="icon" type="image/svg+xml" href="./img/favicon.svg">
@@ -12,20 +12,21 @@
   <meta property="og:locale" content="pt_BR">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="BRAUDOCK STORE">
-  <meta property="og:title" content="BRAUDOCK STORE — Você não precisa até ver funcionando">
-  <meta property="og:description" content="Game Stick, Câmera Lâmpada, Projetor e Lanterna 35 LEDs. Monte seu carrinho, estime o frete e envie sua solicitação pelo WhatsApp.">
+  <meta property="og:title" content="BRAUDOCK STORE — Catálogo Completo">
+  <meta property="og:description" content="Explore todos os produtos do catálogo Braudock Store com fotos reais, filtros por categoria, cálculo de frete e solicitação pelo WhatsApp.">
   <meta property="og:url" content="https://braudock.github.io/orcamento-estoque-braudock/loja/">
   <meta property="og:image" content="https://braudock.github.io/orcamento-estoque-braudock/loja/img/og-braudock.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="BRAUDOCK STORE — Game Stick, Câmera Lâmpada, Projetor e Lanterna 35 LEDs">
+  <meta property="og:image:alt" content="BRAUDOCK STORE — Catálogo completo Entrega Express">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="BRAUDOCK STORE — Você não precisa até ver funcionando">
-  <meta name="twitter:description" content="Game Stick, Câmera Lâmpada, Projetor e Lanterna 35 LEDs com entrega express.">
+  <meta name="twitter:title" content="BRAUDOCK STORE — Catálogo Completo">
+  <meta name="twitter:description" content="Catálogo completo com fotos reais, busca por categoria/SKU, frete estimado e pedido pelo WhatsApp.">
   <meta name="twitter:image" content="https://braudock.github.io/orcamento-estoque-braudock/loja/img/og-braudock.jpg">
 
   <link rel="preload" as="image" href="./img/hero-bg.webp" fetchpriority="high">
+  <link rel="preload" as="fetch" href="./produtos.json" crossorigin>
 
   <script type="application/ld+json">
   {
@@ -34,26 +35,29 @@
     "name": "BRAUDOCK STORE",
     "url": "https://braudock.github.io/orcamento-estoque-braudock/loja/",
     "image": "https://braudock.github.io/orcamento-estoque-braudock/loja/img/og-braudock.jpg",
-    "description": "Loja fase 1 com 4 produtos. Disponibilidade, prazo e frete sujeitos à confirmação no WhatsApp.",
+    "description": "Catálogo completo Braudock Store consolidado do Google Drive (154 produtos únicos de 190 pastas SKU). Disponibilidade, preços sob consulta, frete e prazo sujeitos à confirmação no WhatsApp.",
     "telephone": "+55-11-99743-7637",
     "makesOffer": [
       {
         "@type": "Offer",
         "priceCurrency": "BRL",
         "price": 123.41,
+        "sku": "SKU003",
         "itemOffered": { "@type": "Product", "name": "Game Stick", "category": "Games", "image": "https://braudock.github.io/orcamento-estoque-braudock/loja/img/game-stick.webp" }
       },
       {
         "@type": "Offer",
         "priceCurrency": "BRL",
         "price": 49.90,
+        "sku": "SKU006",
         "itemOffered": { "@type": "Product", "name": "Câmera Lâmpada", "category": "Segurança", "image": "https://braudock.github.io/orcamento-estoque-braudock/loja/img/camera-lampada.webp" }
       },
       {
         "@type": "Offer",
         "priceCurrency": "BRL",
         "price": 170.91,
-        "itemOffered": { "@type": "Product", "name": "Projetor", "category": "Cinema", "image": "https://braudock.github.io/orcamento-estoque-braudock/loja/img/projetor.webp" }
+        "sku": "SKU007",
+        "itemOffered": { "@type": "Product", "name": "Projetor", "category": "Cinema & Telas", "image": "https://braudock.github.io/orcamento-estoque-braudock/loja/img/projetor.webp" }
       },
       {
         "@type": "Offer",
@@ -82,6 +86,9 @@
       --whats: #25D366;
       --whats2: #128C4B;
       --danger: #FF8A80;
+      --warn-bg: #F59E0B22;
+      --warn-bd: #F59E0B88;
+      --warn-tx: #FCD34D;
       --header-h: 82px;
       --grad-brand: linear-gradient(135deg, var(--orange), var(--purple));
       --grad-text: linear-gradient(92deg, var(--orange2), var(--purple2));
@@ -90,11 +97,7 @@
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-
-    html {
-      scroll-behavior: smooth;
-      background-color: var(--preto);
-    }
+    html { scroll-behavior: smooth; background-color: var(--preto); }
 
     body {
       margin: 0;
@@ -109,21 +112,11 @@
       overflow-x: clip;
     }
 
-    img {
-      display: block;
-      max-width: 100%;
-      background-color: var(--painel2);
-    }
-
+    img { display: block; max-width: 100%; background-color: var(--painel2); }
     a { color: inherit; }
-
     [hidden] { display: none !important; }
 
-    :focus-visible {
-      outline: 3px solid #FFD166;
-      outline-offset: 3px;
-      border-radius: 6px;
-    }
+    :focus-visible { outline: 3px solid #FFD166; outline-offset: 3px; border-radius: 6px; }
 
     .visually-hidden:where(:not(:focus-within, :active)) {
       position: absolute !important;
@@ -151,18 +144,14 @@
       box-shadow: 0 12px 30px #000B;
     }
 
-    .wrap {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding-inline: 20px;
-    }
+    .wrap { max-width: 1220px; margin: 0 auto; padding-inline: 20px; }
 
     /* Header */
     .site-header {
       position: fixed;
       inset: 0 0 auto;
       z-index: 50;
-      background: rgba(5, 6, 10, 0.86);
+      background: rgba(5, 6, 10, 0.88);
       border-bottom: 1px solid #FFFFFF14;
       backdrop-filter: blur(12px);
     }
@@ -185,9 +174,7 @@
       text-decoration: none;
       white-space: nowrap;
     }
-
     .logo .dock { color: var(--orange); }
-
     .logo small {
       display: flex;
       align-items: center;
@@ -198,7 +185,6 @@
       margin-top: 4px;
       font-weight: 800;
     }
-
     .logo small::before {
       content: "";
       height: 3px;
@@ -215,7 +201,6 @@
       gap: 6px;
       align-items: center;
     }
-
     .nav-links a {
       text-decoration: none;
       font-weight: 700;
@@ -225,11 +210,7 @@
       border-radius: 999px;
       transition: background 0.15s, color 0.15s;
     }
-
-    .nav-links a:hover {
-      background: #FFFFFF14;
-      color: var(--white);
-    }
+    .nav-links a:hover { background: #FFFFFF14; color: var(--white); }
 
     /* Buttons */
     .btn {
@@ -244,8 +225,8 @@
       text-align: center;
       font-family: inherit;
       font-weight: 800;
-      font-size: 0.98rem;
-      padding: 13px 24px;
+      font-size: 0.96rem;
+      padding: 12px 22px;
       border-radius: 999px;
       color: #fff;
       background: var(--grad-brand);
@@ -253,12 +234,7 @@
       transition: transform 0.15s, filter 0.15s, opacity 0.15s;
       touch-action: manipulation;
     }
-
-    .btn:hover {
-      transform: translateY(-2px);
-      filter: brightness(1.08);
-    }
-
+    .btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
     .btn:active { transform: translateY(0); }
 
     .btn.ghost {
@@ -268,76 +244,61 @@
       box-shadow: none;
       backdrop-filter: blur(8px);
     }
+    .btn.ghost:hover { background: #FFFFFF22; filter: none; }
 
-    .btn.ghost:hover {
-      background: #FFFFFF22;
-      filter: none;
+    .btn.quote {
+      color: #fff;
+      background: linear-gradient(135deg, #3B226E, #1F123E);
+      border: 1.5px solid var(--purple2);
+      box-shadow: none;
     }
+    .btn.quote:hover { background: linear-gradient(135deg, #523099, #2E1B5B); filter: none; }
 
     .btn.whats {
       color: #fff;
       background: var(--grad-whats);
       box-shadow: 0 12px 28px #25D36638;
     }
-
-    .btn.sm {
-      padding: 10px 16px;
-      font-size: 0.88rem;
-    }
-
-    .btn[aria-disabled="true"] {
-      opacity: 0.56;
-      filter: grayscale(0.35);
-      cursor: not-allowed;
-    }
-
-    .nav .btn.whats {
-      padding: 10px 18px;
-      font-size: 0.92rem;
-    }
+    .btn.sm { padding: 10px 16px; font-size: 0.88rem; }
+    .btn[aria-disabled="true"] { opacity: 0.56; filter: grayscale(0.35); cursor: not-allowed; }
+    .nav .btn.whats { padding: 10px 18px; font-size: 0.92rem; }
 
     /* Hero */
     .hero {
       position: relative;
       display: flex;
       align-items: center;
-      padding: 112px 0 58px;
+      padding: 108px 0 54px;
       overflow: clip;
       background:
         linear-gradient(108deg, #05060AF7 18%, #28104EC9 56%, #FF7A0047 100%),
         linear-gradient(transparent 55%, var(--preto)),
         url("./img/hero-bg.webp") center/cover no-repeat;
     }
-
-    .hero .wrap {
-      width: 100%;
-      position: relative;
-      z-index: 1;
-    }
+    .hero .wrap { width: 100%; position: relative; z-index: 1; }
 
     .pill {
       display: inline-block;
-      padding: 8px 16px;
+      padding: 7px 15px;
       border: 1.5px solid var(--orange);
       border-radius: 999px;
       color: var(--orange2);
       font-weight: 800;
-      letter-spacing: 1.6px;
-      font-size: 0.76rem;
+      letter-spacing: 1.4px;
+      font-size: 0.74rem;
       background: #05060AD9;
       box-shadow: 0 0 22px #FF7A0038;
     }
 
     .brand-mark {
-      font-size: clamp(2.8rem, 10vw, 6.4rem);
+      font-size: clamp(2.8rem, 10vw, 6.2rem);
       font-weight: 900;
       line-height: 0.94;
       letter-spacing: 0.5px;
-      margin: 18px 0 6px;
+      margin: 16px 0 6px;
       color: #fff;
       text-shadow: 0 8px 36px #000C;
     }
-
     .brand-mark .dock {
       background: linear-gradient(92deg, var(--orange), var(--purple2));
       -webkit-background-clip: text;
@@ -346,7 +307,7 @@
     }
 
     .brand-store {
-      font-size: clamp(0.95rem, 3vw, 1.5rem);
+      font-size: clamp(0.95rem, 3vw, 1.45rem);
       font-weight: 900;
       letter-spacing: 12px;
       color: #fff;
@@ -354,7 +315,6 @@
       align-items: center;
       gap: 14px;
     }
-
     .brand-store::before {
       content: "";
       height: 5px;
@@ -364,13 +324,12 @@
     }
 
     .hero h1 {
-      font-size: clamp(1.9rem, 5.2vw, 3.4rem);
+      font-size: clamp(1.85rem, 5vw, 3.25rem);
       line-height: 1.08;
-      margin: 22px 0 12px;
-      max-width: 760px;
+      margin: 20px 0 12px;
+      max-width: 780px;
       text-shadow: 0 4px 30px #000;
     }
-
     .hero h1 em {
       font-style: normal;
       color: var(--orange2);
@@ -379,48 +338,39 @@
 
     .hero p.lead {
       color: #F1EEFF;
-      font-size: clamp(1rem, 2.5vw, 1.24rem);
-      max-width: 620px;
+      font-size: clamp(1rem, 2.4vw, 1.2rem);
+      max-width: 640px;
       margin: 0;
       text-shadow: 0 2px 18px #000;
     }
 
-    .express-note {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin: 24px 0;
-      padding: 14px 20px;
-      max-width: 660px;
-      border-radius: 18px;
-      background: #05060AE0;
-      border: 1.5px solid var(--orange);
-      box-shadow: 0 0 26px #7C3AED38;
-      backdrop-filter: blur(10px);
-    }
-
-    .express-note strong {
-      color: var(--orange2);
-      letter-spacing: 0.4px;
-    }
-
-    .express-note span { color: var(--muted); }
-
-    .acoes {
+    .stats-row {
       display: flex;
-      gap: 12px;
       flex-wrap: wrap;
-      margin-top: 6px;
+      gap: 10px;
+      margin: 20px 0;
+    }
+    .stat-pill {
+      padding: 10px 16px;
+      border-radius: 14px;
+      background: #05060AE0;
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--orange);
+      backdrop-filter: blur(8px);
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .stat-pill strong {
+      display: block;
+      font-size: 1.15rem;
+      color: var(--white);
+      line-height: 1.2;
     }
 
-    /* Marquee strip */
-    .faixa-wrap {
-      overflow: clip;
-      padding-block: 14px;
-      margin-block: -6px 10px;
-    }
+    .acoes { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
 
+    /* Marquee */
+    .faixa-wrap { overflow: clip; padding-block: 14px; margin-block: -6px 8px; }
     .faixa {
       background: linear-gradient(92deg, var(--orange), #E91E63 52%, var(--purple));
       color: #fff;
@@ -432,55 +382,24 @@
       transform: rotate(-0.8deg) scale(1.02);
       box-shadow: 0 16px 36px #0008, 0 0 28px #7C3AED44;
       text-shadow: 0 2px 10px #0007;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
-
-    .faixa-track {
-      display: inline-block;
-      animation: rola 28s linear infinite;
-    }
-
-    @keyframes rola {
-      to { transform: translateX(-50%); }
-    }
+    .faixa-track { display: inline-block; animation: rola 28s linear infinite; }
+    @keyframes rola { to { transform: translateX(-50%); } }
 
     /* Sections */
-    section {
-      padding: 56px 0;
-      scroll-margin-top: var(--header-h);
-    }
-
-    h2 {
-      font-size: clamp(1.85rem, 5vw, 3rem);
-      margin: 0 0 8px;
-      font-weight: 900;
-      line-height: 1.08;
-    }
-
+    section { padding: 52px 0; scroll-margin-top: var(--header-h); }
+    h2 { font-size: clamp(1.8rem, 4.8vw, 2.9rem); margin: 0 0 8px; font-weight: 900; line-height: 1.08; }
     h2 .destaque {
       background: var(--grad-text);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
     }
+    .sub { color: var(--muted); margin: 0 0 24px; font-size: 1rem; max-width: 760px; }
 
-    .sub {
-      color: var(--muted);
-      margin: 0 0 26px;
-      font-size: 1.02rem;
-      max-width: 720px;
-    }
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.55s ease, transform 0.55s ease;
-    }
-
-    .reveal.on {
-      opacity: 1;
-      transform: none;
-    }
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.5s ease, transform 0.5s ease; }
+    .reveal.on { opacity: 1; transform: none; }
 
     /* Carousel */
     .carousel-head {
@@ -491,9 +410,7 @@
       flex-wrap: wrap;
       margin-bottom: 18px;
     }
-
     .carousel-head .sub { margin-bottom: 0; }
-
     .carousel-btn-pause {
       min-height: 44px;
       padding: 10px 18px;
@@ -505,15 +422,8 @@
       font-weight: 700;
       font-size: 0.9rem;
       cursor: pointer;
-      transition: border-color 0.15s, background 0.15s;
     }
-
-    .carousel-btn-pause:hover {
-      background: #28194E;
-      border-color: var(--purple2);
-    }
-
-    .carrossel { position: relative; }
+    .carousel-btn-pause:hover { background: #28194E; border-color: var(--purple2); }
 
     .trilho {
       display: flex;
@@ -525,12 +435,8 @@
       scrollbar-width: none;
       touch-action: pan-x pan-y;
     }
-
     .trilho::-webkit-scrollbar { display: none; }
-
-    @media (prefers-reduced-motion: no-preference) {
-      .trilho { scroll-behavior: smooth; }
-    }
+    @media (prefers-reduced-motion: no-preference) { .trilho { scroll-behavior: smooth; } }
 
     .slide {
       flex: 0 0 min(88vw, 720px);
@@ -539,30 +445,15 @@
       overflow: hidden;
       position: relative;
       aspect-ratio: 4 / 3;
-      max-height: 480px;
+      max-height: 470px;
       background: var(--painel);
       box-shadow: 0 24px 56px #000B;
       border: 1px solid var(--line);
       border-bottom: 4px solid var(--orange);
       margin: 0;
     }
-
-    .slide-zoom {
-      display: block;
-      width: 100%;
-      height: 100%;
-      padding: 0;
-      border: 0;
-      background: none;
-      cursor: zoom-in;
-    }
-
-    .slide img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
+    .slide-zoom { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+    .slide img { width: 100%; height: 100%; object-fit: cover; }
     .slide figcaption {
       position: absolute;
       inset: auto 0 0;
@@ -572,30 +463,10 @@
       font-weight: 900;
       pointer-events: none;
     }
+    .slide figcaption small { display: block; color: var(--orange2); font-size: 0.95rem; font-weight: 800; margin-top: 2px; }
 
-    .slide figcaption small {
-      display: block;
-      color: var(--orange2);
-      font-size: 0.95rem;
-      font-weight: 800;
-      margin-top: 2px;
-    }
-
-    .carousel-footer {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      margin-top: 10px;
-      flex-wrap: wrap;
-    }
-
-    .setas {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-    }
-
+    .carousel-footer { display: flex; justify-content: center; margin-top: 10px; }
+    .setas { display: flex; gap: 10px; align-items: center; }
     .setas button {
       width: 46px;
       height: 46px;
@@ -609,17 +480,9 @@
       display: grid;
       place-items: center;
       touch-action: manipulation;
-      transition: background 0.15s;
     }
-
     .setas button:hover { background: var(--purple); }
-
-    .carousel-dots {
-      display: flex;
-      gap: 6px;
-      align-items: center;
-    }
-
+    .carousel-dots { display: flex; gap: 6px; align-items: center; }
     .carousel-dots button {
       min-width: 28px;
       min-height: 28px;
@@ -630,7 +493,6 @@
       display: grid;
       place-items: center;
     }
-
     .carousel-dots button::before {
       content: "";
       width: 10px;
@@ -640,14 +502,13 @@
       border: 1.5px solid transparent;
       transition: width 0.2s, background 0.2s, border-color 0.2s;
     }
-
     .carousel-dots button[aria-current="true"]::before {
       width: 24px;
       background: var(--orange);
       border-color: #FFD166;
     }
 
-    /* Search & Filter bar */
+    /* Search & Filter Toolbar */
     .busca {
       display: grid;
       grid-template-columns: 1fr;
@@ -658,89 +519,63 @@
       background: linear-gradient(170deg, var(--painel2), var(--painel));
       border: 1px solid var(--line);
     }
-
     .busca-campo label {
       font-weight: 800;
-      font-size: 0.9rem;
+      font-size: 0.86rem;
       color: #E9E4FA;
       display: block;
       margin: 0 0 6px;
     }
-
-    .busca input,
-    .busca select,
-    .field-input {
+    .busca input, .busca select, .field-input {
       width: 100%;
       min-height: 46px;
       padding: 11px 14px;
       border-radius: 12px;
       border: 1.5px solid var(--line-strong);
       font-family: inherit;
-      font-size: 1rem;
+      font-size: 0.96rem;
       background: var(--preto);
       color: var(--white);
       transition: border-color 0.15s, box-shadow 0.15s;
     }
-
-    .busca input::placeholder,
-    .field-input::placeholder {
-      color: #9A93B5;
-    }
-
-    .busca input:focus,
-    .busca select:focus,
-    .field-input:focus {
+    .busca input::placeholder, .field-input::placeholder { color: #9A93B5; }
+    .busca input:focus, .busca select:focus, .field-input:focus {
       outline: none;
       border-color: var(--orange);
       box-shadow: 0 0 0 3px #FF7A0033;
     }
-
     .busca-meta {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
-      margin: 2px 0 0;
+      padding-top: 2px;
     }
-
-    .busca-meta p {
-      margin: 0;
-      font-size: 0.92rem;
-      color: var(--muted);
-    }
+    .busca-meta p { margin: 0; font-size: 0.92rem; color: var(--muted); }
 
     /* Product & Kit Grids */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
-      gap: 22px;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
       min-width: 0;
     }
-
-    #kitsGrid {
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    }
+    #kitsGrid { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
 
     .card {
       min-width: 0;
-      border-radius: 24px;
+      border-radius: 22px;
       overflow: hidden;
       background: linear-gradient(170deg, var(--painel2), var(--painel));
       border: 1px solid var(--line);
-      box-shadow: 0 22px 46px #0009;
+      box-shadow: 0 20px 44px #0009;
       transition: transform 0.18s, box-shadow 0.18s;
       display: flex;
       flex-direction: column;
       overflow-wrap: anywhere;
     }
-
-    .card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 30px 58px #000C, 0 0 30px #7C3AED40;
-    }
-
-    .card[hidden] { display: none; }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 28px 54px #000C, 0 0 28px #7C3AED38; }
 
     .visual {
       aspect-ratio: 1 / 1;
@@ -748,7 +583,7 @@
       overflow: hidden;
       background: #F4F4F8;
     }
-
+    .visual.no-zoom { background: var(--painel); }
     .img-zoom-btn {
       display: block;
       width: 100%;
@@ -758,15 +593,8 @@
       background: transparent;
       cursor: zoom-in;
     }
-
-    .visual img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.35s;
-    }
-
-    .card:hover .visual img { transform: scale(1.05); }
+    .visual img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+    .card:hover .visual:not(.no-zoom) img { transform: scale(1.04); }
 
     .tag {
       position: absolute;
@@ -777,120 +605,157 @@
       background: var(--grad-brand);
       color: #fff;
       font-weight: 900;
-      font-size: 0.72rem;
-      letter-spacing: 0.9px;
-      padding: 6px 11px;
+      font-size: 0.7rem;
+      letter-spacing: 0.8px;
+      padding: 5px 10px;
       border-radius: 999px;
-      box-shadow: 0 6px 16px #0007;
+      box-shadow: 0 6px 14px #0008;
+    }
+    .tag.consulta { background: #1A1033EE; border: 1px solid var(--purple2); color: #E9D5FF; }
+    .tag.digital { background: linear-gradient(92deg, #0EA5E9, #7C3AED); }
+
+    .aviso-badge {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      right: 10px;
+      z-index: 2;
+      pointer-events: none;
+      background: rgba(5, 6, 10, 0.86);
+      border: 1px solid var(--warn-bd);
+      color: var(--warn-tx);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 10px;
+      text-align: center;
     }
 
     .corpo {
-      padding: 20px;
+      padding: 18px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
       flex: 1;
     }
+    .sku-line {
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: var(--orange2);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .sku-line .cat-pill { color: var(--muted); font-weight: 700; }
 
     .card h3 {
       margin: 0;
-      font-size: 1.45rem;
+      font-size: 1.18rem;
       font-weight: 900;
-      line-height: 1.18;
+      line-height: 1.24;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: clip;
     }
-
-    .card p {
-      color: var(--muted);
-      margin: 0;
-      line-height: 1.48;
-      font-size: 0.95rem;
+    .card p { color: var(--muted); margin: 0; line-height: 1.44; font-size: 0.88rem; }
+    .card-desc {
+      flex: 1;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: clip;
     }
-
-    .card-desc { flex: 1; }
 
     .preco {
-      font-size: 2.1rem;
+      font-size: 1.75rem;
       font-weight: 900;
-      line-height: 1.1;
+      line-height: 1.12;
       background: var(--grad-text);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
+      margin-top: 2px;
     }
-
+    .preco.sob-consulta {
+      font-size: 1.28rem;
+      color: #E9D5FF;
+      background: none;
+      -webkit-text-fill-color: #E9D5FF;
+    }
     .preco s {
       display: inline-block;
-      font-size: 1rem;
+      font-size: 0.92rem;
       color: var(--muted);
       -webkit-text-fill-color: var(--muted);
       font-weight: 700;
       margin-right: 6px;
     }
-
     .preco small {
       display: block;
-      font-size: 0.84rem;
+      font-size: 0.8rem;
       color: var(--muted);
       -webkit-text-fill-color: var(--muted);
       font-weight: 700;
-      margin-top: 3px;
+      margin-top: 2px;
     }
 
     .info-extra {
-      font-size: 0.86rem;
-      line-height: 1.45;
+      font-size: 0.82rem;
+      line-height: 1.42;
       color: var(--muted);
       border-top: 1px solid var(--line);
-      padding-top: 12px;
-      margin-top: 4px;
+      padding-top: 8px;
+      margin-top: 2px;
     }
-
-    .info-extra p {
-      font-size: 0.86rem;
-      margin: 0 0 6px;
-    }
-
     .info-extra details summary {
       cursor: pointer;
       font-weight: 800;
       color: #E9D5FF;
-      padding: 8px 0;
-      min-height: 44px;
+      min-height: 36px;
       display: flex;
       align-items: center;
       list-style-position: inside;
     }
+    .info-extra details p { margin: 4px 0 6px; font-size: 0.82rem; }
 
-    .info-extra details p {
-      margin: 4px 0 0;
+    /* Pagination */
+    .paginacao {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+    }
+    .pag-info {
+      width: 100%;
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin: 0 0 2px;
+    }
+
+    /* Empty / Error state */
+    .estado-box {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 40px 20px;
+      border-radius: 22px;
+      border: 1px dashed var(--line-strong);
+      background: #100B1EB0;
       color: var(--muted);
     }
 
     /* Kits */
-    .kit {
-      padding: 22px;
-      gap: 10px;
-    }
-
-    .kit .para {
-      color: var(--orange2);
-      font-weight: 900;
-      letter-spacing: 0.9px;
-      font-size: 0.78rem;
-    }
-
-    .kit h3 {
-      font-size: 1.55rem;
-      margin: 2px 0 0;
-    }
-
-    .kit .fotos {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin-block: 6px;
-    }
-
+    .kit { padding: 22px; gap: 10px; }
+    .kit .para { color: var(--orange2); font-weight: 900; letter-spacing: 0.9px; font-size: 0.78rem; }
+    .kit h3 { font-size: 1.5rem; margin: 2px 0 0; display: block; overflow: visible; }
+    .kit .fotos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-block: 6px; }
     .kit .foto-btn {
       padding: 0;
       border: 0;
@@ -901,19 +766,8 @@
       background: #F4F4F8;
       cursor: zoom-in;
     }
-
-    .kit .foto-btn img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .kit-composicao {
-      font-size: 0.9rem;
-      color: #F1EEFF !important;
-      font-weight: 700;
-    }
-
+    .kit .foto-btn img { width: 100%; height: 100%; object-fit: cover; }
+    .kit-composicao { font-size: 0.9rem; color: #F1EEFF !important; font-weight: 700; }
     .kit .btn { margin-top: auto; }
 
     /* Before & After */
@@ -928,22 +782,9 @@
       border: 1px solid var(--line);
       --pos: 50%;
     }
-
-    .ba img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
+    .ba img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
     .ba .antes { filter: grayscale(1) brightness(0.42) contrast(0.85); }
-
-    .ba .depois {
-      clip-path: inset(0 0 0 var(--pos));
-      filter: saturate(1.18) contrast(1.06);
-    }
-
+    .ba .depois { clip-path: inset(0 0 0 var(--pos)); filter: saturate(1.18) contrast(1.06); }
     .ba .linha {
       position: absolute;
       top: 0;
@@ -954,7 +795,6 @@
       transform: translateX(-2px);
       pointer-events: none;
     }
-
     .ba .linha::after {
       content: "↔";
       position: absolute;
@@ -972,17 +812,7 @@
       font-size: 1.25rem;
       box-shadow: 0 10px 26px #000A;
     }
-
-    .ba input[type="range"] {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      opacity: 0;
-      cursor: ew-resize;
-      margin: 0;
-    }
-
+    .ba input[type="range"] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; }
     .ba .rotulo {
       position: absolute;
       top: 14px;
@@ -995,47 +825,30 @@
       font-size: 0.78rem;
       letter-spacing: 1px;
     }
-
     .ba .r-antes { left: 14px; color: #E5E7EB; }
     .ba .r-depois { right: 14px; color: var(--orange2); }
-
-    .nota-auditoria {
-      font-size: 0.88rem;
-      line-height: 1.5;
-      color: var(--muted);
-      margin: 12px 0 0;
-    }
+    .nota-auditoria { font-size: 0.88rem; line-height: 1.5; color: var(--muted); margin: 12px 0 0; }
 
     /* Cart & Freight Panel */
     .painel {
+      position: relative;
+      overflow: hidden;
       border-radius: 28px;
-      padding: 28px;
+      padding: 32px 28px 28px;
       background: linear-gradient(165deg, var(--painel2), var(--painel));
       border: 1px solid var(--line);
-      border-top: 5px solid var(--orange);
       box-shadow: 0 28px 64px #000B, 0 0 36px #7C3AED24;
     }
-
-    .duo {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 28px;
-      align-items: start;
+    .painel::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 5px;
+      background: linear-gradient(90deg, var(--orange), var(--purple2));
     }
-
-    .cart-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
-    }
-
-    .cart-head h3 {
-      margin: 0;
-      font-size: 1.35rem;
-    }
+    .duo { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 28px; align-items: start; }
+    .cart-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+    .cart-head h3 { margin: 0; font-size: 1.35rem; }
 
     .btn-limpar {
       min-height: 40px;
@@ -1049,44 +862,14 @@
       font-weight: 800;
       cursor: pointer;
     }
-
     .btn-limpar:hover { background: #FF8A801A; }
-    .btn-limpar[hidden] { display: none; }
 
-    .item {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      padding: 14px 0;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .item img {
-      width: 64px;
-      height: 64px;
-      object-fit: cover;
-      border-radius: 14px;
-      flex-shrink: 0;
-      background: #F4F4F8;
-    }
-
-    .item .info {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .item .info strong {
-      display: block;
-      line-height: 1.3;
-    }
-
-    .item small {
-      color: var(--muted);
-      display: block;
-      margin-top: 2px;
-      font-size: 0.86rem;
-    }
-
+    .item { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .item img { width: 64px; height: 64px; object-fit: cover; border-radius: 14px; flex-shrink: 0; background: #F4F4F8; }
+    .item .info { flex: 1; min-width: 0; }
+    .item .info strong { display: block; line-height: 1.3; font-size: 0.96rem; }
+    .item small { color: var(--muted); display: block; margin-top: 2px; font-size: 0.84rem; }
+    .item .tag-item-consulta { color: #E9D5FF; font-weight: 700; }
     .remover {
       background: none;
       border: 0;
@@ -1094,19 +877,13 @@
       cursor: pointer;
       font-family: inherit;
       font-weight: 800;
-      font-size: 0.86rem;
-      padding: 8px 0;
+      font-size: 0.84rem;
+      padding: 6px 0;
       min-height: 36px;
       text-decoration: underline;
     }
 
-    .qtd {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
+    .qtd { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .qtd button {
       width: 44px;
       height: 44px;
@@ -1121,15 +898,8 @@
       place-items: center;
       touch-action: manipulation;
     }
-
     .qtd button:hover { background: var(--purple); }
-
-    .qtd span {
-      min-width: 26px;
-      text-align: center;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-    }
+    .qtd span { min-width: 26px; text-align: center; font-weight: 800; font-variant-numeric: tabular-nums; }
 
     .vazio {
       color: var(--muted);
@@ -1141,42 +911,11 @@
       background: #05060A66;
     }
 
-    .field-label {
-      font-weight: 800;
-      display: block;
-      margin: 0 0 6px;
-    }
-
-    .field-hint {
-      display: block;
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin: 0 0 8px;
-    }
-
-    .field-error {
-      color: var(--danger);
-      font-size: 0.86rem;
-      margin: 6px 0 0;
-      min-height: 1.2em;
-    }
-
-    .check {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      font-weight: 800;
-      margin-top: 16px;
-      min-height: 44px;
-      cursor: pointer;
-    }
-
-    .check input {
-      width: 22px;
-      height: 22px;
-      accent-color: var(--orange);
-      flex-shrink: 0;
-    }
+    .field-label { font-weight: 800; display: block; margin: 0 0 6px; }
+    .field-hint { display: block; font-size: 0.85rem; color: var(--muted); margin: 0 0 8px; }
+    .field-error { color: var(--danger); font-size: 0.86rem; margin: 6px 0 0; min-height: 1.2em; }
+    .check { display: flex; align-items: center; gap: 11px; font-weight: 800; margin-top: 16px; min-height: 44px; cursor: pointer; }
+    .check input { width: 22px; height: 22px; accent-color: var(--orange); flex-shrink: 0; }
 
     .result {
       border-radius: 22px;
@@ -1186,7 +925,6 @@
       margin-top: 20px;
       box-shadow: 0 0 28px #7C3AED2B;
     }
-
     .result-row {
       display: flex;
       justify-content: space-between;
@@ -1195,15 +933,9 @@
       padding: 10px 0;
       border-bottom: 1px solid var(--line);
     }
-
-    .result-row.total {
-      border: 0;
-      font-weight: 900;
-      padding-top: 14px;
-    }
-
+    .result-row.total { border: 0; font-weight: 900; padding-top: 14px; }
     .result-row.total span:last-child {
-      font-size: 2rem;
+      font-size: 1.85rem;
       background: var(--grad-text);
       -webkit-background-clip: text;
       background-clip: text;
@@ -1211,25 +943,17 @@
       font-variant-numeric: tabular-nums;
       text-align: right;
     }
-
-    .note {
-      color: var(--muted);
-      font-size: 0.9rem;
-      margin: 8px 0 10px;
-    }
-
+    .note { color: var(--muted); font-size: 0.88rem; margin: 8px 0 10px; }
     .solicitacao-box {
       padding: 10px 12px;
       border-radius: 12px;
       background: #1A103399;
       border: 1px solid var(--line);
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       color: #E9D5FF;
       margin: 10px 0 14px;
     }
-
     .result .btn { width: 100%; }
-
     .pix-row {
       display: flex;
       align-items: center;
@@ -1242,57 +966,17 @@
       font-size: 0.88rem;
       color: var(--muted);
     }
+    .pix-row code { color: var(--white); font-weight: 700; font-size: 0.88rem; }
 
-    .pix-row code {
-      color: var(--white);
-      font-weight: 700;
-      font-size: 0.88rem;
-    }
-
-    /* Freight table */
-    .table-wrap {
-      overflow-x: auto;
-      border-radius: 18px;
-      border: 1px solid var(--line);
-      background: var(--painel);
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 320px;
-    }
-
-    caption {
-      text-align: left;
-      padding: 14px 18px;
-      font-weight: 800;
-      color: #E9E4FA;
-      background: #1A1033;
-      border-bottom: 1px solid var(--line);
-    }
-
-    th, td {
-      padding: 14px 18px;
-      text-align: left;
-      border-bottom: 1px solid var(--line);
-    }
-
-    thead th {
-      background: linear-gradient(92deg, var(--orange), var(--purple));
-      color: #fff;
-      font-weight: 900;
-    }
-
-    tbody tr:last-child th,
-    tbody tr:last-child td { border-bottom: 0; }
-
+    /* Table */
+    .table-wrap { overflow-x: auto; border-radius: 18px; border: 1px solid var(--line); background: var(--painel); }
+    table { width: 100%; border-collapse: collapse; min-width: 320px; }
+    caption { text-align: left; padding: 14px 18px; font-weight: 800; color: #E9E4FA; background: #1A1033; border-bottom: 1px solid var(--line); }
+    th, td { padding: 14px 18px; text-align: left; border-bottom: 1px solid var(--line); }
+    thead th { background: linear-gradient(92deg, var(--orange), var(--purple)); color: #fff; font-weight: 900; }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
     tbody th[scope="row"] { font-weight: 700; }
-
-    td:last-child {
-      font-weight: 800;
-      color: var(--orange2);
-    }
+    td:last-child { font-weight: 800; color: var(--orange2); }
 
     /* Policies */
     .politicas details {
@@ -1302,7 +986,6 @@
       margin-bottom: 10px;
       background: var(--painel);
     }
-
     .politicas summary {
       cursor: pointer;
       font-weight: 800;
@@ -1312,28 +995,13 @@
       color: #F1EEFF;
       list-style-position: inside;
     }
-
-    .politicas details p {
-      margin: 0 0 16px;
-      color: var(--muted);
-      line-height: 1.55;
-    }
+    .politicas details p { margin: 0 0 16px; color: var(--muted); line-height: 1.55; }
 
     /* Footer */
-    footer {
-      border-top: 1px solid var(--line);
-      color: var(--muted);
-      padding: 36px 0 28px;
-      text-align: center;
-      font-size: 0.94rem;
-    }
+    footer { border-top: 1px solid var(--line); color: var(--muted); padding: 36px 0 28px; text-align: center; font-size: 0.94rem; }
+    footer a { color: var(--orange2); font-weight: 700; }
 
-    footer a {
-      color: var(--orange2);
-      font-weight: 700;
-    }
-
-    /* Fixed Bottom Bar */
+    /* Bottom Sticky Bar */
     .stickybar {
       position: fixed;
       left: 12px;
@@ -1345,9 +1013,7 @@
       max-width: 680px;
       margin-inline: auto;
     }
-
-    .stickybar a,
-    .stickybar button {
+    .stickybar a, .stickybar button {
       flex: 1;
       min-height: 48px;
       padding: 13px 12px;
@@ -1366,21 +1032,9 @@
       box-shadow: 0 14px 30px #000B;
       touch-action: manipulation;
     }
-
-    .stickybar .carrinho {
-      background: var(--grad-brand);
-      color: #fff;
-    }
-
-    .stickybar .whats {
-      background: var(--grad-whats);
-      color: #fff;
-    }
-
-    .stickybar [aria-disabled="true"] {
-      opacity: 0.7;
-      filter: grayscale(0.25);
-    }
+    .stickybar .carrinho { background: var(--grad-brand); color: #fff; }
+    .stickybar .whats { background: var(--grad-whats); color: #fff; }
+    .stickybar [aria-disabled="true"] { opacity: 0.7; filter: grayscale(0.25); }
 
     /* Toast */
     .toast {
@@ -1393,7 +1047,7 @@
       color: #fff;
       border: 1.5px solid var(--orange);
       font-weight: 800;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       padding: 12px 20px;
       border-radius: 999px;
       opacity: 0;
@@ -1403,13 +1057,9 @@
       max-width: calc(100% - 28px);
       text-align: center;
     }
+    .toast.on { opacity: 1; transform: translate(-50%, 0); }
 
-    .toast.on {
-      opacity: 1;
-      transform: translate(-50%, 0);
-    }
-
-    /* Lightbox Dialog */
+    /* Lightbox */
     dialog#lightbox {
       width: min(94vw, 900px);
       border: 1px solid var(--line-strong);
@@ -1419,32 +1069,10 @@
       color: var(--white);
       box-shadow: 0 30px 80px #000D;
     }
-
-    dialog#lightbox:modal {
-      overscroll-behavior: contain;
-    }
-
-    dialog#lightbox::backdrop {
-      background: rgba(5, 6, 10, 0.86);
-      backdrop-filter: blur(4px);
-      overflow: hidden;
-      overscroll-behavior: contain;
-    }
-
-    .lightbox-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-
-    .lightbox-head h1 {
-      margin: 0;
-      font-size: 1.15rem;
-      font-weight: 900;
-    }
-
+    dialog#lightbox:modal { overscroll-behavior: contain; }
+    dialog#lightbox::backdrop { background: rgba(5, 6, 10, 0.86); backdrop-filter: blur(4px); overflow: hidden; overscroll-behavior: contain; }
+    .lightbox-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .lightbox-head h1 { margin: 0; font-size: 1.1rem; font-weight: 900; }
     .lightbox-close {
       min-height: 44px;
       padding: 8px 18px;
@@ -1456,23 +1084,15 @@
       font-weight: 800;
       cursor: pointer;
     }
-
     .lightbox-close:hover { background: var(--purple); }
-
-    dialog#lightbox img {
-      width: 100%;
-      max-height: 74vh;
-      object-fit: contain;
-      border-radius: 14px;
-      background: #05060A;
-    }
+    dialog#lightbox img { width: 100%; max-height: 74vh; object-fit: contain; border-radius: 14px; background: #05060A; }
 
     /* Responsive */
     @media (min-width: 761px) {
       .nav-links { display: flex; }
-      #grid .card h3 { min-height: 2.36em; }
+      #grid .card h3 { min-height: 2.48em; }
       .busca {
-        grid-template-columns: 2fr 1fr;
+        grid-template-columns: 2fr 1.1fr 1fr 1fr;
         align-items: end;
       }
       .busca-meta { grid-column: 1 / -1; }
@@ -1482,11 +1102,13 @@
       :root { --header-h: 74px; }
       .duo { grid-template-columns: 1fr; }
       .painel { padding: 26px 20px 20px; }
-      section { padding: 42px 0; }
-      .hero { padding: 88px 0 36px; }
-      .brand-mark { margin: 12px 0 4px; font-size: clamp(2.5rem, 11vw, 3.6rem); }
-      .hero h1 { margin: 16px 0 10px; font-size: clamp(1.65rem, 6.2vw, 2.2rem); }
-      .express-note { margin: 16px 0; padding: 12px 16px; }
+      section { padding: 40px 0; }
+      .hero { padding: 86px 0 34px; }
+      .brand-mark { margin: 10px 0 4px; font-size: clamp(2.4rem, 11vw, 3.5rem); }
+      .hero h1 { margin: 14px 0 8px; font-size: clamp(1.6rem, 6vw, 2.15rem); }
+      .stats-row { margin: 14px 0; gap: 8px; }
+      .stat-pill { padding: 8px 12px; font-size: 0.78rem; }
+      .stat-pill strong { font-size: 1rem; }
       .brand-store { letter-spacing: 8px; }
       .grid { grid-template-columns: minmax(0, 1fr); }
     }
@@ -1498,18 +1120,11 @@
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
       }
-      .reveal {
-        opacity: 1 !important;
-        transform: none !important;
-      }
+      .reveal { opacity: 1 !important; transform: none !important; }
       .faixa-track { animation: none !important; }
     }
   </style>
-  <noscript>
-    <style>
-      .reveal { opacity: 1 !important; transform: none !important; }
-    </style>
-  </noscript>
+  <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
 </head>
 <body>
   <a href="#conteudo-principal" class="skip-link visually-hidden">Pular para o conteúdo principal</a>
@@ -1519,7 +1134,7 @@
       <a class="logo" href="#">BRAU<span class="dock">DOCK</span><small>STORE</small></a>
       <nav aria-label="Navegação principal">
         <ul class="nav-links">
-          <li><a href="#produtos">Produtos</a></li>
+          <li><a href="#produtos">Catálogo</a></li>
           <li><a href="#kits">Kits</a></li>
           <li><a href="#carrinho">Carrinho</a></li>
           <li><a href="#politicas">Políticas</a></li>
@@ -1532,18 +1147,19 @@
   <main id="conteudo-principal" tabindex="-1">
     <section class="hero" aria-label="Apresentação da Braudock Store">
       <div class="wrap">
-        <span class="pill">⚡ ENTREGA EXPRESS • FOTO REAL DO PRODUTO</span>
+        <span class="pill">⚡ CATÁLOGO COMPLETO • FOTOS REAIS</span>
         <div class="brand-mark" aria-hidden="true">BRAU<span class="dock">DOCK</span></div>
         <div class="brand-store" aria-hidden="true">STORE</div>
         <h1>Você não precisa <em>até ver funcionando</em></h1>
-        <p class="lead">Tecnologia de verdade, foto real do produto e entrega rápida na sua porta. Monte seu carrinho, estime o frete por distância e envie sua solicitação pelo WhatsApp.</p>
-        <div class="express-note">
-          <strong>🚚 Entrega express</strong>
-          <span>até 25 km com cálculo automático na página (acima disso, sob consulta)</span>
+        <p class="lead">Todo o catálogo Braudock consolidado do Google Drive em um só lugar. Filtre por categoria, SKU ou preço e envie seu pedido ou cotação pelo WhatsApp.</p>
+        <div class="stats-row" aria-label="Resumo do catálogo">
+          <div class="stat-pill"><strong id="statTotal">154</strong><span>produtos únicos</span></div>
+          <div class="stat-pill"><strong id="statPreco">45</strong><span>com preço real</span></div>
+          <div class="stat-pill"><strong id="statConsulta">109</strong><span>sob consulta</span></div>
         </div>
         <div class="acoes">
-          <a class="btn" href="#produtos">🔥 Ver produtos</a>
-          <a class="btn ghost" href="#kits">🎁 Kits por profissão</a>
+          <a class="btn" href="#produtos">🔥 Explorar catálogo</a>
+          <a class="btn ghost" href="#kits">🎁 Kits 10% OFF</a>
         </div>
       </div>
     </section>
@@ -1551,7 +1167,7 @@
     <div class="faixa-wrap" aria-hidden="true">
       <div class="faixa">
         <div class="faixa-track">
-          BRAUDOCK STORE • ENTREGA EXPRESS • FOTO REAL DO PRODUTO • VOCÊ NÃO PRECISA ATÉ VER FUNCIONANDO • BRAUDOCK STORE • ENTREGA EXPRESS • FOTO REAL DO PRODUTO • VOCÊ NÃO PRECISA ATÉ VER FUNCIONANDO •&nbsp;
+          BRAUDOCK STORE • CATÁLOGO COMPLETO • 154 PRODUTOS ÚNICOS • ENTREGA EXPRESS • FOTO REAL DO PRODUTO • BRAUDOCK STORE • CATÁLOGO COMPLETO • 154 PRODUTOS ÚNICOS • ENTREGA EXPRESS • FOTO REAL DO PRODUTO •&nbsp;
         </div>
       </div>
     </div>
@@ -1561,11 +1177,10 @@
         <div class="carousel-head">
           <div>
             <h2>Veja de perto <span class="destaque">em uso</span> 📸</h2>
-            <p class="sub">Arraste ou use os controles para ver os produtos em detalhes reais.</p>
+            <p class="sub">Destaques reais em ambiente de uso — arraste ou clique para ampliar.</p>
           </div>
           <button type="button" class="carousel-btn-pause" id="pausaCarrossel" aria-pressed="false">Pausar carrossel</button>
         </div>
-
         <div class="carrossel">
           <div class="trilho" id="trilho" tabindex="0" role="group" aria-label="Slides dos produtos"></div>
           <div class="carousel-footer">
@@ -1582,13 +1197,13 @@
 
     <section id="produtos" class="reveal">
       <div class="wrap">
-        <h2>Produtos <span class="destaque">em destaque</span> 🔥</h2>
-        <p class="sub">Adicione ao carrinho e veja a estimativa total com frete na hora. Disponibilidade sujeita à confirmação no WhatsApp.</p>
+        <h2>Catálogo <span class="destaque">completo</span> 🔥</h2>
+        <p class="sub">Consolidado de 190 pastas SKU do Google Drive (36 duplicatas agrupadas com referência preservada). Itens sem preço no Drive ficam disponíveis para cotação rápida pelo WhatsApp.</p>
 
         <search class="busca" aria-label="Buscar e filtrar produtos">
           <div class="busca-campo">
-            <label for="buscaProd">Buscar produto</label>
-            <input id="buscaProd" type="search" placeholder="Ex.: projetor, câmera, lanterna" autocomplete="off">
+            <label for="buscaProd">Buscar por nome, SKU ou descrição</label>
+            <input id="buscaProd" type="search" placeholder="Ex.: projetor, SKU188, câmera, lanterna..." autocomplete="off">
           </div>
           <div class="busca-campo">
             <label for="filtroCat">Categoria</label>
@@ -1596,13 +1211,38 @@
               <option value="">Todas as categorias</option>
             </select>
           </div>
+          <div class="busca-campo">
+            <label for="filtroTipo">Disponibilidade de preço</label>
+            <select id="filtroTipo">
+              <option value="">Todos os itens</option>
+              <option value="preco">Com preço definido</option>
+              <option value="consulta">Sob consulta</option>
+              <option value="digital">Planilhas digitais</option>
+            </select>
+          </div>
+          <div class="busca-campo">
+            <label for="ordemProd">Ordenar por</label>
+            <select id="ordemProd">
+              <option value="destaques">Destaques e preço</option>
+              <option value="menor">Menor preço</option>
+              <option value="maior">Maior preço</option>
+              <option value="az">Nome (A–Z)</option>
+              <option value="sku">Código SKU</option>
+            </select>
+          </div>
           <div class="busca-meta">
-            <p id="resultadoBusca" role="status" aria-live="polite"></p>
+            <p id="resultadoBusca" role="status" aria-live="polite">Carregando catálogo…</p>
             <button type="button" class="btn ghost sm" id="limparFiltros" hidden>Limpar filtros</button>
           </div>
         </search>
 
         <div class="grid" id="grid"></div>
+
+        <div class="paginacao" id="paginacao" hidden>
+          <p class="pag-info" id="pagInfo"></p>
+          <button type="button" class="btn" id="btnMais">Mostrar mais</button>
+          <button type="button" class="btn ghost" id="btnVerTodos">Ver todos</button>
+        </div>
       </div>
     </section>
 
@@ -1632,8 +1272,8 @@
 
     <section id="carrinho" class="reveal">
       <div class="wrap">
-        <h2>Seu carrinho <span class="destaque">+ frete</span> 🛒</h2>
-        <p class="sub">Informe a distância estimada em km para calcular o frete. Entrega urgente: +30% sobre o frete.</p>
+        <h2>Seu carrinho <span class="destaque">+ cotação</span> 🛒</h2>
+        <p class="sub">Misture itens com preço definido e itens sob consulta na mesma solicitação. Para entregas físicas até 25 km, calculamos o frete estimado na hora.</p>
 
         <div class="painel duo">
           <div>
@@ -1656,7 +1296,8 @@
             </label>
 
             <div class="result" aria-live="polite">
-              <div class="result-row"><span>Subtotal</span><strong id="rSub">R$ 0,00</strong></div>
+              <div class="result-row"><span>Subtotal (preço definido)</span><strong id="rSub">R$ 0,00</strong></div>
+              <div class="result-row" id="rowConsulta" hidden><span>Itens sob consulta</span><strong id="rConsulta">0</strong></div>
               <div class="result-row"><span>Frete estimado</span><strong id="rFrete">—</strong></div>
               <div class="result-row total"><span>Total estimado</span><span id="rTotal">R$ 0,00</span></div>
               <p class="note" id="rNota"></p>
@@ -1671,15 +1312,12 @@
         </div>
 
         <h2 style="margin-top:52px">Tabela de <span class="destaque">frete</span></h2>
-        <p class="sub">Valores estimados por distância, antes do acréscimo de urgência.</p>
+        <p class="sub">Valores estimados por distância, antes do acréscimo de urgência (não se aplica a planilhas digitais).</p>
         <div class="table-wrap">
           <table>
             <caption>Faixas de frete para entrega express</caption>
             <thead>
-              <tr>
-                <th scope="col">Distância</th>
-                <th scope="col">Cálculo</th>
-              </tr>
+              <tr><th scope="col">Distância</th><th scope="col">Cálculo</th></tr>
             </thead>
             <tbody>
               <tr><th scope="row">Até 3 km</th><td>R$ 12,00</td></tr>
@@ -1699,20 +1337,20 @@
         <h2 id="titulo-politicas">Políticas e <span class="destaque">informações</span></h2>
         <p class="sub">Transparência antes de enviar sua solicitação pelo WhatsApp.</p>
         <details name="politicas">
-          <summary>Compra e confirmação</summary>
-          <p>Esta página prepara e envia uma solicitação pelo WhatsApp. A compra só é confirmada após retorno da loja validando disponibilidade em estoque, preço final, frete, prazo e forma de pagamento.</p>
+          <summary>Compra, preços e confirmação</summary>
+          <p>Os preços exibidos vêm diretamente dos anúncios confirmados da loja. Itens marcados como "Sob consulta" não têm preço definido no cadastro e são orçados no WhatsApp. A compra só é confirmada após retorno da loja validando estoque, preço final, frete, prazo e forma de pagamento.</p>
         </details>
         <details name="politicas">
           <summary>Entrega e frete</summary>
-          <p>Os valores de frete exibidos são estimativas pela distância informada. Para entregas acima de 25 km, frete e prazo são consultados diretamente no atendimento.</p>
+          <p>Os valores de frete exibidos são estimativas pela distância informada. Para entregas acima de 25 km, frete e prazo são consultados diretamente no atendimento. Planilhas digitais são enviadas eletronicamente, sem frete.</p>
         </details>
         <details name="politicas">
           <summary>Troca, devolução e garantia</summary>
-          <p>Troca, devolução e garantia seguem a legislação aplicável e as condições confirmadas no atendimento. Confirme prazo e cobertura de garantia de cada produto no WhatsApp antes de fechar a compra.</p>
+          <p>Troca, devolução e garantia seguem a legislação aplicável e as condições confirmadas no atendimento. Itens recondicionados ou sem caixa estão sinalizados nos cards — confirme prazo e cobertura antes da compra.</p>
         </details>
         <details name="politicas">
           <summary>Privacidade e dados locais</summary>
-          <p>O carrinho, a distância estimada e a opção de urgência ficam salvos apenas no navegador do seu dispositivo (localStorage) para não perder sua seleção. Os dados enviados na mensagem são usados somente para atendimento pelo WhatsApp.</p>
+          <p>O carrinho, a distância estimada e a opção de urgência ficam salvos apenas no navegador do seu dispositivo (localStorage). Os dados enviados na mensagem são usados somente para atendimento pelo WhatsApp.</p>
         </details>
       </div>
     </section>
@@ -1743,152 +1381,57 @@
     (() => {
       "use strict";
 
-      /* CONFIGURAÇÃO: edite WhatsApp, Pix, catálogo ou limite máximo por item abaixo. */
       const CONFIG = {
         whatsapp: "5511997437637",
         pix: "braudock@gmail.com",
         descontoKit: 0.10,
-        limitePorItem: 10
+        limitePorItem: 10,
+        pageSize: 24
       };
 
-      const produtos = [
-        {
-          nome: "Game Stick",
-          categoria: "Games",
-          sku: "Confirmar no WhatsApp",
-          preco: 123.41,
-          img: "./img/game-stick.webp",
-          slideImg: "./img/game-stick-tv.webp",
-          slideAlt: "Game Stick conectado à TV exibindo jogo retrô",
-          slideWidth: 960,
-          slideHeight: 720,
-          tag: "DESTAQUE",
-          desc: "Videogame portátil para TV: plugue, jogue e divirta-se com milhares de clássicos."
-        },
-        {
-          nome: "Câmera Lâmpada",
-          categoria: "Segurança",
-          sku: "Confirmar no WhatsApp",
-          preco: 49.90,
-          img: "./img/camera-lampada.webp",
-          slideImg: "./img/camera-lampada-uso.webp",
-          slideAlt: "Câmera Lâmpada instalada no teto de varanda ao entardecer",
-          slideWidth: 960,
-          slideHeight: 720,
-          tag: "SEGURANÇA",
-          desc: "Câmera de segurança no formato de lâmpada: rosqueou, conectou, protegeu."
-        },
-        {
-          nome: "Projetor",
-          categoria: "Cinema",
-          sku: "Confirmar no WhatsApp",
-          preco: 170.91,
-          img: "./img/projetor.webp",
-          slideImg: "./img/projetor-cinema.webp",
-          slideAlt: "Projetor portátil em sala escura com imagem projetada na parede",
-          slideWidth: 1200,
-          slideHeight: 750,
-          tag: "CINEMA EM CASA",
-          desc: "Cinema em casa: projete filmes, séries e jogos em tela gigante."
-        },
-        {
-          nome: "Lanterna",
-          categoria: "Iluminação",
-          sku: "SKU054",
-          preco: 29.90,
-          img: "./img/lanterna.webp",
-          slideImg: "./img/lanterna-detalhe.webp",
-          slideAlt: "Detalhe frontal e lateral dos 35 LEDs da Lanterna SKU054",
-          slideWidth: 960,
-          slideHeight: 720,
-          tag: "OFERTA • SKU054",
-          desc: "Lanterna portátil com LEDs laterais (modelo 35 LEDs). Confirme alimentação e itens inclusos no atendimento."
-        }
+      const SLIDES = [
+        { sku: "SKU003", nome: "Game Stick", preco: 123.41, cat: "Games", img: "./img/game-stick-tv.webp", alt: "Game Stick conectado à TV exibindo jogo retrô", w: 960, h: 720 },
+        { sku: "SKU006", nome: "Câmera Lâmpada", preco: 49.90, cat: "Segurança", img: "./img/camera-lampada-uso.webp", alt: "Câmera Lâmpada instalada no teto de varanda ao entardecer", w: 960, h: 720 },
+        { sku: "SKU007", nome: "Projetor", preco: 170.91, cat: "Cinema & Telas", img: "./img/projetor-cinema.webp", alt: "Projetor portátil em sala escura com imagem projetada na parede", w: 1200, h: 750 },
+        { sku: "SKU054", nome: "Lanterna", preco: 29.90, cat: "Iluminação", img: "./img/lanterna-detalhe.webp", alt: "Detalhe frontal e lateral dos 35 LEDs da Lanterna SKU054", w: 960, h: 720 }
       ];
 
-      const kits = [
-        {
-          nome: "Kit Mecânico",
-          para: "🔧 PARA MECÂNICOS",
-          itens: [3, 1],
-          desc: "Lanterna para enxergar cada detalhe + Câmera Lâmpada monitorando a oficina."
-        },
-        {
-          nome: "Kit Família",
-          para: "👨‍👩‍👧 PARA A FAMÍLIA",
-          itens: [0, 2],
-          desc: "Game Stick para jogar junto + Projetor para o cinema em casa de sexta à noite."
-        },
-        {
-          nome: "Kit Loja Segura",
-          para: "🏪 PARA LOJISTAS",
-          itens: [1, 1, 3],
-          desc: "2× Câmera Lâmpada monitorando a loja e o estoque + Lanterna para emergências."
-        }
+      const KITS = [
+        { id: "k0", nome: "Kit Mecânico", para: "🔧 PARA MECÂNICOS", skus: ["SKU054", "SKU006"], desc: "Lanterna para enxergar cada detalhe + Câmera Lâmpada monitorando a oficina." },
+        { id: "k1", nome: "Kit Família", para: "👨‍👩‍👧 PARA A FAMÍLIA", skus: ["SKU003", "SKU007"], desc: "Game Stick para jogar junto + Projetor para o cinema em casa de sexta à noite." },
+        { id: "k2", nome: "Kit Loja Segura", para: "🏪 PARA LOJISTAS", skus: ["SKU006", "SKU006", "SKU054"], desc: "2× Câmera Lâmpada monitorando a loja e o estoque + Lanterna para emergências." }
       ];
+
+      const LEGACY_MAP = { "0": "SKU003", "1": "SKU006", "2": "SKU007", "3": "SKU054" };
 
       const $ = (sel) => document.querySelector(sel);
       const $$ = (sel) => [...document.querySelectorAll(sel)];
       const round2 = (n) => Math.round((n + Number.EPSILON) * 100) / 100;
       const brl = (v) => round2(v).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
       const norm = (s) => (s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
-      const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+      const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+      const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-      function resumirItensKit(indices) {
-        const counts = new Map();
-        indices.forEach((idx) => {
-          const nome = produtos[idx].nome;
-          counts.set(nome, (counts.get(nome) || 0) + 1);
-        });
-        return [...counts.entries()]
-          .map(([nome, qtd]) => (qtd > 1 ? `${qtd}× ${nome}` : nome))
-          .join(" + ");
-      }
+      let produtos = [];
+      let prodMap = new Map();
+      let filtrados = [];
+      let limiteVisivel = CONFIG.pageSize;
+      let carrinho = {};
 
-      const somaKit = (k) => round2(k.itens.reduce((s, i) => s + produtos[i].preco, 0));
-      const precoKit = (k) => round2(somaKit(k) * (1 - CONFIG.descontoKit));
-
-      function itemCarrinho(id) {
-        const key = String(id);
-        if (key.startsWith("k")) {
-          const k = kits[Number(key.slice(1))];
-          if (!k) return null;
-          return {
-            nome: `🎁 ${k.nome} (${resumirItensKit(k.itens)}) — 10% OFF`,
-            nomeCurto: k.nome,
-            preco: precoKit(k),
-            img: produtos[k.itens[0]].img
-          };
-        }
-        const idx = Number(key);
-        if (!Number.isInteger(idx) || !produtos[idx]) return null;
-        return {
-          nome: produtos[idx].nome,
-          nomeCurto: produtos[idx].nome,
-          preco: produtos[idx].preco,
-          img: produtos[idx].img
-        };
-      }
-
-      /* Request ID persisted per tab/session */
-      function obterNumeroSolicitacao() {
+      /* Session Request ID */
+      const NUM_SOLICITACAO = (() => {
         try {
           let num = sessionStorage.getItem("braudock-solicitacao");
           if (!num) {
             const d = new Date();
-            const y = d.getFullYear();
-            const m = String(d.getMonth() + 1).padStart(2, "0");
-            const dia = String(d.getDate()).padStart(2, "0");
-            num = `BRD-${y}${m}${dia}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
+            num = `BRD-${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
             sessionStorage.setItem("braudock-solicitacao", num);
           }
           return num;
         } catch {
           return "BRD-" + Math.random().toString(36).slice(2, 6).toUpperCase();
         }
-      }
-
-      const NUM_SOLICITACAO = obterNumeroSolicitacao();
+      })();
 
       /* Toast */
       const toastEl = $("#toast");
@@ -1899,7 +1442,7 @@
         toastEl._h = setTimeout(() => toastEl.classList.remove("on"), 2600);
       }
 
-      /* Build Lightbox */
+      /* Lightbox */
       const lightbox = $("#lightbox");
       const lightboxImg = $("#lightboxImg");
       const lightboxTitle = $("#lightboxTitle");
@@ -1914,10 +1457,8 @@
           fecharFoto.focus();
         }
       }
-
       fecharFoto.addEventListener("click", () => lightbox.close());
 
-      // Light-dismiss fallback for browsers without <dialog closedby="any">
       if (!("closedBy" in HTMLDialogElement.prototype)) {
         const outside = (e) => {
           const r = lightbox.getBoundingClientRect();
@@ -1925,142 +1466,254 @@
         };
         let pressedOutside = false;
         lightbox.addEventListener("pointerdown", (e) => { pressedOutside = outside(e); });
-        lightbox.addEventListener("pointerup", (e) => {
-          if (pressedOutside && outside(e)) lightbox.close();
-        });
+        lightbox.addEventListener("pointerup", (e) => { if (pressedOutside && outside(e)) lightbox.close(); });
       }
 
-      /* Render Carousel, Products & Kits */
+      /* Render Carousel */
       const trilho = $("#trilho");
       const dotsBox = $("#carouselDots");
-      const grid = $("#grid");
-      const kitsGrid = $("#kitsGrid");
-      const filtroCat = $("#filtroCat");
-
-      produtos.forEach((p, i) => {
-        const slide = document.createElement("figure");
-        slide.className = "slide";
-        slide.setAttribute("role", "group");
-        slide.setAttribute("aria-roledescription", "slide");
-        slide.setAttribute("aria-label", `${i + 1} de ${produtos.length}: ${p.nome}`);
-        slide.innerHTML = `
-          <button type="button" class="slide-zoom" data-zoom-src="${esc(p.slideImg)}" data-zoom-alt="${esc(p.slideAlt)}" aria-label="Ampliar foto: ${esc(p.nome)}">
-            <img src="${esc(p.slideImg)}" alt="${esc(p.slideAlt)}" width="${p.slideWidth}" height="${p.slideHeight}" loading="lazy">
+      SLIDES.forEach((s, i) => {
+        const fig = document.createElement("figure");
+        fig.className = "slide";
+        fig.setAttribute("role", "group");
+        fig.setAttribute("aria-roledescription", "slide");
+        fig.setAttribute("aria-label", `${i + 1} de ${SLIDES.length}: ${s.nome}`);
+        fig.innerHTML = `
+          <button type="button" class="slide-zoom" data-zoom-src="${esc(s.img)}" data-zoom-alt="${esc(s.alt)}" aria-label="Ampliar foto: ${esc(s.nome)}">
+            <img src="${esc(s.img)}" alt="${esc(s.alt)}" width="${s.w}" height="${s.h}">
           </button>
-          <figcaption>${esc(p.nome)}<small>${esc(brl(p.preco))} • ${esc(p.categoria)}</small></figcaption>
+          <figcaption>${esc(s.nome)}<small>${esc(brl(s.preco))} • ${esc(s.cat)}</small></figcaption>
         `;
-        trilho.appendChild(slide);
+        trilho.appendChild(fig);
 
         const dot = document.createElement("button");
         dot.type = "button";
-        dot.setAttribute("aria-label", `Ir para foto ${i + 1}: ${p.nome}`);
+        dot.setAttribute("aria-label", `Ir para foto ${i + 1}: ${s.nome}`);
         dot.setAttribute("aria-current", i === 0 ? "true" : "false");
         dot.dataset.slideIndex = String(i);
         dotsBox.appendChild(dot);
-
-        const card = document.createElement("article");
-        card.className = "card";
-        card.dataset.cat = p.categoria;
-        card.dataset.search = norm(`${p.nome} ${p.categoria} ${p.desc} ${p.sku} ${p.tag}`);
-        card.innerHTML = `
-          <div class="visual">
-            <span class="tag">${esc(p.tag)}</span>
-            <button type="button" class="img-zoom-btn" data-zoom-src="${esc(p.img)}" data-zoom-alt="Foto real: ${esc(p.nome)}" aria-label="Ampliar foto: ${esc(p.nome)}">
-              <img src="${esc(p.img)}" alt="${esc(p.nome)}" width="800" height="800" loading="lazy">
-            </button>
-          </div>
-          <div class="corpo">
-            <h3>${esc(p.nome)}</h3>
-            <p class="card-desc">${esc(p.desc)}</p>
-            <div class="preco">${esc(brl(p.preco))}<small>à vista no Pix</small></div>
-            <button type="button" class="btn" data-add="${i}">🛒 Adicionar ao carrinho</button>
-            <div class="info-extra">
-              <p><strong>Categoria:</strong> ${esc(p.categoria)}</p>
-              <p><strong>SKU:</strong> ${esc(p.sku)}</p>
-              <details>
-                <summary>Especificações, garantia e acessórios</summary>
-                <p>Confirme especificações técnicas, garantia, acessórios inclusos e compatibilidade no WhatsApp antes de fechar a compra.</p>
-              </details>
-            </div>
-          </div>
-        `;
-        grid.appendChild(card);
       });
 
-      [...new Set(produtos.map((p) => p.categoria))].forEach((cat) => {
-        const opt = document.createElement("option");
-        opt.value = cat;
-        opt.textContent = cat;
-        filtroCat.appendChild(opt);
-      });
-
-      kits.forEach((k, ki) => {
-        const cheio = somaKit(k);
-        const promo = precoKit(k);
-        const economia = round2(cheio - promo);
-        const composicao = resumirItensKit(k.itens);
-
-        const uniqueThumbs = [...new Set(k.itens)];
-        const fotosHtml = uniqueThumbs
-          .slice(0, 2)
-          .map((idx) => {
-            const prod = produtos[idx];
-            return `<button type="button" class="foto-btn" data-zoom-src="${esc(prod.img)}" data-zoom-alt="${esc(prod.nome)}" aria-label="Ampliar foto: ${esc(prod.nome)}"><img src="${esc(prod.img)}" alt="${esc(prod.nome)}" width="800" height="800" loading="lazy"></button>`;
-          })
-          .join("");
-
-        const card = document.createElement("article");
-        card.className = "card kit";
-        card.innerHTML = `
-          <div class="para">${esc(k.para)} • 10% OFF</div>
-          <h3>${esc(k.nome)}</h3>
-          <p>${esc(k.desc)}</p>
-          <div class="fotos">${fotosHtml}</div>
-          <p class="kit-composicao">Inclui: ${esc(composicao)}</p>
-          <div class="preco"><s>${esc(brl(cheio))}</s>${esc(brl(promo))}<small>o kit • economia de ${esc(brl(economia))}</small></div>
-          <button type="button" class="btn" data-add-kit="${ki}">🎁 Adicionar kit</button>
-          <div class="info-extra">
-            <p>Disponibilidade dos itens sujeita à confirmação no WhatsApp.</p>
-          </div>
-        `;
-        kitsGrid.appendChild(card);
-      });
-
-      /* Search & Filter */
-      const buscaInput = $("#buscaProd");
-      const resultadoBusca = $("#resultadoBusca");
-      const limparFiltrosBtn = $("#limparFiltros");
-      const productCards = $$("#grid .card");
-
-      function filtrarProdutos() {
-        const q = norm(buscaInput.value);
-        const cat = filtroCat.value;
-        let visiveis = 0;
-
-        productCards.forEach((card) => {
-          const ok = (!q || card.dataset.search.includes(q)) && (!cat || card.dataset.cat === cat);
-          card.hidden = !ok;
-          if (ok) visiveis++;
+      /* Kit Helpers */
+      function resumirSkus(skus) {
+        const counts = new Map();
+        skus.forEach((sku) => {
+          const p = prodMap.get(sku);
+          const nome = p ? p.nome : sku;
+          counts.set(nome, (counts.get(nome) || 0) + 1);
         });
-
-        resultadoBusca.textContent = visiveis
-          ? `${visiveis} produto(s) encontrado(s).`
-          : "Nenhum produto encontrado. Limpe a busca ou escolha outra categoria.";
-        limparFiltrosBtn.hidden = !(q || cat);
+        return [...counts.entries()].map(([n, q]) => (q > 1 ? `${q}× ${n}` : n)).join(" + ");
       }
 
-      buscaInput.addEventListener("input", filtrarProdutos);
-      filtroCat.addEventListener("change", filtrarProdutos);
+      function kitInfo(k) {
+        const base = round2(k.skus.reduce((s, sku) => {
+          const p = prodMap.get(sku);
+          return s + (p && p.preco != null ? p.preco : 0);
+        }, 0));
+        const promo = round2(base * (1 - CONFIG.descontoKit));
+        return { base, promo, economia: round2(base - promo) };
+      }
+
+      function itemCarrinho(id) {
+        const key = String(id);
+        if (key.startsWith("k")) {
+          const k = KITS.find((x) => x.id === key);
+          if (!k) return null;
+          const { promo } = kitInfo(k);
+          const first = prodMap.get(k.skus[0]);
+          return {
+            nome: `🎁 ${k.nome} (${resumirSkus(k.skus)}) — 10% OFF`,
+            nomeCurto: k.nome,
+            preco: promo,
+            digital: false,
+            img: first ? first.img : "./img/game-stick.webp"
+          };
+        }
+        const p = prodMap.get(key);
+        if (!p) return null;
+        return {
+          nome: `${p.nome} (${p.sku})`,
+          nomeCurto: p.nome,
+          sku: p.sku,
+          preco: p.preco != null ? Number(p.preco) : null,
+          digital: Boolean(p.digital),
+          img: p.img
+        };
+      }
+
+      function renderKits() {
+        const kitsGrid = $("#kitsGrid");
+        kitsGrid.innerHTML = "";
+        KITS.forEach((k) => {
+          const { base, promo, economia } = kitInfo(k);
+          const composicao = resumirSkus(k.skus);
+          const uniqueImgs = [...new Set(k.skus)].slice(0, 2);
+          const fotosHtml = uniqueImgs.map((sku) => {
+            const p = prodMap.get(sku) || { img: "./img/sem-foto.svg", nome: sku };
+            return `<button type="button" class="foto-btn" data-zoom-src="${esc(p.img)}" data-zoom-alt="${esc(p.nome)}" aria-label="Ampliar foto: ${esc(p.nome)}"><img src="${esc(p.img)}" alt="${esc(p.nome)}" width="480" height="480" loading="lazy"></button>`;
+          }).join("");
+
+          const el = document.createElement("article");
+          el.className = "card kit";
+          el.innerHTML = `
+            <div class="para">${esc(k.para)} • 10% OFF</div>
+            <h3>${esc(k.nome)}</h3>
+            <p>${esc(k.desc)}</p>
+            <div class="fotos">${fotosHtml}</div>
+            <p class="kit-composicao">Inclui: ${esc(composicao)}</p>
+            <div class="preco"><s>${esc(brl(base))}</s>${esc(brl(promo))}<small>o kit • economia de ${esc(brl(economia))}</small></div>
+            <button type="button" class="btn" data-add-kit="${esc(k.id)}">🎁 Adicionar kit</button>
+            <div class="info-extra"><p>Disponibilidade dos itens sujeita à confirmação no WhatsApp.</p></div>
+          `;
+          kitsGrid.appendChild(el);
+        });
+      }
+
+      /* Render Catalog Card */
+      function cardHtml(p) {
+        const hasPrice = p.preco != null;
+        const isPlaceholder = p.img.endsWith("sem-foto.svg");
+        const tagClass = p.digital ? "tag digital" : (hasPrice ? "tag" : "tag consulta");
+        const tagLabel = p.destaque ? p.tag : (p.digital ? "DIGITAL" : (hasPrice ? "COM PREÇO" : "SOB CONSULTA"));
+        const precoHtml = hasPrice
+          ? `<div class="preco">${p.precoCheio ? `<s>${esc(brl(p.precoCheio))}</s>` : ""}${esc(brl(p.preco))}<small>${p.digital ? "entrega digital • à vista" : "à vista no Pix"}${p.estoque ? ` • estoque ref.: ${esc(p.estoque)}` : ""}</small></div>`
+          : `<div class="preco sob-consulta">Preço sob consulta<small>Solicite valor no WhatsApp</small></div>`;
+        const btnHtml = hasPrice
+          ? `<button type="button" class="btn" data-add="${esc(p.sku)}">🛒 Adicionar ao carrinho</button>`
+          : `<button type="button" class="btn quote" data-add="${esc(p.sku)}">💬 Adicionar à cotação</button>`;
+        const mediaHtml = isPlaceholder
+          ? `<img src="${esc(p.img)}" alt="${esc(p.nome)} (sem foto no cadastro)" width="480" height="480" loading="lazy">`
+          : `<button type="button" class="img-zoom-btn" data-zoom-src="${esc(p.img)}" data-zoom-alt="${esc(p.nome)} (${esc(p.sku)})" aria-label="Ampliar foto: ${esc(p.nome)}"><img src="${esc(p.img)}" alt="${esc(p.nome)}" width="480" height="480" loading="lazy"></button>`;
+        const refsText = p.refs && p.refs.length ? ` • Ref. agrupada: ${p.refs.join(", ")}` : "";
+
+        return `
+          <article class="card">
+            <div class="visual${isPlaceholder ? " no-zoom" : ""}">
+              <span class="${tagClass}">${esc(tagLabel)}</span>
+              ${mediaHtml}
+              ${p.aviso ? `<span class="aviso-badge">⚠ ${esc(p.aviso)}</span>` : ""}
+            </div>
+            <div class="corpo">
+              <div class="sku-line"><span>${esc(p.sku)}</span><span class="cat-pill">${esc(p.categoria)}</span></div>
+              <h3>${esc(p.nome)}</h3>
+              <p class="card-desc">${esc(p.desc)}</p>
+              ${precoHtml}
+              ${btnHtml}
+              <div class="info-extra">
+                <details>
+                  <summary>Detalhes e SKU</summary>
+                  <p>${esc(p.desc)}</p>
+                  <p><strong>Código:</strong> ${esc(p.sku)}${esc(refsText)}</p>
+                  ${p.aviso ? `<p><strong>Observação:</strong> ${esc(p.aviso)}.</p>` : ""}
+                  <p>Confirme disponibilidade, garantia e itens inclusos no atendimento pelo WhatsApp.</p>
+                </details>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      /* Filter, Sort & Paginate */
+      const grid = $("#grid");
+      const buscaInput = $("#buscaProd");
+      const filtroCat = $("#filtroCat");
+      const filtroTipo = $("#filtroTipo");
+      const ordemProd = $("#ordemProd");
+      const resultadoBusca = $("#resultadoBusca");
+      const limparFiltrosBtn = $("#limparFiltros");
+      const paginacao = $("#paginacao");
+      const pagInfo = $("#pagInfo");
+      const btnMais = $("#btnMais");
+      const btnVerTodos = $("#btnVerTodos");
+
+      function aplicarFiltros(resetPagina = true) {
+        if (resetPagina) limiteVisivel = CONFIG.pageSize;
+
+        const q = norm(buscaInput.value);
+        const cat = filtroCat.value;
+        const tipo = filtroTipo.value;
+        const ordem = ordemProd.value;
+
+        filtrados = produtos.filter((p) => {
+          if (cat && p.categoria !== cat) return false;
+          if (tipo === "preco" && p.preco == null) return false;
+          if (tipo === "consulta" && p.preco != null) return false;
+          if (tipo === "digital" && !p.digital) return false;
+          if (q && !p._search.includes(q)) return false;
+          return true;
+        });
+
+        filtrados.sort((a, b) => {
+          if (ordem === "menor") {
+            if (a.preco == null && b.preco == null) return a.nome.localeCompare(b.nome, "pt-BR");
+            if (a.preco == null) return 1;
+            if (b.preco == null) return -1;
+            return a.preco - b.preco;
+          }
+          if (ordem === "maior") {
+            if (a.preco == null && b.preco == null) return a.nome.localeCompare(b.nome, "pt-BR");
+            if (a.preco == null) return 1;
+            if (b.preco == null) return -1;
+            return b.preco - a.preco;
+          }
+          if (ordem === "az") return a.nome.localeCompare(b.nome, "pt-BR");
+          if (ordem === "sku") return a.sku.localeCompare(b.sku, "pt-BR");
+          // destaques (default order loaded from JSON)
+          return a._idx - b._idx;
+        });
+
+        renderCatalogo();
+      }
+
+      function renderCatalogo() {
+        const total = filtrados.length;
+        const temFiltro = Boolean(buscaInput.value.trim() || filtroCat.value || filtroTipo.value || ordemProd.value !== "destaques");
+        limparFiltrosBtn.hidden = !temFiltro;
+
+        if (!total) {
+          grid.innerHTML = `<div class="estado-box"><p><strong>Nenhum produto encontrado.</strong></p><p>Tente outro termo, SKU ou limpe os filtros para ver os ${produtos.length} itens do catálogo.</p></div>`;
+          resultadoBusca.textContent = "0 produtos encontrados.";
+          paginacao.hidden = true;
+          return;
+        }
+
+        const fatia = filtrados.slice(0, limiteVisivel);
+        grid.innerHTML = fatia.map(cardHtml).join("");
+        resultadoBusca.textContent = `Mostrando ${fatia.length} de ${total} produto(s).`;
+
+        const restantes = total - fatia.length;
+        if (restantes > 0) {
+          paginacao.hidden = false;
+          pagInfo.textContent = `Exibindo ${fatia.length} de ${total} produto(s) nesta seleção.`;
+          btnMais.textContent = `Mostrar mais (${Math.min(CONFIG.pageSize, restantes)})`;
+          btnVerTodos.textContent = `Ver todos (${total})`;
+        } else {
+          paginacao.hidden = true;
+        }
+      }
+
+      buscaInput.addEventListener("input", () => aplicarFiltros(true));
+      filtroCat.addEventListener("change", () => aplicarFiltros(true));
+      filtroTipo.addEventListener("change", () => aplicarFiltros(true));
+      ordemProd.addEventListener("change", () => aplicarFiltros(true));
       limparFiltrosBtn.addEventListener("click", () => {
         buscaInput.value = "";
         filtroCat.value = "";
-        filtrarProdutos();
+        filtroTipo.value = "";
+        ordemProd.value = "destaques";
+        aplicarFiltros(true);
         buscaInput.focus();
       });
-      filtrarProdutos();
+      btnMais.addEventListener("click", () => {
+        limiteVisivel += CONFIG.pageSize;
+        renderCatalogo();
+      });
+      btnVerTodos.addEventListener("click", () => {
+        limiteVisivel = filtrados.length;
+        renderCatalogo();
+      });
 
-      /* State (persisted safely in localStorage) */
-      let carrinho = {};
+      /* State Persistence (with legacy ID migration) */
       const kmInput = $("#km");
       const kmErro = $("#kmErro");
       const urgenteInput = $("#urgente");
@@ -2069,9 +1722,10 @@
         try {
           const salvo = JSON.parse(localStorage.getItem("braudock-carrinho") || "{}");
           if (salvo && typeof salvo === "object") {
-            Object.keys(salvo).forEach((id) => {
-              const q = Math.min(CONFIG.limitePorItem, Math.floor(Number(salvo[id])));
-              if (itemCarrinho(id) && q > 0) carrinho[id] = q;
+            Object.keys(salvo).forEach((rawId) => {
+              const id = LEGACY_MAP[rawId] || rawId;
+              const q = Math.min(CONFIG.limitePorItem, Math.floor(Number(salvo[rawId])));
+              if (itemCarrinho(id) && q > 0) carrinho[id] = Math.min(CONFIG.limitePorItem, (carrinho[id] || 0) + q);
             });
           }
           const prefs = JSON.parse(localStorage.getItem("braudock-frete-prefs") || "{}");
@@ -2091,12 +1745,10 @@
             km: kmInput.value.trim(),
             urgente: urgenteInput.checked
           }));
-        } catch {
-          /* ignore storage quota / private mode */
-        }
+        } catch { /* ignore */ }
       }
 
-      /* Freight calculation (comma-safe & rounded to cents) */
+      /* Freight Math */
       function parseKm(raw) {
         const cleaned = String(raw || "").trim().replace(/\s+/g, "").replace(",", ".");
         if (!cleaned) return { estado: "vazio", valor: NaN };
@@ -2131,26 +1783,26 @@
         const item = itemCarrinho(key);
         if (!item) return;
         if ((carrinho[key] || 0) >= CONFIG.limitePorItem) {
-          toast(`Limite de ${CONFIG.limitePorItem} por item nesta solicitação. Para mais, confirme no WhatsApp.`);
+          toast(`Limite de ${CONFIG.limitePorItem} por item nesta solicitação.`);
           return;
         }
         carrinho[key] = (carrinho[key] || 0) + 1;
         resetarConfirmacaoLimpar();
-        render();
-        toast(msgCustom || `✅ ${item.nomeCurto} no carrinho!`);
+        renderCarrinho();
+        toast(msgCustom || (item.preco != null ? `✅ ${item.nomeCurto} no carrinho!` : `💬 ${item.nomeCurto} adicionado à cotação!`));
       }
 
       function mudar(id, delta) {
         const key = String(id);
         if (!carrinho[key]) return;
         if (delta > 0 && carrinho[key] >= CONFIG.limitePorItem) {
-          toast(`Limite de ${CONFIG.limitePorItem} por item nesta solicitação. Para mais, confirme no WhatsApp.`);
+          toast(`Limite de ${CONFIG.limitePorItem} por item nesta solicitação.`);
           return;
         }
         carrinho[key] += delta;
         if (carrinho[key] <= 0) delete carrinho[key];
         resetarConfirmacaoLimpar();
-        render();
+        renderCarrinho();
       }
 
       function remover(id) {
@@ -2158,7 +1810,7 @@
         const item = itemCarrinho(key);
         delete carrinho[key];
         resetarConfirmacaoLimpar();
-        render();
+        renderCarrinho();
         if (item) toast(`🗑️ ${item.nomeCurto} removido.`);
       }
 
@@ -2172,50 +1824,41 @@
         }
         carrinho = {};
         resetarConfirmacaoLimpar();
-        render();
+        renderCarrinho();
         toast("Carrinho limpo.");
       });
 
-      /* Delegated clicks for catalog, kits, zoom, cart */
+      /* Delegated clicks */
       document.addEventListener("click", (e) => {
         const zoomBtn = e.target.closest("[data-zoom-src]");
-        if (zoomBtn) {
-          abrirFoto(zoomBtn.dataset.zoomSrc, zoomBtn.dataset.zoomAlt);
-          return;
-        }
+        if (zoomBtn) { abrirFoto(zoomBtn.dataset.zoomSrc, zoomBtn.dataset.zoomAlt); return; }
 
         const addBtn = e.target.closest("[data-add]");
-        if (addBtn) {
-          adicionar(addBtn.dataset.add);
-          return;
-        }
+        if (addBtn) { adicionar(addBtn.dataset.add); return; }
 
         const addKitBtn = e.target.closest("[data-add-kit]");
         if (addKitBtn) {
-          const ki = Number(addKitBtn.dataset.addKit);
-          if (kits[ki]) {
-            adicionar(`k${ki}`, `🎁 ${kits[ki].nome} (10% OFF) adicionado!`);
+          const k = KITS.find((x) => x.id === addKitBtn.dataset.addKit);
+          if (k) {
+            adicionar(k.id, `🎁 ${k.nome} (10% OFF) adicionado!`);
             $("#carrinho").scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth" });
           }
           return;
         }
 
         const qtyBtn = e.target.closest("[data-qty-id]");
-        if (qtyBtn) {
-          mudar(qtyBtn.dataset.qtyId, Number(qtyBtn.dataset.delta));
-          return;
-        }
+        if (qtyBtn) { mudar(qtyBtn.dataset.qtyId, Number(qtyBtn.dataset.delta)); return; }
 
         const remBtn = e.target.closest("[data-remove-id]");
-        if (remBtn) {
-          remover(remBtn.dataset.removeId);
-        }
+        if (remBtn) { remover(remBtn.dataset.removeId); }
       });
 
-      /* Render Cart & Single-Source WhatsApp Message */
+      /* Render Cart & WhatsApp */
       const itensBox = $("#itens");
       const qtdCarrinhoEl = $("#qtdCarrinho");
       const rSub = $("#rSub");
+      const rowConsulta = $("#rowConsulta");
+      const rConsulta = $("#rConsulta");
       const rFrete = $("#rFrete");
       const rTotal = $("#rTotal");
       const rNota = $("#rNota");
@@ -2231,41 +1874,61 @@
         $("#produtos").scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth" });
       }
 
-      function render() {
+      function renderCarrinho() {
         salvarEstado();
 
-        const ids = Object.keys(carrinho);
+        const ids = Object.keys(carrinho).filter((id) => itemCarrinho(id));
         const qtdTotal = ids.reduce((s, id) => s + carrinho[id], 0);
-        const sub = round2(ids.reduce((s, id) => s + itemCarrinho(id).preco * carrinho[id], 0));
+        let sub = 0;
+        let qtdConsulta = 0;
+        let temFisico = false;
+        const linhasPreco = [];
+        const linhasConsulta = [];
+
+        ids.forEach((id) => {
+          const item = itemCarrinho(id);
+          const q = carrinho[id];
+          if (!item.digital) temFisico = true;
+          if (item.preco != null) {
+            const lt = round2(item.preco * q);
+            sub = round2(sub + lt);
+            linhasPreco.push(`- ${item.nome} x${q} — ${brl(lt)}`);
+          } else {
+            qtdConsulta += q;
+            linhasConsulta.push(`- [Sob consulta] ${item.nome} x${q}`);
+          }
+        });
 
         qtdCarrinhoEl.textContent = String(qtdTotal);
         btnLimpar.hidden = ids.length === 0;
+        rowConsulta.hidden = qtdConsulta === 0;
+        rConsulta.textContent = `${qtdConsulta} item(ns)`;
 
         if (!ids.length) {
-          itensBox.innerHTML = `<div class="vazio">🛒 Seu carrinho está vazio.<br>Adicione um produto ou kit acima!</div>`;
+          itensBox.innerHTML = `<div class="vazio">🛒 Seu carrinho está vazio.<br>Adicione um produto, item de cotação ou kit acima!</div>`;
         } else {
-          itensBox.innerHTML = ids
-            .map((id) => {
-              const item = itemCarrinho(id);
-              const q = carrinho[id];
-              const lineTotal = round2(item.preco * q);
-              return `
-                <div class="item">
-                  <img src="${esc(item.img)}" alt="${esc(item.nomeCurto)}" width="64" height="64">
-                  <div class="info">
-                    <strong>${esc(item.nome)}</strong>
-                    <small>${esc(brl(item.preco))} un. • ${esc(brl(lineTotal))}</small>
-                    <button type="button" class="remover" data-remove-id="${esc(id)}" aria-label="Remover ${esc(item.nomeCurto)}">remover</button>
-                  </div>
-                  <div class="qtd">
-                    <button type="button" data-qty-id="${esc(id)}" data-delta="-1" aria-label="Diminuir quantidade de ${esc(item.nomeCurto)}">−</button>
-                    <span aria-label="Quantidade">${q}</span>
-                    <button type="button" data-qty-id="${esc(id)}" data-delta="1" aria-label="Aumentar quantidade de ${esc(item.nomeCurto)}">+</button>
-                  </div>
+          itensBox.innerHTML = ids.map((id) => {
+            const item = itemCarrinho(id);
+            const q = carrinho[id];
+            const precoLabel = item.preco != null
+              ? `${esc(brl(item.preco))} un. • ${esc(brl(round2(item.preco * q)))}`
+              : `<span class="tag-item-consulta">Sob consulta no WhatsApp</span>`;
+            return `
+              <div class="item">
+                <img src="${esc(item.img)}" alt="${esc(item.nomeCurto)}" width="64" height="64">
+                <div class="info">
+                  <strong>${esc(item.nome)}</strong>
+                  <small>${precoLabel}</small>
+                  <button type="button" class="remover" data-remove-id="${esc(id)}" aria-label="Remover ${esc(item.nomeCurto)}">remover</button>
                 </div>
-              `;
-            })
-            .join("");
+                <div class="qtd">
+                  <button type="button" data-qty-id="${esc(id)}" data-delta="-1" aria-label="Diminuir quantidade de ${esc(item.nomeCurto)}">−</button>
+                  <span aria-label="Quantidade">${q}</span>
+                  <button type="button" data-qty-id="${esc(id)}" data-delta="1" aria-label="Aumentar quantidade de ${esc(item.nomeCurto)}">+</button>
+                </div>
+              </div>
+            `;
+          }).join("");
         }
 
         const parsedKm = parseKm(kmInput.value);
@@ -2273,7 +1936,7 @@
         let freteBase = null;
         let freteFinal = null;
 
-        if (parsedKm.estado === "invalido") {
+        if (temFisico && parsedKm.estado === "invalido") {
           kmInput.setAttribute("aria-invalid", "true");
           kmErro.textContent = "Informe uma distância válida maior que 0 km (ex.: 5 ou 5,5).";
         } else {
@@ -2281,66 +1944,73 @@
           kmErro.textContent = "";
         }
 
-        if (parsedKm.estado === "ok") {
+        if (temFisico && parsedKm.estado === "ok") {
           freteBase = calcularFreteBase(parsedKm.valor);
-          if (freteBase !== null) {
-            freteFinal = urg ? round2(freteBase * 1.30) : freteBase;
-          }
+          if (freteBase !== null) freteFinal = urg ? round2(freteBase * 1.30) : freteBase;
         }
 
         rSub.textContent = brl(sub);
+        const sufixoConsulta = qtdConsulta > 0 ? " + cotação" : "";
 
         let freteTextoMsg = "a consultar";
-        let totalTextoMsg = `${brl(sub)} + frete a consultar`;
+        let totalTextoMsg = `${brl(sub)} + frete a consultar${sufixoConsulta}`;
 
         if (!ids.length) {
           rFrete.textContent = "—";
           rTotal.textContent = brl(0);
-          rNota.textContent = "Adicione itens para calcular o frete.";
+          rNota.textContent = "Adicione itens para calcular o frete ou solicitar cotação.";
+        } else if (!temFisico) {
+          rFrete.textContent = "Não se aplica";
+          rTotal.textContent = `${brl(sub)}${sufixoConsulta}`;
+          rNota.textContent = "Carrinho contém apenas item(ns) digital(is) — sem frete físico.";
+          freteTextoMsg = "não se aplica (item digital)";
+          totalTextoMsg = `${brl(sub)}${sufixoConsulta}`;
         } else if (parsedKm.estado === "vazio") {
           rFrete.textContent = "—";
-          rTotal.textContent = `${brl(sub)} + frete`;
+          rTotal.textContent = `${brl(sub)} + frete${sufixoConsulta}`;
           rNota.textContent = "Informe a distância em km acima para estimar o frete.";
         } else if (parsedKm.estado === "invalido") {
           rFrete.textContent = "—";
-          rTotal.textContent = `${brl(sub)} + frete`;
+          rTotal.textContent = `${brl(sub)} + frete${sufixoConsulta}`;
           rNota.textContent = "Corrija a distância em km para calcular o frete.";
         } else if (freteFinal === null) {
+          const kmLabel = String(parsedKm.valor).replace(".", ",");
           rFrete.textContent = "consultar";
-          rTotal.textContent = `${brl(sub)} + frete`;
-          rNota.textContent = `Distância acima de 25 km (${String(parsedKm.valor).replace(".", ",")} km): frete e prazo sob consulta no WhatsApp.`;
-          freteTextoMsg = `a consultar (${String(parsedKm.valor).replace(".", ",")} km${urg ? ", urgente" : ""})`;
+          rTotal.textContent = `${brl(sub)} + frete${sufixoConsulta}`;
+          rNota.textContent = `Distância acima de 25 km (${kmLabel} km): frete e prazo sob consulta no WhatsApp.`;
+          freteTextoMsg = `a consultar (${kmLabel} km${urg ? ", urgente" : ""})`;
         } else {
           const kmLabel = String(parsedKm.valor).replace(".", ",");
+          const totalNum = round2(sub + freteFinal);
           rFrete.textContent = brl(freteFinal) + (urg ? " (urgente +30%)" : "");
-          rTotal.textContent = brl(round2(sub + freteFinal));
-          rNota.textContent = `Distância informada: ${kmLabel} km${urg ? " • com acréscimo de urgência (+30%)" : ""}.`;
+          rTotal.textContent = `${brl(totalNum)}${sufixoConsulta}`;
+          rNota.textContent = `Distância informada: ${kmLabel} km${urg ? " • com urgência (+30%)" : ""}.${qtdConsulta > 0 ? " Inclui itens sob consulta a confirmar." : ""}`;
           freteTextoMsg = `${brl(freteFinal)} (${kmLabel} km${urg ? ", urgente +30%" : ""})`;
-          totalTextoMsg = brl(round2(sub + freteFinal));
+          totalTextoMsg = `${brl(totalNum)}${sufixoConsulta}`;
         }
 
-        const linhasMsg = [
-          "Olá, BRAUDOCK STORE! Quero enviar uma solicitação de compra:",
+        const msgParts = [
+          "Olá, BRAUDOCK STORE! Quero enviar uma solicitação:",
           `Solicitação: ${NUM_SOLICITACAO}`,
-          "",
-          ...ids.map((id) => {
-            const item = itemCarrinho(id);
-            const q = carrinho[id];
-            return `- ${item.nome} x${q} — ${brl(round2(item.preco * q))}`;
-          }),
-          "",
-          `Subtotal: ${brl(sub)}`,
+          ""
+        ];
+        if (linhasPreco.length) {
+          msgParts.push("Itens com preço definido:", ...linhasPreco, "");
+        }
+        if (linhasConsulta.length) {
+          msgParts.push("Itens para cotação (sob consulta):", ...linhasConsulta, "");
+        }
+        msgParts.push(
+          `Subtotal (preço definido): ${brl(sub)}`,
           `Frete: ${freteTextoMsg}`,
           `Total estimado: ${totalTextoMsg}`,
           `Pix: ${CONFIG.pix}`,
           "",
           "Solicitação sujeita à confirmação de disponibilidade, preço final, frete e prazo."
-        ];
+        );
 
         const vazio = ids.length === 0;
-        const href = vazio
-          ? "#produtos"
-          : `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(linhasMsg.join("\n"))}`;
+        const href = vazio ? "#produtos" : `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msgParts.join("\n"))}`;
 
         [btnWhats, stickyWhats].forEach((link) => {
           link.setAttribute("aria-disabled", vazio ? "true" : "false");
@@ -2357,10 +2027,10 @@
         });
       }
 
-      kmInput.addEventListener("input", render);
-      urgenteInput.addEventListener("change", render);
+      kmInput.addEventListener("input", renderCarrinho);
+      urgenteInput.addEventListener("change", renderCarrinho);
 
-      /* Copy Pix key */
+      /* Copy Pix */
       $("#btnCopiarPix").addEventListener("click", async () => {
         const chave = CONFIG.pix;
         try {
@@ -2382,13 +2052,11 @@
         }
       });
 
-      /* Navigation button */
-      const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       $("#btnCarrinho").addEventListener("click", () => {
         $("#carrinho").scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth" });
       });
 
-      /* Carousel controls, dots, live status & autoplay */
+      /* Carousel controls & autoplay */
       const slides = $$("#trilho .slide");
       const dotButtons = $$("#carouselDots button");
       const carouselStatus = $("#carouselStatus");
@@ -2399,10 +2067,8 @@
       let carouselInView = false;
 
       function updatePauseLabel() {
-        const paused = userPaused || tempPaused;
         pausaBtn.textContent = userPaused ? "Retomar carrossel" : "Pausar carrossel";
         pausaBtn.setAttribute("aria-pressed", String(userPaused));
-        pausaBtn.dataset.paused = String(paused);
       }
 
       function getNearestSlideIndex() {
@@ -2410,12 +2076,8 @@
         let bestIdx = 0;
         let bestDist = Infinity;
         slides.forEach((slide, i) => {
-          const slideCenter = slide.offsetLeft + slide.offsetWidth / 2;
-          const dist = Math.abs(slideCenter - center);
-          if (dist < bestDist) {
-            bestDist = dist;
-            bestIdx = i;
-          }
+          const dist = Math.abs(slide.offsetLeft + slide.offsetWidth / 2 - center);
+          if (dist < bestDist) { bestDist = dist; bestIdx = i; }
         });
         return bestIdx;
       }
@@ -2433,7 +2095,7 @@
         syncDots(clamped);
         if (announce && clamped !== activeIndex) {
           activeIndex = clamped;
-          carouselStatus.textContent = `Slide ${clamped + 1} de ${slides.length}: ${produtos[clamped].nome}`;
+          carouselStatus.textContent = `Slide ${clamped + 1} de ${slides.length}: ${SLIDES[clamped].nome}`;
         }
       }
 
@@ -2443,51 +2105,36 @@
         const btn = e.target.closest("[data-slide-index]");
         if (btn) scrollToSlide(Number(btn.dataset.slideIndex));
       });
-
-      pausaBtn.addEventListener("click", () => {
-        userPaused = !userPaused;
-        updatePauseLabel();
-      });
-
-      trilho.addEventListener("pointerenter", () => { tempPaused = true; updatePauseLabel(); });
-      trilho.addEventListener("pointerleave", () => { tempPaused = false; updatePauseLabel(); });
-      trilho.addEventListener("focusin", () => { tempPaused = true; updatePauseLabel(); });
-      trilho.addEventListener("focusout", () => { tempPaused = false; updatePauseLabel(); });
+      pausaBtn.addEventListener("click", () => { userPaused = !userPaused; updatePauseLabel(); });
+      trilho.addEventListener("pointerenter", () => { tempPaused = true; });
+      trilho.addEventListener("pointerleave", () => { tempPaused = false; });
+      trilho.addEventListener("focusin", () => { tempPaused = true; });
+      trilho.addEventListener("focusout", () => { tempPaused = false; });
 
       let rafPending = false;
       trilho.addEventListener("scroll", () => {
         if (rafPending) return;
         rafPending = true;
-        requestAnimationFrame(() => {
-          syncDots(getNearestSlideIndex());
-          rafPending = false;
-        });
+        requestAnimationFrame(() => { syncDots(getNearestSlideIndex()); rafPending = false; });
       }, { passive: true });
 
-      function onCarouselSettle() {
+      const onSettle = () => {
         const idx = getNearestSlideIndex();
         syncDots(idx);
         if (idx !== activeIndex) {
           activeIndex = idx;
-          carouselStatus.textContent = `Slide ${idx + 1} de ${slides.length}: ${produtos[idx].nome}`;
+          carouselStatus.textContent = `Slide ${idx + 1} de ${slides.length}: ${SLIDES[idx].nome}`;
         }
-      }
-
+      };
       if ("onscrollend" in window) {
-        trilho.addEventListener("scrollend", onCarouselSettle, { passive: true });
+        trilho.addEventListener("scrollend", onSettle, { passive: true });
       } else {
-        let settleTimer;
-        trilho.addEventListener("scroll", () => {
-          clearTimeout(settleTimer);
-          settleTimer = setTimeout(onCarouselSettle, 160);
-        }, { passive: true });
+        let t;
+        trilho.addEventListener("scroll", () => { clearTimeout(t); t = setTimeout(onSettle, 160); }, { passive: true });
       }
 
       if ("IntersectionObserver" in window) {
-        const carouselObs = new IntersectionObserver((entries) => {
-          carouselInView = entries[0]?.isIntersecting || false;
-        }, { threshold: 0.2 });
-        carouselObs.observe(trilho);
+        new IntersectionObserver((es) => { carouselInView = es[0]?.isIntersecting || false; }, { threshold: 0.2 }).observe(trilho);
       } else {
         carouselInView = true;
       }
@@ -2501,51 +2148,73 @@
 
       /* Before/After Slider */
       const ba = $("#ba");
-      $("#baRange").addEventListener("input", (e) => {
-        ba.style.setProperty("--pos", `${e.target.value}%`);
-      });
+      $("#baRange").addEventListener("input", (e) => ba.style.setProperty("--pos", `${e.target.value}%`));
 
-      /* Reveal on scroll with immediate visibility fallback */
+      /* Reveal on scroll */
       const revealEls = $$(".reveal");
       if ("IntersectionObserver" in window && !prefersReducedMotion()) {
         const io = new IntersectionObserver((entries) => {
           entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("on");
-              io.unobserve(entry.target);
-            }
+            if (entry.isIntersecting) { entry.target.classList.add("on"); io.unobserve(entry.target); }
           });
-        }, { threshold: 0.04, rootMargin: "0px 0px -10px 0px" });
-
+        }, { threshold: 0.03, rootMargin: "0px 0px -10px 0px" });
         revealEls.forEach((el) => {
-          const rect = el.getBoundingClientRect();
-          if (rect.top < window.innerHeight * 0.96) {
-            el.classList.add("on");
-          } else {
-            io.observe(el);
-          }
+          if (el.getBoundingClientRect().top < window.innerHeight * 0.96) el.classList.add("on");
+          else io.observe(el);
         });
-
-        // Ensure no section stays hidden after anchor jumps or fast scroll to bottom
         window.addEventListener("hashchange", () => revealEls.forEach((el) => el.classList.add("on")));
-        let scrollRevealTimer;
+        let st;
         window.addEventListener("scroll", () => {
-          clearTimeout(scrollRevealTimer);
-          scrollRevealTimer = setTimeout(() => {
-            revealEls.forEach((el) => {
-              if (el.getBoundingClientRect().top < window.innerHeight * 1.1) {
-                el.classList.add("on");
-              }
-            });
-          }, 120);
+          clearTimeout(st);
+          st = setTimeout(() => revealEls.forEach((el) => {
+            if (el.getBoundingClientRect().top < window.innerHeight * 1.1) el.classList.add("on");
+          }), 120);
         }, { passive: true });
       } else {
         revealEls.forEach((el) => el.classList.add("on"));
       }
 
-      /* Init */
-      carregarEstado();
-      render();
+      /* Load full Drive catalog JSON */
+      async function iniciarCatalogo() {
+        try {
+          const resp = await fetch("./produtos.json");
+          if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+          const data = await resp.json();
+          produtos = data.map((p, idx) => ({
+            ...p,
+            _idx: idx,
+            _search: norm(`${p.sku} ${(p.refs || []).join(" ")} ${p.nome} ${p.categoria} ${p.desc} ${p.aviso || ""}`)
+          }));
+          prodMap = new Map(produtos.map((p) => [p.sku, p]));
+
+          // Update dynamic hero counters
+          const comPreco = produtos.filter((p) => p.preco != null).length;
+          $("#statTotal").textContent = String(produtos.length);
+          $("#statPreco").textContent = String(comPreco);
+          $("#statConsulta").textContent = String(produtos.length - comPreco);
+
+          // Populate sorted categories with counts
+          const counts = new Map();
+          produtos.forEach((p) => counts.set(p.categoria, (counts.get(p.categoria) || 0) + 1));
+          [...counts.entries()].sort((a, b) => a[0].localeCompare(b[0], "pt-BR")).forEach(([cat, n]) => {
+            const opt = document.createElement("option");
+            opt.value = cat;
+            opt.textContent = `${cat} (${n})`;
+            filtroCat.appendChild(opt);
+          });
+
+          renderKits();
+          carregarEstado();
+          aplicarFiltros(true);
+          renderCarrinho();
+        } catch (err) {
+          grid.innerHTML = `<div class="estado-box"><p><strong>Não foi possível carregar o catálogo.</strong></p><p>Recarregue a página ou chame no WhatsApp para consultar os produtos disponíveis.</p></div>`;
+          resultadoBusca.textContent = "Erro ao carregar catálogo.";
+          console.error(err);
+        }
+      }
+
+      iniciarCatalogo();
     })();
   </script>
 </body>
