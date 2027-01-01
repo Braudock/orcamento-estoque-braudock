@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>BRAUDOCK STORE — Catálogo Completo Entrega Express</title>
-  <meta name="description" content="BRAUDOCK STORE: catálogo completo com 154 produtos únicos do estoque (45 com preço definido e itens sob consulta), fotos reais, kits com 10% OFF, cálculo de frete por km e solicitação pelo WhatsApp.">
+  <meta name="description" content="BRAUDOCK STORE: catálogo completo com 190 SKUs do Google Drive (189 fotos reais padronizadas, 45 com preço real e 13 com vídeo de demonstração), kits com 10% OFF e cálculo de frete.">
   <meta name="theme-color" content="#05060A">
   <link rel="canonical" href="https://braudock.github.io/orcamento-estoque-braudock/loja/">
   <link rel="icon" type="image/svg+xml" href="./img/favicon.svg">
@@ -13,7 +13,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="BRAUDOCK STORE">
   <meta property="og:title" content="BRAUDOCK STORE — Catálogo Completo">
-  <meta property="og:description" content="Explore todos os produtos do catálogo Braudock Store com fotos reais, filtros por categoria, cálculo de frete e solicitação pelo WhatsApp.">
+  <meta property="og:description" content="Explore todos os 190 SKUs do catálogo Braudock Store com 189 fotos reais, vídeos de demonstração, filtros e pedido pelo WhatsApp.">
   <meta property="og:url" content="https://braudock.github.io/orcamento-estoque-braudock/loja/">
   <meta property="og:image" content="https://braudock.github.io/orcamento-estoque-braudock/loja/img/og-braudock.jpg">
   <meta property="og:image:type" content="image/jpeg">
@@ -1153,9 +1153,9 @@
         <h1>Você não precisa <em>até ver funcionando</em></h1>
         <p class="lead">Todo o catálogo Braudock consolidado do Google Drive em um só lugar. Filtre por categoria, SKU ou preço e envie seu pedido ou cotação pelo WhatsApp.</p>
         <div class="stats-row" aria-label="Resumo do catálogo">
-          <div class="stat-pill"><strong id="statTotal">154</strong><span>produtos únicos</span></div>
+          <div class="stat-pill"><strong id="statTotal">189</strong><span>fotos reais</span></div>
           <div class="stat-pill"><strong id="statPreco">45</strong><span>com preço real</span></div>
-          <div class="stat-pill"><strong id="statConsulta">109</strong><span>sob consulta</span></div>
+          <div class="stat-pill"><strong id="statVideo">13</strong><span>com vídeo</span></div>
         </div>
         <div class="acoes">
           <a class="btn" href="#produtos">🔥 Explorar catálogo</a>
@@ -1167,7 +1167,7 @@
     <div class="faixa-wrap" aria-hidden="true">
       <div class="faixa">
         <div class="faixa-track">
-          BRAUDOCK STORE • CATÁLOGO COMPLETO • 154 PRODUTOS ÚNICOS • ENTREGA EXPRESS • FOTO REAL DO PRODUTO • BRAUDOCK STORE • CATÁLOGO COMPLETO • 154 PRODUTOS ÚNICOS • ENTREGA EXPRESS • FOTO REAL DO PRODUTO •&nbsp;
+          BRAUDOCK STORE • 189 FOTOS REAIS • 13 VÍDEOS DE DEMONSTRAÇÃO • ENTREGA EXPRESS • CATÁLOGO COMPLETO • BRAUDOCK STORE • 189 FOTOS REAIS • 13 VÍDEOS DE DEMONSTRAÇÃO • ENTREGA EXPRESS • CATÁLOGO COMPLETO •&nbsp;
         </div>
       </div>
     </div>
@@ -1198,7 +1198,7 @@
     <section id="produtos" class="reveal">
       <div class="wrap">
         <h2>Catálogo <span class="destaque">completo</span> 🔥</h2>
-        <p class="sub">Consolidado de 190 pastas SKU do Google Drive (36 duplicatas agrupadas com referência preservada). Itens sem preço no Drive ficam disponíveis para cotação rápida pelo WhatsApp.</p>
+        <p class="sub">Todas as 190 pastas SKU do Google Drive: <strong>186 itens físicos com foto + 3 planilhas digitais com foto</strong> (189 fotos reais padronizadas em estúdio; 1 SKU sem foto no Drive com placeholder) e <strong>13 vídeos de demonstração</strong>. Use o filtro abaixo para ocultar duplicatas ou ver só itens com vídeo/preço.</p>
 
         <search class="busca" aria-label="Buscar e filtrar produtos">
           <div class="busca-campo">
@@ -1212,12 +1212,14 @@
             </select>
           </div>
           <div class="busca-campo">
-            <label for="filtroTipo">Disponibilidade de preço</label>
+            <label for="filtroTipo">Exibição / Filtro</label>
             <select id="filtroTipo">
-              <option value="">Todos os itens</option>
-              <option value="preco">Com preço definido</option>
-              <option value="consulta">Sob consulta</option>
-              <option value="digital">Planilhas digitais</option>
+              <option value="">Todos os SKUs (190)</option>
+              <option value="unicos">Sem duplicatas (154)</option>
+              <option value="video">Com vídeo (13)</option>
+              <option value="preco">Com preço definido (45)</option>
+              <option value="consulta">Sob consulta (145)</option>
+              <option value="digital">Planilhas digitais (3)</option>
             </select>
           </div>
           <div class="busca-campo">
@@ -1375,6 +1377,7 @@
       <button type="button" class="lightbox-close" id="fecharFoto">Fechar</button>
     </div>
     <img id="lightboxImg" alt="">
+    <video id="lightboxVideo" controls playsinline preload="none" hidden></video>
   </dialog>
 
   <script>
@@ -1584,13 +1587,17 @@
         const mediaHtml = isPlaceholder
           ? `<img src="${esc(p.img)}" alt="${esc(p.nome)} (sem foto no cadastro)" width="480" height="480" loading="lazy">`
           : `<button type="button" class="img-zoom-btn" data-zoom-src="${esc(p.img)}" data-zoom-alt="${esc(p.nome)} (${esc(p.sku)})" aria-label="Ampliar foto: ${esc(p.nome)}"><img src="${esc(p.img)}" alt="${esc(p.nome)}" width="480" height="480" loading="lazy"></button>`;
-        const refsText = p.refs && p.refs.length ? ` • Ref. agrupada: ${p.refs.join(", ")}` : "";
+        const refsText = p.refs && p.refs.length ? ` • Mesmo nome de: ${p.refs.join(", ")}` : "";
+        const videoBtnHtml = p.video
+          ? `<button type="button" class="video-badge-btn" data-video-src="${esc(p.video)}" data-video-poster="${esc(p.img)}" data-video-alt="${esc(p.nome)} (${esc(p.sku)})" aria-label="Assistir vídeo de ${esc(p.nome)}">▶ Vídeo</button>`
+          : "";
 
         return `
           <article class="card">
             <div class="visual${isPlaceholder ? " no-zoom" : ""}">
               <span class="${tagClass}">${esc(tagLabel)}</span>
               ${mediaHtml}
+              ${videoBtnHtml}
               ${p.aviso ? `<span class="aviso-badge">⚠ ${esc(p.aviso)}</span>` : ""}
             </div>
             <div class="corpo">
@@ -1636,6 +1643,8 @@
 
         filtrados = produtos.filter((p) => {
           if (cat && p.categoria !== cat) return false;
+          if (tipo === "unicos" && p.duplicado) return false;
+          if (tipo === "video" && !p.video) return false;
           if (tipo === "preco" && p.preco == null) return false;
           if (tipo === "consulta" && p.preco != null) return false;
           if (tipo === "digital" && !p.digital) return false;
@@ -2188,10 +2197,12 @@
           prodMap = new Map(produtos.map((p) => [p.sku, p]));
 
           // Update dynamic hero counters
+          const comFotoReal = produtos.filter((p) => !p.img.endsWith("sem-foto.svg")).length;
           const comPreco = produtos.filter((p) => p.preco != null).length;
-          $("#statTotal").textContent = String(produtos.length);
+          const comVideo = produtos.filter((p) => Boolean(p.video)).length;
+          $("#statTotal").textContent = String(comFotoReal);
           $("#statPreco").textContent = String(comPreco);
-          $("#statConsulta").textContent = String(produtos.length - comPreco);
+          $("#statVideo").textContent = String(comVideo);
 
           // Populate sorted categories with counts
           const counts = new Map();
