@@ -73,23 +73,23 @@
 
   <style>
     :root {
-      --preto: #05060A;
-      --painel: #100B1E;
-      --painel2: #1A1033;
-      --orange: #FF7A00;
-      --orange2: #FF9A2E;
-      --purple: #7C3AED;
-      --purple2: #A855F7;
+      --preto: #08080A;
+      --painel: #101013;
+      --painel2: #16161B;
+      --orange: #FF5A00;
+      --orange2: #FF7A2E;
+      --purple: #FF5A00;
+      --purple2: #D9F93B;
       --white: #FFFFFF;
-      --muted: #C2BDD6;
+      --muted: #A8A29A;
       --line: #FFFFFF22;
       --line-strong: #FFFFFF44;
       --whats: #25D366;
       --whats2: #128C4B;
       --danger: #FF8A80;
-      --warn-bg: #F59E0B22;
-      --warn-bd: #F59E0B88;
-      --warn-tx: #FCD34D;
+      --warn-bg: rgba(217, 249, 59, 0.10);
+      --warn-bd: rgba(217, 249, 59, 0.48);
+      --warn-tx: #D9F93B;
       --header-h: 82px;
       --grad-brand: linear-gradient(135deg, var(--orange), var(--purple));
       --grad-text: linear-gradient(92deg, var(--orange2), var(--purple2));
@@ -105,8 +105,8 @@
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
       color: var(--white);
       background:
-        radial-gradient(1000px 520px at 90% 24%, #7C3AED2B, transparent 60%),
-        radial-gradient(900px 500px at -10% 55%, #FF7A001E, transparent 60%),
+        radial-gradient(1000px 520px at 90% 24%, rgba(255, 90, 0, 0.14), transparent 60%),
+        radial-gradient(900px 500px at -10% 55%, rgba(255, 90, 0, 0.12), transparent 60%),
         var(--preto);
       line-height: 1.5;
       padding-bottom: calc(96px + env(safe-area-inset-bottom));
@@ -117,7 +117,7 @@
     a { color: inherit; }
     [hidden] { display: none !important; }
 
-    :focus-visible { outline: 3px solid #FFD166; outline-offset: 3px; border-radius: 6px; }
+    :focus-visible { outline: 3px solid #D9F93B; outline-offset: 3px; border-radius: 6px; }
 
     .visually-hidden:where(:not(:focus-within, :active)) {
       position: absolute !important;
@@ -139,7 +139,7 @@
       padding: 12px 18px;
       border-radius: 999px;
       background: var(--orange);
-      color: #05060A;
+      color: #08080A;
       font-weight: 900;
       text-decoration: none;
       box-shadow: 0 12px 30px #000B;
@@ -152,7 +152,7 @@
       position: fixed;
       inset: 0 0 auto;
       z-index: 50;
-      background: rgba(5, 6, 10, 0.88);
+      background: rgba(8, 8, 10, 0.88);
       border-bottom: 1px solid #FFFFFF14;
       backdrop-filter: blur(12px);
     }
@@ -231,7 +231,7 @@
       border-radius: 999px;
       color: #fff;
       background: var(--grad-brand);
-      box-shadow: 0 12px 28px #FF7A0033, 0 8px 24px #7C3AED33;
+      box-shadow: 0 12px 28px rgba(255, 90, 0, 0.18), 0 8px 24px rgba(255, 90, 0, 0.16);
       transition: transform 0.15s, filter 0.15s, opacity 0.15s;
       touch-action: manipulation;
     }
@@ -249,11 +249,11 @@
 
     .btn.quote {
       color: #fff;
-      background: linear-gradient(135deg, #3B226E, #1F123E);
+      background: linear-gradient(135deg, #1E1E25, #101013);
       border: 1.5px solid var(--purple2);
       box-shadow: none;
     }
-    .btn.quote:hover { background: linear-gradient(135deg, #523099, #2E1B5B); filter: none; }
+    .btn.quote:hover { background: linear-gradient(135deg, #26262E, #16161B); filter: none; }
 
     .btn.whats {
       color: #fff;
@@ -272,7 +272,7 @@
       padding: 108px 0 54px;
       overflow: clip;
       background:
-        linear-gradient(108deg, #05060AF7 18%, #28104EC9 56%, #FF7A0047 100%),
+        linear-gradient(108deg, rgba(8, 8, 10, 0.97) 18%, rgba(16, 16, 19, 0.82) 56%, rgba(255, 90, 0, 0.24) 100%),
         linear-gradient(transparent 55%, var(--preto)),
         url("./img/hero-bg.webp") center/cover no-repeat;
     }
@@ -287,8 +287,8 @@
       font-weight: 800;
       letter-spacing: 1.4px;
       font-size: 0.74rem;
-      background: #05060AD9;
-      box-shadow: 0 0 22px #FF7A0038;
+      background: rgba(8, 8, 10, 0.86);
+      box-shadow: 0 0 22px rgba(255, 90, 0, 0.20);
     }
 
     .brand-mark {
@@ -334,11 +334,11 @@
     .hero h1 em {
       font-style: normal;
       color: var(--orange2);
-      text-shadow: 0 0 24px #FF7A0066;
+      text-shadow: 0 0 24px rgba(255, 90, 0, 0.36);
     }
 
     .hero p.lead {
-      color: #F1EEFF;
+      color: #F5F1E8;
       font-size: clamp(1rem, 2.4vw, 1.2rem);
       max-width: 640px;
       margin: 0;
@@ -354,7 +354,7 @@
     .stat-pill {
       padding: 10px 16px;
       border-radius: 14px;
-      background: #05060AE0;
+      background: rgba(8, 8, 10, 0.88);
       border: 1px solid var(--line);
       border-top: 3px solid var(--orange);
       backdrop-filter: blur(8px);
@@ -373,7 +373,7 @@
     /* Marquee */
     .faixa-wrap { overflow: clip; padding-block: 14px; margin-block: -6px 8px; }
     .faixa {
-      background: linear-gradient(92deg, var(--orange), #E91E63 52%, var(--purple));
+      background: linear-gradient(92deg, var(--orange), #FF7A2E 52%, var(--purple));
       color: #fff;
       overflow: hidden;
       padding: 12px 0;
@@ -381,7 +381,7 @@
       letter-spacing: 1.8px;
       white-space: nowrap;
       transform: rotate(-0.8deg) scale(1.02);
-      box-shadow: 0 16px 36px #0008, 0 0 28px #7C3AED44;
+      box-shadow: 0 16px 36px #0008, 0 0 28px rgba(255, 90, 0, 0.22);
       text-shadow: 0 2px 10px #0007;
       font-size: 0.88rem;
     }
@@ -424,7 +424,7 @@
       font-size: 0.9rem;
       cursor: pointer;
     }
-    .carousel-btn-pause:hover { background: #28194E; border-color: var(--purple2); }
+    .carousel-btn-pause:hover { background: #1E1E25; border-color: var(--purple2); }
 
     .trilho {
       display: flex;
@@ -459,7 +459,7 @@
       position: absolute;
       inset: auto 0 0;
       padding: 58px 22px 18px;
-      background: linear-gradient(transparent, rgba(5, 6, 10, 0.94));
+      background: linear-gradient(transparent, rgba(8, 8, 10, 0.94));
       font-size: clamp(1.15rem, 3vw, 1.45rem);
       font-weight: 900;
       pointer-events: none;
@@ -506,7 +506,7 @@
     .carousel-dots button[aria-current="true"]::before {
       width: 24px;
       background: var(--orange);
-      border-color: #FFD166;
+      border-color: #D9F93B;
     }
 
     /* Search & Filter Toolbar */
@@ -523,7 +523,7 @@
     .busca-campo label {
       font-weight: 800;
       font-size: 0.86rem;
-      color: #E9E4FA;
+      color: #F5F1E8;
       display: block;
       margin: 0 0 6px;
     }
@@ -543,7 +543,7 @@
     .busca input:focus, .busca select:focus, .field-input:focus {
       outline: none;
       border-color: var(--orange);
-      box-shadow: 0 0 0 3px #FF7A0033;
+      box-shadow: 0 0 0 3px rgba(255, 90, 0, 0.18);
     }
     .busca-meta {
       display: flex;
@@ -576,7 +576,7 @@
       flex-direction: column;
       overflow-wrap: anywhere;
     }
-    .card:hover { transform: translateY(-3px); box-shadow: 0 28px 54px #000C, 0 0 28px #7C3AED38; }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 28px 54px #000C, 0 0 28px rgba(255, 90, 0, 0.20); }
 
     .visual {
       aspect-ratio: 1 / 1;
@@ -612,8 +612,8 @@
       border-radius: 999px;
       box-shadow: 0 6px 14px #0008;
     }
-    .tag.consulta { background: #1A1033EE; border: 1px solid var(--purple2); color: #E9D5FF; }
-    .tag.digital { background: linear-gradient(92deg, #0EA5E9, #7C3AED); }
+    .tag.consulta { background: rgba(22, 22, 27, 0.94); border: 1px solid var(--purple2); color: #D9F93B; }
+    .tag.digital { background: linear-gradient(92deg, #D9F93B, #FF5A00); }
 
     .aviso-badge {
       position: absolute;
@@ -622,7 +622,7 @@
       right: 10px;
       z-index: 2;
       pointer-events: none;
-      background: rgba(5, 6, 10, 0.86);
+      background: rgba(8, 8, 10, 0.86);
       border: 1px solid var(--warn-bd);
       color: var(--warn-tx);
       font-size: 0.72rem;
@@ -641,7 +641,7 @@
       padding: 6px 12px;
       border-radius: 999px;
       border: 1.5px solid #FFFFFF88;
-      background: rgba(5, 6, 10, 0.88);
+      background: rgba(8, 8, 10, 0.88);
       color: #FFFFFF;
       font-family: inherit;
       font-size: 0.76rem;
@@ -656,7 +656,7 @@
     .video-badge-btn:hover {
       background: var(--orange);
       border-color: var(--orange2);
-      color: #05060A;
+      color: #08080A;
       transform: scale(1.04);
     }
 
@@ -719,9 +719,9 @@
     }
     .preco.sob-consulta {
       font-size: 1.28rem;
-      color: #E9D5FF;
+      color: #D9F93B;
       background: none;
-      -webkit-text-fill-color: #E9D5FF;
+      -webkit-text-fill-color: #D9F93B;
     }
     .preco s {
       display: inline-block;
@@ -751,7 +751,7 @@
     .info-extra details summary {
       cursor: pointer;
       font-weight: 800;
-      color: #E9D5FF;
+      color: #D9F93B;
       min-height: 36px;
       display: flex;
       align-items: center;
@@ -783,7 +783,7 @@
       padding: 40px 20px;
       border-radius: 22px;
       border: 1px dashed var(--line-strong);
-      background: #100B1EB0;
+      background: rgba(16, 16, 19, 0.85);
       color: var(--muted);
     }
 
@@ -803,7 +803,7 @@
       cursor: zoom-in;
     }
     .kit .foto-btn img { width: 100%; height: 100%; object-fit: cover; }
-    .kit-composicao { font-size: 0.9rem; color: #F1EEFF !important; font-weight: 700; }
+    .kit-composicao { font-size: 0.9rem; color: #F5F1E8 !important; font-weight: 700; }
     .kit .btn { margin-top: auto; }
 
     /* Before & After */
@@ -854,7 +854,7 @@
       top: 14px;
       z-index: 2;
       pointer-events: none;
-      background: #05060AD9;
+      background: rgba(8, 8, 10, 0.86);
       padding: 6px 13px;
       border-radius: 999px;
       font-weight: 900;
@@ -873,7 +873,7 @@
       padding: 32px 28px 28px;
       background: linear-gradient(165deg, var(--painel2), var(--painel));
       border: 1px solid var(--line);
-      box-shadow: 0 28px 64px #000B, 0 0 36px #7C3AED24;
+      box-shadow: 0 28px 64px #000B, 0 0 36px rgba(255, 90, 0, 0.12);
     }
     .painel::before {
       content: "";
@@ -905,7 +905,7 @@
     .item .info { flex: 1; min-width: 0; }
     .item .info strong { display: block; line-height: 1.3; font-size: 0.96rem; }
     .item small { color: var(--muted); display: block; margin-top: 2px; font-size: 0.84rem; }
-    .item .tag-item-consulta { color: #E9D5FF; font-weight: 700; }
+    .item .tag-item-consulta { color: #D9F93B; font-weight: 700; }
     .remover {
       background: none;
       border: 0;
@@ -944,7 +944,7 @@
       font-size: 1rem;
       border: 1px dashed #FFFFFF2B;
       border-radius: 18px;
-      background: #05060A66;
+      background: rgba(8, 8, 10, 0.45);
     }
 
     .field-label { font-weight: 800; display: block; margin: 0 0 6px; }
@@ -959,7 +959,7 @@
       background: var(--preto);
       border: 1.5px solid var(--orange);
       margin-top: 20px;
-      box-shadow: 0 0 28px #7C3AED2B;
+      box-shadow: 0 0 28px rgba(255, 90, 0, 0.14);
     }
     .result-row {
       display: flex;
@@ -983,10 +983,10 @@
     .solicitacao-box {
       padding: 10px 12px;
       border-radius: 12px;
-      background: #1A103399;
+      background: rgba(22, 22, 27, 0.72);
       border: 1px solid var(--line);
       font-size: 0.84rem;
-      color: #E9D5FF;
+      color: #D9F93B;
       margin: 10px 0 14px;
     }
     .result .btn { width: 100%; }
@@ -1007,7 +1007,7 @@
     /* Table */
     .table-wrap { overflow-x: auto; border-radius: 18px; border: 1px solid var(--line); background: var(--painel); }
     table { width: 100%; border-collapse: collapse; min-width: 320px; }
-    caption { text-align: left; padding: 14px 18px; font-weight: 800; color: #E9E4FA; background: #1A1033; border-bottom: 1px solid var(--line); }
+    caption { text-align: left; padding: 14px 18px; font-weight: 800; color: #F5F1E8; background: #16161B; border-bottom: 1px solid var(--line); }
     th, td { padding: 14px 18px; text-align: left; border-bottom: 1px solid var(--line); }
     thead th { background: linear-gradient(92deg, var(--orange), var(--purple)); color: #fff; font-weight: 900; }
     tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
@@ -1028,7 +1028,7 @@
       min-height: 52px;
       display: flex;
       align-items: center;
-      color: #F1EEFF;
+      color: #F5F1E8;
       list-style-position: inside;
     }
     .politicas details p { margin: 0 0 16px; color: var(--muted); line-height: 1.55; }
@@ -1079,7 +1079,7 @@
       bottom: calc(76px + env(safe-area-inset-bottom));
       transform: translate(-50%, 16px);
       z-index: 70;
-      background: #1A1033F5;
+      background: rgba(22, 22, 27, 0.96);
       color: #fff;
       border: 1.5px solid var(--orange);
       font-weight: 800;
@@ -1106,7 +1106,7 @@
       box-shadow: 0 30px 80px #000D;
     }
     dialog#lightbox:modal { overscroll-behavior: contain; }
-    dialog#lightbox::backdrop { background: rgba(5, 6, 10, 0.86); backdrop-filter: blur(4px); overflow: hidden; overscroll-behavior: contain; }
+    dialog#lightbox::backdrop { background: rgba(8, 8, 10, 0.86); backdrop-filter: blur(4px); overflow: hidden; overscroll-behavior: contain; }
     .lightbox-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
     .lightbox-head h1 { margin: 0; font-size: 1.1rem; font-weight: 900; }
     .lightbox-close {
@@ -1121,7 +1121,7 @@
       cursor: pointer;
     }
     .lightbox-close:hover { background: var(--purple); }
-    dialog#lightbox img { width: 100%; max-height: 74vh; object-fit: contain; border-radius: 14px; background: #05060A; }
+    dialog#lightbox img { width: 100%; max-height: 74vh; object-fit: contain; border-radius: 14px; background: #08080A; }
 
     /* Responsive */
     @media (min-width: 761px) {
@@ -1165,7 +1165,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@500;700&display=swap">
   <link rel="stylesheet" href="./experiencia.css?v=8">
-  <link rel="stylesheet" href="./design.css?v=3">
+  <link rel="stylesheet" href="./design.css?v=4">
 </head>
 <body>
   <div id="grainOverlay" aria-hidden="true"></div>
@@ -1390,7 +1390,10 @@
           <div>
             <div class="cart-head">
               <h3>🛒 Itens na solicitação</h3>
-              <button type="button" class="btn-limpar" id="btnLimpar" hidden>Limpar carrinho</button>
+              <div class="cart-head-actions">
+                <button type="button" class="btn-share-cart" id="btnShareCart" hidden>Copiar link</button>
+                <button type="button" class="btn-limpar" id="btnLimpar" hidden>Limpar carrinho</button>
+              </div>
             </div>
             <div id="itens"></div>
           </div>
@@ -1737,6 +1740,12 @@
         const precoHtml = hasPrice
           ? `<div class="preco">${p.precoCheio ? `<s>${esc(brl(p.precoCheio))}</s>` : ""}${esc(brl(p.preco))}<small>${p.digital ? "entrega digital • à vista" : "à vista no Pix"}${p.estoque ? ` • estoque ref.: ${esc(p.estoque)}` : ""}</small></div>`
           : `<div class="preco sob-consulta">Preço sob consulta<small>Solicite valor no WhatsApp</small></div>`;
+        const pricedTwin = (!hasPrice && p.refs && p.refs.length)
+          ? p.refs.map((r) => prodMap.get(r)).find((t) => t && t.preco != null)
+          : null;
+        const twinLinkHtml = pricedTwin
+          ? `<button type="button" class="twin-price-link" data-jump-sku="${esc(pricedTwin.sku)}">Ver gêmeo com preço: <strong>${esc(pricedTwin.sku)}</strong> (${esc(brl(pricedTwin.preco))})${pricedTwin.video ? " • ▶ Vídeo" : ""} →</button>`
+          : "";
         const btnHtml = hasPrice
           ? `<button type="button" class="btn" data-add="${esc(p.sku)}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg> Adicionar</button>`
           : `<button type="button" class="btn quote" data-add="${esc(p.sku)}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg> Cotar item</button>`;
@@ -1761,6 +1770,7 @@
               <h3>${esc(p.nome)}</h3>
               <p class="card-desc">${esc(p.desc)}</p>
               ${precoHtml}
+              ${twinLinkHtml}
               ${btnHtml}
               <div class="info-extra">
                 <details>
@@ -1898,6 +1908,29 @@
             if (typeof prefs.km === "string") kmInput.value = prefs.km;
             if (typeof prefs.urgente === "boolean") urgenteInput.checked = prefs.urgente;
           }
+          const qs = new URLSearchParams(location.search);
+          const pedido = qs.get("pedido");
+          if (pedido) {
+            const imported = {};
+            pedido.split(",").forEach((pair) => {
+              const m = pair.trim().match(/^(SKU\d{3}|k\d+):(\d+)$/i);
+              if (!m) return;
+              const id = m[1].toUpperCase().startsWith("SKU") ? m[1].toUpperCase() : m[1].toLowerCase();
+              const q = Math.min(CONFIG.limitePorItem, Math.floor(Number(m[2])));
+              if (itemCarrinho(id) && q > 0) imported[id] = q;
+            });
+            if (Object.keys(imported).length) {
+              carrinho = imported;
+              const qKm = qs.get("km");
+              if (qKm != null && qKm.trim()) kmInput.value = qKm.trim();
+              urgenteInput.checked = qs.get("u") === "1";
+              salvarEstado();
+              qs.delete("pedido"); qs.delete("km"); qs.delete("u");
+              const cleanUrl = location.pathname + (qs.toString() ? "?" + qs.toString() : "") + location.hash;
+              history.replaceState(null, "", cleanUrl);
+              setTimeout(() => toast("Pedido compartilhado carregado!"), 350);
+            }
+          }
         } catch {
           carrinho = {};
         }
@@ -2023,7 +2056,20 @@
         const remBtn = e.target.closest("[data-remove-id]");
         if (remBtn) { remover(remBtn.dataset.removeId); return; }
 
-        if (e.target.closest("[data-limpar-vazio]")) { limparFiltrosBtn.click(); }
+        if (e.target.closest("[data-limpar-vazio]")) { limparFiltrosBtn.click(); return; }
+
+        const jumpBtn = e.target.closest("[data-jump-sku]");
+        if (jumpBtn) {
+          const sku = jumpBtn.dataset.jumpSku;
+          buscaInput.value = sku;
+          filtroCat.value = "";
+          filtroTipo.value = "todos";
+          ordemProd.value = "padrao";
+          aplicarFiltros(true);
+          const sec = $("#produtos"); sec.classList.add("on");
+          sec.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth" });
+          toast(`Mostrando versão com preço: ${sku}`);
+        }
       });
 
       /* Render Cart & WhatsApp */
@@ -2465,6 +2511,6 @@
     <div class="spot-list" id="spotList"></div>
   </dialog>
 
-  <script src="./experiencia.js?v=8" defer></script>
+  <script src="./experiencia.js?v=9" defer></script>
 </body>
 </html>

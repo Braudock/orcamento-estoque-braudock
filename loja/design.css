@@ -1478,3 +1478,55 @@ footer a {
     display: block;
   }
 }
+
+/* =====================================================================
+   13. PRICED TWIN CROSS-LINK & SHAREABLE CART LINK (PR #11)
+   ===================================================================== */
+.twin-price-link {
+  width: 100%;
+  min-height: 36px;
+  padding: 7px 10px;
+  border-radius: var(--radius-xs);
+  border: 1px dashed var(--volt);
+  background: rgba(217, 249, 59, 0.08);
+  color: var(--volt);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.14s, color 0.14s;
+}
+
+.twin-price-link:hover {
+  background: var(--volt);
+  color: #08080a;
+}
+
+.cart-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn-share-cart {
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--volt);
+  background: transparent;
+  color: var(--volt);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background 0.14s, color 0.14s;
+}
+
+.btn-share-cart:hover {
+  background: var(--volt);
+  color: #08080a;
+}
