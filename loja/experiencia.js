@@ -648,11 +648,44 @@
   }
 
   const btnGerarPix = $("#btnGerarPix");
+  const btnShareCart = $("#btnShareCart");
   const pixBrcodeBox = $("#pixBrcodeBox");
   const pixBrcodeText = $("#pixBrcodeText");
   const pixStaleNote = $("#pixStaleNote");
   const btnCopiarBrcode = $("#btnCopiarBrcode");
   let lastPixSignature = "";
+
+  btnShareCart?.addEventListener("click", async () => {
+    try {
+      const saved = JSON.parse(localStorage.getItem("braudock-carrinho") || "{}");
+      const entries = Object.entries(saved).filter(([, q]) => Number(q) > 0);
+      if (!entries.length) {
+        showToast("Carrinho vazio — adicione itens para compartilhar.");
+        return;
+      }
+      const qs = new URLSearchParams();
+      qs.set("pedido", entries.map(([id, q]) => `${id}:${Math.floor(Number(q))}`).join(","));
+      const kmVal = (kmInput?.value || "").trim();
+      if (kmVal) qs.set("km", kmVal);
+      if (urgenteInput?.checked) qs.set("u", "1");
+      const shareUrl = `${location.origin}${location.pathname}?${qs.toString()}#carrinho`;
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = shareUrl;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+      }
+      showToast("Link do carrinho copiado!");
+    } catch {
+      showToast("Não foi possível gerar o link do carrinho.");
+    }
+  });
 
   function getCartStateForPix() {
     const qtd = Number($("#qtdCarrinho")?.textContent || "0");
@@ -666,6 +699,7 @@
   function syncPixState() {
     const st = getCartStateForPix();
     updateFreightMeter();
+    if (btnShareCart) btnShareCart.hidden = st.qtd <= 0;
     const canGenerate = st.qtd > 0 && st.sub > 0 && st.total > 0;
     if (btnGerarPix) {
       btnGerarPix.disabled = !canGenerate;
