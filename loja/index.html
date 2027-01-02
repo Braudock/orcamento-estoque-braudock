@@ -631,6 +631,41 @@
       text-align: center;
     }
 
+    .video-badge-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 3;
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1.5px solid #FFFFFF88;
+      background: rgba(5, 6, 10, 0.88);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 6px 16px #000A;
+      transition: background 0.15s, border-color 0.15s, transform 0.15s;
+    }
+    .video-badge-btn:hover {
+      background: var(--orange);
+      border-color: var(--orange2);
+      color: #05060A;
+      transform: scale(1.04);
+    }
+
+    dialog#lightbox video {
+      width: 100%;
+      max-height: 74vh;
+      border-radius: 14px;
+      background: #000;
+    }
+
     .corpo {
       padding: 18px;
       display: flex;
@@ -1445,13 +1480,18 @@
         toastEl._h = setTimeout(() => toastEl.classList.remove("on"), 2600);
       }
 
-      /* Lightbox */
+      /* Lightbox (foto e vídeo) */
       const lightbox = $("#lightbox");
       const lightboxImg = $("#lightboxImg");
+      const lightboxVideo = $("#lightboxVideo");
       const lightboxTitle = $("#lightboxTitle");
       const fecharFoto = $("#fecharFoto");
 
       function abrirFoto(src, alt) {
+        lightboxVideo.pause();
+        lightboxVideo.removeAttribute("src");
+        lightboxVideo.hidden = true;
+        lightboxImg.hidden = false;
         lightboxImg.src = src;
         lightboxImg.alt = alt || "Foto do produto";
         lightboxTitle.textContent = alt || "Foto ampliada";
@@ -1460,6 +1500,25 @@
           fecharFoto.focus();
         }
       }
+
+      function abrirVideo(src, poster, alt) {
+        lightboxImg.hidden = true;
+        lightboxVideo.hidden = false;
+        lightboxVideo.poster = poster || "";
+        lightboxVideo.src = src;
+        lightboxTitle.textContent = `Vídeo: ${alt || "Produto"}`;
+        if (typeof lightbox.showModal === "function") {
+          lightbox.showModal();
+          fecharFoto.focus();
+          lightboxVideo.play().catch(() => {});
+        }
+      }
+
+      lightbox.addEventListener("close", () => {
+        lightboxVideo.pause();
+        lightboxVideo.removeAttribute("src");
+        lightboxVideo.load();
+      });
       fecharFoto.addEventListener("click", () => lightbox.close());
 
       if (!("closedBy" in HTMLDialogElement.prototype)) {
@@ -1839,6 +1898,12 @@
 
       /* Delegated clicks */
       document.addEventListener("click", (e) => {
+        const videoBtn = e.target.closest("[data-video-src]");
+        if (videoBtn) {
+          abrirVideo(videoBtn.dataset.videoSrc, videoBtn.dataset.videoPoster, videoBtn.dataset.videoAlt);
+          return;
+        }
+
         const zoomBtn = e.target.closest("[data-zoom-src]");
         if (zoomBtn) { abrirFoto(zoomBtn.dataset.zoomSrc, zoomBtn.dataset.zoomAlt); return; }
 
