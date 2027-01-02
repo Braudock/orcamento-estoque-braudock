@@ -8,6 +8,7 @@
   <meta name="theme-color" content="#08080A">
   <link rel="canonical" href="https://braudock.github.io/orcamento-estoque-braudock/loja/">
   <link rel="icon" type="image/svg+xml" href="./img/favicon.svg">
+  <link rel="manifest" href="./manifest.webmanifest">
 
   <meta property="og:locale" content="pt_BR">
   <meta property="og:type" content="website">
@@ -35,7 +36,7 @@
     "name": "BRAUDOCK STORE",
     "url": "https://braudock.github.io/orcamento-estoque-braudock/loja/",
     "image": "https://braudock.github.io/orcamento-estoque-braudock/loja/img/og-braudock.jpg",
-    "description": "Catálogo completo Braudock Store consolidado do Google Drive (154 produtos únicos de 190 pastas SKU). Disponibilidade, preços sob consulta, frete e prazo sujeitos à confirmação no WhatsApp.",
+    "description": "Catálogo completo Braudock Store com 190 SKUs do Google Drive (189 fotos reais, 45 com preço definido e 13 com vídeo de demonstração). Disponibilidade, preços sob consulta, frete e prazo sujeitos à confirmação no WhatsApp.",
     "telephone": "+55-11-99743-7637",
     "makesOffer": [
       {
@@ -1163,8 +1164,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@500;700&display=swap">
-  <link rel="stylesheet" href="./experiencia.css?v=7">
-  <link rel="stylesheet" href="./design.css?v=2">
+  <link rel="stylesheet" href="./experiencia.css?v=8">
+  <link rel="stylesheet" href="./design.css?v=3">
 </head>
 <body>
   <div id="grainOverlay" aria-hidden="true"></div>
@@ -1369,8 +1370,8 @@
         <h2>Antes e <span class="destaque">depois</span> ✨</h2>
         <p class="sub">Arraste o controle para visualizar o efeito ilustrativo de contraste e projeção em ambiente escuro.</p>
         <div class="ba" id="ba">
-          <img class="antes" src="./img/projetor-cinema.webp" alt="Simulação sem contraste de projeção" width="1200" height="750" loading="lazy">
-          <img class="depois" src="./img/projetor-cinema.webp" alt="Simulação ilustrativa de projeção com o Projetor Braudock" width="1200" height="750" loading="lazy">
+          <img class="antes" src="./img/projetor-cinema.webp" alt="Simulação sem contraste de projeção" width="1200" height="750" loading="lazy" draggable="false">
+          <img class="depois" src="./img/projetor-cinema.webp" alt="Simulação ilustrativa de projeção com o Projetor Braudock" width="1200" height="750" loading="lazy" draggable="false">
           <span class="rotulo r-antes">ANTES</span>
           <span class="rotulo r-depois">DEPOIS ✨</span>
           <div class="linha" aria-hidden="true"></div>
@@ -1432,10 +1433,11 @@
                 <button type="button" class="btn ghost sm" id="btnCopiarPix">Copiar chave Pix</button>
               </div>
               <div class="pix-brcode-wrap">
-                <button type="button" class="btn quote sm" id="btnGerarPix">⚡ Gerar Pix Copia e Cola (BR Code)</button>
+                <button type="button" class="btn quote sm" id="btnGerarPix"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg> Gerar Pix Copia e Cola (BR Code)</button>
+                <p class="pix-stale-note" id="pixStaleNote" role="status" aria-live="polite" hidden></p>
                 <div class="pix-brcode-box" id="pixBrcodeBox" hidden>
                   <textarea id="pixBrcodeText" readonly aria-label="Código Pix Copia e Cola gerado"></textarea>
-                  <button type="button" class="btn sm" id="btnCopiarBrcode" style="margin-top:6px">📋 Copiar código BR Code</button>
+                  <button type="button" class="btn sm" id="btnCopiarBrcode" style="margin-top:6px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg> Copiar código BR Code</button>
                   <small>Pague somente após confirmar estoque e frete final no WhatsApp.</small>
                 </div>
               </div>
@@ -1443,7 +1445,7 @@
           </div>
         </div>
 
-        <h2 style="margin-top:52px">Tabela de <span class="destaque">frete</span></h2>
+        <h2 id="tabela-frete" style="margin-top:52px">Tabela de <span class="destaque">frete</span></h2>
         <p class="sub">Valores estimados por distância, antes do acréscimo de urgência (não se aplica a planilhas digitais).</p>
         <div class="table-wrap">
           <table>
@@ -1495,7 +1497,7 @@
   </footer>
 
   <div class="stickybar">
-    <button type="button" class="carrinho" id="btnCarrinho" aria-label="Ir para o carrinho">🛒 <span>Carrinho (<span id="qtdCarrinho">0</span>)</span></button>
+    <button type="button" class="carrinho" id="btnCarrinho" aria-label="Ir para o carrinho"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg> <span>Carrinho (<span id="qtdCarrinho">0</span>)</span></button>
     <a class="whats" id="stickyWhats" href="https://wa.me/5511997437637" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
   </div>
 
@@ -1506,7 +1508,7 @@
       <h1 id="lightboxTitle">Foto ampliada</h1>
       <button type="button" class="lightbox-close" id="fecharFoto">Fechar</button>
     </div>
-    <img id="lightboxImg" alt="">
+    <img id="lightboxImg" alt="" width="900" height="675">
     <video id="lightboxVideo" controls playsinline preload="none" hidden></video>
   </dialog>
 
@@ -1719,7 +1721,7 @@
             <div class="fotos">${fotosHtml}</div>
             <p class="kit-composicao">Inclui: ${esc(composicao)}</p>
             <div class="preco"><s>${esc(brl(base))}</s>${esc(brl(promo))}<small>o kit • economia de ${esc(brl(economia))}</small></div>
-            <button type="button" class="btn" data-add-kit="${esc(k.id)}">🎁 Adicionar kit</button>
+            <button type="button" class="btn" data-add-kit="${esc(k.id)}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg> Adicionar kit</button>
             <div class="info-extra"><p>Disponibilidade dos itens sujeita à confirmação no WhatsApp.</p></div>
           `;
           kitsGrid.appendChild(el);
@@ -1736,8 +1738,8 @@
           ? `<div class="preco">${p.precoCheio ? `<s>${esc(brl(p.precoCheio))}</s>` : ""}${esc(brl(p.preco))}<small>${p.digital ? "entrega digital • à vista" : "à vista no Pix"}${p.estoque ? ` • estoque ref.: ${esc(p.estoque)}` : ""}</small></div>`
           : `<div class="preco sob-consulta">Preço sob consulta<small>Solicite valor no WhatsApp</small></div>`;
         const btnHtml = hasPrice
-          ? `<button type="button" class="btn" data-add="${esc(p.sku)}">🛒 Adicionar ao carrinho</button>`
-          : `<button type="button" class="btn quote" data-add="${esc(p.sku)}">💬 Adicionar à cotação</button>`;
+          ? `<button type="button" class="btn" data-add="${esc(p.sku)}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg> Adicionar</button>`
+          : `<button type="button" class="btn quote" data-add="${esc(p.sku)}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg> Cotar item</button>`;
         const mediaHtml = isPlaceholder
           ? `<img src="${esc(p.img)}" alt="${esc(p.nome)} (sem foto no cadastro)" width="480" height="480" loading="lazy">`
           : `<button type="button" class="img-zoom-btn" data-zoom-src="${esc(p.img)}" data-zoom-alt="${esc(p.nome)} (${esc(p.sku)})" aria-label="Ampliar foto: ${esc(p.nome)}"><img src="${esc(p.img)}" alt="${esc(p.nome)}" width="480" height="480" loading="lazy"></button>`;
@@ -1834,7 +1836,7 @@
         limparFiltrosBtn.hidden = !temFiltro;
 
         if (!total) {
-          grid.innerHTML = `<div class="estado-box"><p><strong>Nenhum produto encontrado.</strong></p><p>Tente outro termo, SKU ou limpe os filtros para ver os ${produtos.length} itens do catálogo.</p></div>`;
+          grid.innerHTML = `<div class="estado-box"><p><strong>Nenhum produto encontrado.</strong></p><p>Tente outro termo, SKU ou limpe os filtros para ver os ${produtos.length} itens do catálogo.</p><button type="button" class="btn ghost sm" data-limpar-vazio style="margin-top:12px">Limpar filtros</button></div>`;
           resultadoBusca.textContent = "0 produtos encontrados.";
           paginacao.hidden = true;
           return;
@@ -2019,7 +2021,9 @@
         if (qtyBtn) { mudar(qtyBtn.dataset.qtyId, Number(qtyBtn.dataset.delta)); return; }
 
         const remBtn = e.target.closest("[data-remove-id]");
-        if (remBtn) { remover(remBtn.dataset.removeId); }
+        if (remBtn) { remover(remBtn.dataset.removeId); return; }
+
+        if (e.target.closest("[data-limpar-vazio]")) { limparFiltrosBtn.click(); }
       });
 
       /* Render Cart & WhatsApp */
@@ -2080,7 +2084,7 @@
             const item = itemCarrinho(id);
             const q = carrinho[id];
             const precoLabel = item.preco != null
-              ? `${esc(brl(item.preco))} un. • ${esc(brl(round2(item.preco * q)))}`
+              ? `<span class="item-unit">${esc(brl(item.preco))} un.</span><span class="item-sep" aria-hidden="true"> • </span><span class="item-sub">${esc(brl(round2(item.preco * q)))}</span>`
               : `<span class="tag-item-consulta">Sob consulta no WhatsApp</span>`;
             return `
               <div class="item">
@@ -2181,6 +2185,7 @@
         const vazio = ids.length === 0;
         const href = vazio ? "#produtos" : `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msgParts.join("\n"))}`;
 
+        btnWhats.textContent = vazio ? "Adicione itens para finalizar" : "Finalizar pelo WhatsApp";
         [btnWhats, stickyWhats].forEach((link) => {
           link.setAttribute("aria-disabled", vazio ? "true" : "false");
           link.href = href;
@@ -2222,7 +2227,8 @@
       });
 
       $("#btnCarrinho").addEventListener("click", () => {
-        $("#carrinho").scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth" });
+        const c = $("#carrinho"); c.classList.add("on");
+        c.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth" });
       });
 
       /* Carousel controls & autoplay */
@@ -2385,6 +2391,22 @@
         }
       }
 
+      // Immediately reveal anchored target sections so jump-scroll never looks faded
+      function revealTargetFromHash(hash) {
+        if (!hash || hash.length < 2) return;
+        try {
+          const target = document.querySelector(hash);
+          const sec = target?.closest(".reveal") || (target?.classList?.contains("reveal") ? target : null);
+          if (sec) sec.classList.add("on");
+        } catch { /* ignore invalid selector */ }
+      }
+      document.addEventListener("click", (e) => {
+        const a = e.target.closest('a[href^="#"]');
+        if (a) revealTargetFromHash(a.getAttribute("href"));
+      });
+      window.addEventListener("hashchange", () => revealTargetFromHash(location.hash));
+      if (location.hash) revealTargetFromHash(location.hash);
+
       iniciarCatalogo();
     })();
   </script>
@@ -2418,7 +2440,7 @@
           </div>
         </div>
         <div class="reels-actions">
-          <button type="button" class="btn" id="reelsAddBtn">🛒 Adicionar</button>
+          <button type="button" class="btn" id="reelsAddBtn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg> Adicionar</button>
           <a class="btn whats" id="reelsWhatsLink" href="https://wa.me/5511997437637" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
         </div>
       </div>
@@ -2443,6 +2465,6 @@
     <div class="spot-list" id="spotList"></div>
   </dialog>
 
-  <script src="./experiencia.js?v=7" defer></script>
+  <script src="./experiencia.js?v=8" defer></script>
 </body>
 </html>

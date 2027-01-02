@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://braudock.github.io/orcamento-estoque-braudock/sitemap.xml

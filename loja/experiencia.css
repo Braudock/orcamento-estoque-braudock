@@ -9,7 +9,7 @@
   inset: 0 0 auto 0;
   height: 3px;
   z-index: 100;
-  background: linear-gradient(90deg, #FF7A00, #E91E63, #7C3AED, #25D366);
+  background: linear-gradient(90deg, #FF5A00, #D9F93B);
   transform-origin: 0 50%;
   transform: scaleX(0);
   pointer-events: none;
@@ -40,7 +40,7 @@
   padding: 8px 14px;
   border-radius: 999px;
   border: 1.5px solid #FFFFFF2E;
-  background: rgba(26, 16, 51, 0.85);
+  background: rgba(22, 22, 27, 0.90);
   color: #FFFFFF;
   font-family: inherit;
   font-size: 0.86rem;
@@ -55,7 +55,7 @@
 
 .hdr-icon-btn:hover {
   border-color: var(--orange);
-  background: #2B1A52;
+  background: #1E1E25;
   transform: translateY(-1px);
 }
 
@@ -64,7 +64,7 @@
   font-size: 0.7rem;
   padding: 2px 6px;
   border-radius: 6px;
-  background: #05060A;
+  background: #08080A;
   border: 1px solid #FFFFFF33;
   color: var(--muted);
 }
@@ -72,7 +72,7 @@
 .hdr-cart-btn {
   display: none;
   border-color: #FF7A0088;
-  background: linear-gradient(135deg, rgba(255, 122, 0, 0.2), rgba(124, 58, 237, 0.35));
+  background: linear-gradient(135deg, rgba(255, 122, 0, 0.2), rgba(255, 90, 0, 0.20));
 }
 
 @media (min-width: 861px) {
@@ -131,7 +131,7 @@
   position: absolute;
   inset: 8% 8% 12%;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 122, 0, 0.28), rgba(124, 58, 237, 0.26) 48%, transparent 72%);
+  background: radial-gradient(circle, rgba(255, 122, 0, 0.28), rgba(255, 90, 0, 0.14) 48%, transparent 72%);
   filter: blur(28px);
   pointer-events: none;
 }
@@ -153,7 +153,7 @@
   overflow: hidden;
   background: linear-gradient(165deg, #1E133D, #0C0818);
   border: 1.5px solid #FFFFFF33;
-  box-shadow: 0 24px 48px #000C, 0 0 24px #7C3AED33;
+  box-shadow: 0 24px 48px #000C, 0 0 24px rgba(255, 90, 0, 0.16);
   color: #fff;
   text-align: left;
   padding: 0;
@@ -193,8 +193,8 @@
 
 .stage-card-info small {
   font-size: 0.7rem;
-  color: #E9D5FF;
-  background: #7C3AED55;
+  color: #D9F93B;
+  background: rgba(255, 90, 0, 0.25);
   padding: 2px 7px;
   border-radius: 999px;
 }
@@ -218,7 +218,7 @@
   margin-top: 12px;
   padding: 5px 14px;
   border-radius: 999px;
-  background: rgba(5, 6, 10, 0.62);
+  background: rgba(8, 8, 10, 0.62);
   border: 1px solid #FFFFFF1F;
   font-size: 0.76rem;
   font-weight: 700;
@@ -287,8 +287,8 @@
   height: 76px;
   padding: 3px;
   border-radius: 50%;
-  background: conic-gradient(from 40deg, #FF7A00, #E91E63, #7C3AED, #25D366, #FF7A00);
-  box-shadow: 0 0 18px rgba(124, 58, 237, 0.42);
+  background: conic-gradient(from 40deg, #FF5A00, #D9F93B, #F5F1E8, #FF5A00);
+  box-shadow: 0 0 18px rgba(255, 90, 0, 0.34);
 }
 
 .story-ring img {
@@ -308,7 +308,7 @@
   height: 24px;
   border-radius: 50%;
   background: var(--orange);
-  color: #05060A;
+  color: #08080A;
   font-size: 0.68rem;
   font-weight: 900;
   display: grid;
@@ -336,10 +336,10 @@ dialog#reelsModal {
   padding: 0;
   border: 1.5px solid #FFFFFF33;
   border-radius: 26px;
-  background: #05060A;
+  background: #08080A;
   color: #fff;
   overflow: hidden;
-  box-shadow: 0 36px 90px #000F, 0 0 42px #7C3AED44;
+  box-shadow: 0 36px 90px #000F, 0 0 42px rgba(255, 90, 0, 0.22);
 }
 
 dialog#reelsModal[open] {
@@ -349,7 +349,7 @@ dialog#reelsModal[open] {
 
 dialog#reelsModal:modal { overscroll-behavior: contain; }
 dialog#reelsModal::backdrop {
-  background: rgba(3, 4, 8, 0.92);
+  background: rgba(6, 6, 8, 0.92);
   backdrop-filter: blur(8px);
   overflow: hidden;
   overscroll-behavior: contain;
@@ -406,7 +406,7 @@ dialog#reelsModal::backdrop {
   gap: 8px;
   font-size: 0.8rem;
   font-weight: 800;
-  background: rgba(5, 6, 10, 0.68);
+  background: rgba(8, 8, 10, 0.68);
   padding: 6px 12px;
   border-radius: 999px;
   backdrop-filter: blur(8px);
@@ -419,7 +419,7 @@ dialog#reelsModal::backdrop {
   height: 38px;
   border-radius: 50%;
   border: 1px solid #FFFFFF44;
-  background: rgba(5, 6, 10, 0.72);
+  background: rgba(8, 8, 10, 0.72);
   color: #fff;
   font-size: 1rem;
   font-weight: 800;
@@ -429,14 +429,14 @@ dialog#reelsModal::backdrop {
   backdrop-filter: blur(8px);
 }
 
-.reels-icon-btn:hover { background: var(--orange); color: #05060A; border-color: var(--orange); }
+.reels-icon-btn:hover { background: var(--orange); color: #08080A; border-color: var(--orange); }
 
 #reelsVideo {
   width: 100%;
   flex: 1;
   min-height: 0;
   object-fit: contain;
-  background: #05060A;
+  background: #08080A;
 }
 
 .reels-nav-btn {
@@ -448,7 +448,7 @@ dialog#reelsModal::backdrop {
   height: 42px;
   border-radius: 50%;
   border: 1px solid #FFFFFF44;
-  background: rgba(5, 6, 10, 0.58);
+  background: rgba(8, 8, 10, 0.58);
   color: #fff;
   font-size: 1.5rem;
   line-height: 1;
@@ -464,7 +464,7 @@ dialog#reelsModal::backdrop {
   position: relative;
   z-index: 6;
   padding: 14px 16px 16px;
-  background: linear-gradient(180deg, #120B24, #05060A);
+  background: linear-gradient(180deg, #101013, #08080A);
   border-top: 1px solid #FFFFFF1F;
   display: flex;
   flex-direction: column;
@@ -517,11 +517,11 @@ dialog#reelsModal::backdrop {
   border-radius: 28px;
   padding: 28px;
   background:
-    radial-gradient(600px 300px at 95% 0%, #7C3AED33, transparent 70%),
+    radial-gradient(600px 300px at 95% 0%, rgba(255, 90, 0, 0.16), transparent 70%),
     radial-gradient(500px 260px at 0% 100%, #FF7A0024, transparent 70%),
-    linear-gradient(165deg, #1B1038, #0D081B);
-  border: 1.5px solid #A855F755;
-  box-shadow: 0 26px 60px #000B, 0 0 36px #7C3AED22;
+    linear-gradient(165deg, #16161B, #0E0E12);
+  border: 1.5px solid rgba(245, 241, 232, 0.25);
+  box-shadow: 0 26px 60px #000B, 0 0 36px rgba(255, 90, 0, 0.10);
 }
 
 .missao-chips {
@@ -536,7 +536,7 @@ dialog#reelsModal::backdrop {
   padding: 9px 15px;
   border-radius: 999px;
   border: 1.5px solid #FFFFFF33;
-  background: rgba(5, 6, 10, 0.72);
+  background: rgba(8, 8, 10, 0.72);
   color: #EFEAFF;
   font-family: inherit;
   font-size: 0.88rem;
@@ -564,7 +564,7 @@ dialog#reelsModal::backdrop {
   flex-wrap: wrap;
   padding: 14px 16px;
   border-radius: 16px;
-  background: rgba(5, 6, 10, 0.56);
+  background: rgba(8, 8, 10, 0.56);
   border: 1px solid var(--line);
   margin-bottom: 18px;
 }
@@ -627,7 +627,7 @@ dialog#reelsModal::backdrop {
   gap: 8px;
   padding: 14px;
   border-radius: 18px;
-  background: rgba(5, 6, 10, 0.72);
+  background: rgba(8, 8, 10, 0.72);
   border: 1px solid var(--line);
 }
 
@@ -652,7 +652,7 @@ dialog#reelsModal::backdrop {
 
 .missao-reason {
   font-size: 0.74rem;
-  color: #E9D5FF;
+  color: #D9F93B;
   font-weight: 700;
 }
 
@@ -703,7 +703,7 @@ dialog#reelsModal::backdrop {
 
 .compare-toggle:hover { border-color: var(--purple2); color: #fff; }
 .compare-toggle[aria-pressed="true"] {
-  background: #7C3AED44;
+  background: rgba(255, 90, 0, 0.22);
   border-color: var(--purple2);
   color: #fff;
 }
@@ -718,9 +718,9 @@ dialog#reelsModal::backdrop {
   gap: 10px;
   padding: 10px 14px;
   border-radius: 999px;
-  background: rgba(16, 11, 30, 0.96);
+  background: rgba(16, 16, 19, 0.96);
   border: 1.5px solid var(--purple2);
-  box-shadow: 0 18px 44px #000D, 0 0 24px #7C3AED44;
+  box-shadow: 0 18px 44px #000D, 0 0 24px rgba(255, 90, 0, 0.22);
   backdrop-filter: blur(10px);
 }
 
@@ -760,7 +760,7 @@ dialog#compareModal {
   box-shadow: 0 32px 80px #000E;
 }
 
-dialog#compareModal::backdrop { background: rgba(5, 6, 10, 0.86); backdrop-filter: blur(5px); }
+dialog#compareModal::backdrop { background: rgba(8, 8, 10, 0.86); backdrop-filter: blur(5px); }
 
 .compare-table {
   min-width: 540px;
@@ -782,11 +782,11 @@ dialog#spotlightModal {
   max-height: 82dvh;
   padding: 0;
   border-radius: 22px;
-  border: 1.5px solid #A855F788;
-  background: rgba(16, 11, 30, 0.98);
+  border: 1.5px solid rgba(217, 249, 59, 0.45);
+  background: rgba(16, 16, 19, 0.98);
   color: #fff;
   overflow: hidden;
-  box-shadow: 0 36px 90px #000F, 0 0 40px #7C3AED44;
+  box-shadow: 0 36px 90px #000F, 0 0 40px rgba(255, 90, 0, 0.22);
 }
 
 dialog#spotlightModal[open] {
@@ -794,7 +794,7 @@ dialog#spotlightModal[open] {
   flex-direction: column;
 }
 
-dialog#spotlightModal::backdrop { background: rgba(5, 6, 10, 0.82); backdrop-filter: blur(6px); }
+dialog#spotlightModal::backdrop { background: rgba(8, 8, 10, 0.82); backdrop-filter: blur(6px); }
 
 .spot-head {
   display: flex;
@@ -854,7 +854,7 @@ dialog#spotlightModal::backdrop { background: rgba(5, 6, 10, 0.82); backdrop-fil
   margin: 10px 0 6px;
   padding: 12px;
   border-radius: 14px;
-  background: rgba(5, 6, 10, 0.7);
+  background: rgba(8, 8, 10, 0.7);
   border: 1px solid var(--line);
 }
 
@@ -886,7 +886,7 @@ dialog#spotlightModal::backdrop { background: rgba(5, 6, 10, 0.82); backdrop-fil
 }
 
 .frete-step.active {
-  background: linear-gradient(135deg, rgba(255, 122, 0, 0.32), rgba(124, 58, 237, 0.42));
+  background: linear-gradient(135deg, rgba(255, 122, 0, 0.32), rgba(255, 90, 0, 0.34));
   border-color: var(--orange);
   color: #FFFFFF;
 }
@@ -902,7 +902,7 @@ dialog#spotlightModal::backdrop { background: rgba(5, 6, 10, 0.82); backdrop-fil
 .pix-brcode-box {
   padding: 10px;
   border-radius: 12px;
-  background: #0D081B;
+  background: #0E0E12;
   border: 1px dashed var(--orange);
 }
 
@@ -912,7 +912,7 @@ dialog#spotlightModal::backdrop { background: rgba(5, 6, 10, 0.82); backdrop-fil
   resize: none;
   border: 0;
   background: transparent;
-  color: #E9D5FF;
+  color: #D9F93B;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.72rem;
   line-height: 1.35;
