@@ -265,6 +265,9 @@
     });
   }
 
+  const escRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const hasKw = (text, kw) => new RegExp(`(^|[^a-z0-9])${escRe(kw)}([^a-z0-9]|$)`, "i").test(text);
+
   function computeMission() {
     if (!missaoResults || !allProducts.length) return;
     const m = MISSIONS.find((x) => x.id === activeMission) || MISSIONS[0];
@@ -279,10 +282,12 @@
       if (soPreco && p.preco == null) return;
       if (!unlimited && p.preco != null && p.preco > maxBudget) return;
       let score = 0;
-      const hay = norm(`${p.nome} ${p.categoria} ${p.desc}`);
+      const nameHay = norm(p.nome);
+      const descHay = norm(p.desc);
       if (m.cats.includes(p.categoria)) score += 6;
-      m.kws.forEach((kw) => { if (hay.includes(kw)) score += 3; });
+      m.kws.forEach((kw) => { if (hasKw(nameHay, kw)) score += 5; });
       if (score === 0) return;
+      m.kws.forEach((kw) => { if (hasKw(descHay, kw)) score += 1.5; });
       if (p.destaque) score += 3;
       if (p.video) score += 2.5;
       if (p.preco != null) score += 1.5;
@@ -319,8 +324,9 @@
     const comboSum = currentCombo.reduce((s, p) => s + (p.preco || 0), 0);
     const nPrice = currentCombo.filter((p) => p.preco != null).length;
     const nConsult = currentCombo.length - nPrice;
+    const capNote = unlimited ? "antes do frete" : `máx. ${brl(maxBudget)}/item, antes do frete`;
     missaoSummaryText.innerHTML = nPrice
-      ? `Seleção de <strong>${currentCombo.length} itens</strong>: <strong>${esc(brl(comboSum))}</strong>${nConsult ? ` + ${nConsult} sob consulta` : ""} (antes do frete)`
+      ? `Seleção de <strong>${currentCombo.length} itens</strong>: <strong>${esc(brl(comboSum))}</strong>${nConsult ? ` + ${nConsult} sob consulta` : ""} (${esc(capNote)})`
       : `Seleção de <strong>${currentCombo.length} itens sob consulta</strong>`;
   }
 
