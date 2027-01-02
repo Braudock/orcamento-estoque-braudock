@@ -1160,8 +1160,10 @@
     }
   </style>
   <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
+  <link rel="stylesheet" href="./experiencia.css">
 </head>
 <body>
+  <div id="scrollProgress" aria-hidden="true"></div>
   <a href="#conteudo-principal" class="skip-link visually-hidden">Pular para o conteúdo principal</a>
 
   <header class="site-header">
@@ -1169,32 +1171,62 @@
       <a class="logo" href="#">BRAU<span class="dock">DOCK</span><small>STORE</small></a>
       <nav aria-label="Navegação principal">
         <ul class="nav-links">
+          <li><a href="#reels">Reels</a></li>
+          <li><a href="#missao">Missão</a></li>
           <li><a href="#produtos">Catálogo</a></li>
           <li><a href="#kits">Kits</a></li>
           <li><a href="#carrinho">Carrinho</a></li>
-          <li><a href="#politicas">Políticas</a></li>
         </ul>
       </nav>
-      <a class="btn whats" href="https://wa.me/5511997437637" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
+      <div class="header-actions">
+        <button type="button" class="hdr-icon-btn" id="hdrSearchBtn" aria-label="Busca rápida (Ctrl+K)">🔍 <span class="hdr-search-label">Buscar</span> <kbd>Ctrl+K</kbd></button>
+        <button type="button" class="hdr-icon-btn hdr-cart-btn" id="hdrCartBtn" aria-label="Ir para o carrinho">🛒 <span>(<span id="hdrQtdCarrinho">0</span>)</span></button>
+        <a class="btn whats" href="https://wa.me/5511997437637" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
+      </div>
     </div>
   </header>
 
   <main id="conteudo-principal" tabindex="-1">
     <section class="hero" aria-label="Apresentação da Braudock Store">
-      <div class="wrap">
-        <span class="pill">⚡ CATÁLOGO COMPLETO • FOTOS REAIS</span>
-        <div class="brand-mark" aria-hidden="true">BRAU<span class="dock">DOCK</span></div>
-        <div class="brand-store" aria-hidden="true">STORE</div>
-        <h1>Você não precisa <em>até ver funcionando</em></h1>
-        <p class="lead">Todo o catálogo Braudock consolidado do Google Drive em um só lugar. Filtre por categoria, SKU ou preço e envie seu pedido ou cotação pelo WhatsApp.</p>
-        <div class="stats-row" aria-label="Resumo do catálogo">
-          <div class="stat-pill"><strong id="statTotal">189</strong><span>fotos reais</span></div>
-          <div class="stat-pill"><strong id="statPreco">45</strong><span>com preço real</span></div>
-          <div class="stat-pill"><strong id="statVideo">13</strong><span>com vídeo</span></div>
+      <div class="wrap hero-grid">
+        <div>
+          <span class="pill">⚡ SHOWROOM INTERATIVO • FOTOS REAIS</span>
+          <div class="brand-mark" aria-hidden="true">BRAU<span class="dock">DOCK</span></div>
+          <div class="brand-store" aria-hidden="true">STORE</div>
+          <h1>Você não precisa <em>até ver funcionando</em></h1>
+          <p class="lead">Todo o catálogo Braudock em uma experiência de app: Reels de vídeo em tela cheia, Assistente por Missão, comparador lado a lado e Pix Copia e Cola real.</p>
+          <div class="stats-row" aria-label="Resumo do catálogo">
+            <div class="stat-pill"><strong id="statTotal">189</strong><span>fotos reais</span></div>
+            <div class="stat-pill"><strong id="statPreco">45</strong><span>com preço real</span></div>
+            <div class="stat-pill"><strong id="statVideo">13</strong><span>com vídeo</span></div>
+          </div>
+          <div class="acoes">
+            <a class="btn" href="#produtos">🔥 Explorar catálogo</a>
+            <a class="btn ghost" href="#missao">✨ Monte por missão</a>
+          </div>
         </div>
-        <div class="acoes">
-          <a class="btn" href="#produtos">🔥 Explorar catálogo</a>
-          <a class="btn ghost" href="#kits">🎁 Kits 10% OFF</a>
+
+        <div class="hero-stage" id="heroStage" aria-label="Vitrine 3D interativa de produtos em destaque">
+          <div class="stage-glow" aria-hidden="true"></div>
+          <div class="stage-deck" id="stageDeck">
+            <button type="button" class="stage-card sc-0" data-stage-sku="SKU003" aria-label="Ver vídeo de Game Stick">
+              <img src="./img/game-stick.webp" alt="Game Stick 4K" width="800" height="800">
+              <div class="stage-card-info"><strong>Game Stick 4K</strong><span>R$ 123,41 <small>▶ Vídeo</small></span></div>
+            </button>
+            <button type="button" class="stage-card sc-1" data-stage-sku="SKU006" aria-label="Ver vídeo de Câmera Lâmpada">
+              <img src="./img/camera-lampada.webp" alt="Câmera Lâmpada" width="800" height="800">
+              <div class="stage-card-info"><strong>Câmera Lâmpada</strong><span>R$ 49,90 <small>▶ Vídeo</small></span></div>
+            </button>
+            <button type="button" class="stage-card sc-2" data-stage-sku="SKU007" aria-label="Ver vídeo de Projetor">
+              <img src="./img/projetor.webp" alt="Projetor portátil" width="800" height="800">
+              <div class="stage-card-info"><strong>Projetor T5</strong><span>R$ 170,91 <small>▶ Vídeo</small></span></div>
+            </button>
+            <button type="button" class="stage-card sc-3" data-stage-sku="SKU054" aria-label="Ver vídeo de Lanterna 35 LEDs">
+              <img src="./img/lanterna.webp" alt="Lanterna 35 LEDs" width="800" height="800">
+              <div class="stage-card-info"><strong>Lanterna 35 LEDs</strong><span>R$ 29,90 <small>▶ Vídeo</small></span></div>
+            </button>
+          </div>
+          <span class="stage-hint">Mova o mouse para girar • clique para assistir o vídeo</span>
         </div>
       </div>
     </section>
@@ -1202,10 +1234,20 @@
     <div class="faixa-wrap" aria-hidden="true">
       <div class="faixa">
         <div class="faixa-track">
-          BRAUDOCK STORE • 189 FOTOS REAIS • 13 VÍDEOS DE DEMONSTRAÇÃO • ENTREGA EXPRESS • CATÁLOGO COMPLETO • BRAUDOCK STORE • 189 FOTOS REAIS • 13 VÍDEOS DE DEMONSTRAÇÃO • ENTREGA EXPRESS • CATÁLOGO COMPLETO •&nbsp;
+          BRAUDOCK STORE • 189 FOTOS REAIS • 13 VÍDEOS EM REELS • PIX COPIA E COLA REAL • ASSISTENTE POR MISSÃO • BRAUDOCK STORE • 189 FOTOS REAIS • 13 VÍDEOS EM REELS • PIX COPIA E COLA REAL • ASSISTENTE POR MISSÃO •&nbsp;
         </div>
       </div>
     </div>
+
+    <section id="reels" class="stories-sec" aria-label="Stories e Reels dos produtos">
+      <div class="wrap">
+        <div class="stories-head">
+          <h2>Showroom em <span class="destaque">Reels</span> 🎬</h2>
+          <span>Toque para assistir em tela cheia e comprar direto do vídeo</span>
+        </div>
+        <div class="stories-rail" id="storiesRail"></div>
+      </div>
+    </section>
 
     <section class="reveal" aria-roledescription="carousel" aria-label="Galeria de fotos reais em uso">
       <div class="wrap">
@@ -1226,6 +1268,32 @@
             </div>
           </div>
           <p class="visually-hidden" id="carouselStatus" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="missao" class="reveal" aria-labelledby="titulo-missao">
+      <div class="wrap">
+        <div class="missao-panel">
+          <h2 id="titulo-missao">Monte seu combo <span class="destaque">por missão</span> ✨</h2>
+          <p class="sub" style="margin-bottom:8px">Escolha o que você precisa hoje e seu teto de orçamento: o Assistente Braudock vasculha os 190 SKUs reais e sugere a melhor combinação.</p>
+          <div class="missao-chips" id="missaoChips" role="group" aria-label="Escolha uma missão"></div>
+          <div class="missao-controls">
+            <div class="missao-budget">
+              <label for="missaoBudget">Orçamento máx./item:</label>
+              <input type="range" id="missaoBudget" min="30" max="1000" step="10" value="1000">
+              <strong id="missaoBudgetVal">Sem limite</strong>
+            </div>
+            <label class="check" style="margin:0">
+              <input type="checkbox" id="missaoSoPreco" checked>
+              <span>Só com preço definido</span>
+            </label>
+          </div>
+          <div class="missao-results" id="missaoResults"></div>
+          <div class="missao-summary">
+            <p id="missaoSummaryText">Carregando recomendações…</p>
+            <button type="button" class="btn" id="missaoAddAllBtn">🎁 Adicionar seleção ao carrinho</button>
+          </div>
         </div>
       </div>
     </section>
@@ -1327,6 +1395,20 @@
             <input class="field-input" id="km" type="text" inputmode="decimal" placeholder="Ex.: 5" aria-describedby="kmHint kmErro">
             <p class="field-error" id="kmErro" aria-live="polite"></p>
 
+            <div class="frete-meter" aria-label="Faixas de distância do frete">
+              <div class="frete-meter-title">
+                <span>Régua de entrega</span>
+                <span id="freteMeterLabel">Informe a distância</span>
+              </div>
+              <div class="frete-steps">
+                <div class="frete-step">≤3 km<br>R$12</div>
+                <div class="frete-step">3–8<br>km</div>
+                <div class="frete-step">8–15<br>km</div>
+                <div class="frete-step">15–25<br>km</div>
+                <div class="frete-step">&gt;25 km<br>consulta</div>
+              </div>
+            </div>
+
             <label class="check">
               <input id="urgente" type="checkbox">
               <span>⚡ Entrega urgente (+30% no frete)</span>
@@ -1343,6 +1425,14 @@
               <div class="pix-row">
                 <span>Pix: <code id="pixKey">braudock@gmail.com</code></span>
                 <button type="button" class="btn ghost sm" id="btnCopiarPix">Copiar chave Pix</button>
+              </div>
+              <div class="pix-brcode-wrap">
+                <button type="button" class="btn quote sm" id="btnGerarPix">⚡ Gerar Pix Copia e Cola (BR Code)</button>
+                <div class="pix-brcode-box" id="pixBrcodeBox" hidden>
+                  <textarea id="pixBrcodeText" readonly aria-label="Código Pix Copia e Cola gerado"></textarea>
+                  <button type="button" class="btn sm" id="btnCopiarBrcode" style="margin-top:6px">📋 Copiar código BR Code</button>
+                  <small>Pague somente após confirmar estoque e frete final no WhatsApp.</small>
+                </div>
               </div>
             </div>
           </div>
@@ -2293,5 +2383,61 @@
       iniciarCatalogo();
     })();
   </script>
+
+  <div class="compare-tray" id="compareTray" hidden role="region" aria-label="Produtos selecionados para comparação">
+    <div class="compare-thumbs" id="compareThumbs"></div>
+    <button type="button" class="btn sm" id="compareOpenBtn">Comparar (0)</button>
+    <button type="button" class="btn-limpar" id="compareClearBtn" aria-label="Limpar comparação">✕</button>
+  </div>
+
+  <dialog id="reelsModal" closedby="any" aria-label="Showroom em Reels">
+    <div class="reels-shell">
+      <div class="reels-progress" id="reelsProgress" aria-hidden="true"></div>
+      <div class="reels-topbar">
+        <span class="reels-brand">⚡ BRAUDOCK REELS</span>
+        <div class="reels-controls">
+          <button type="button" class="reels-icon-btn" id="reelsMuteBtn" aria-label="Silenciar vídeo">🔊</button>
+          <button type="button" class="reels-icon-btn" id="reelsCloseBtn" aria-label="Fechar Reels">✕</button>
+        </div>
+      </div>
+      <button type="button" class="reels-nav-btn prev" id="reelsPrevBtn" aria-label="Vídeo anterior">‹</button>
+      <video id="reelsVideo" controls playsinline preload="none"></video>
+      <button type="button" class="reels-nav-btn next" id="reelsNextBtn" aria-label="Próximo vídeo">›</button>
+      <div class="reels-overlay">
+        <div class="reels-prod">
+          <img id="reelsThumb" alt="" width="56" height="56">
+          <div>
+            <strong id="reelsName">Produto</strong>
+            <div style="font-size:0.74rem;color:var(--muted)" id="reelsSku"></div>
+            <span id="reelsPrice"></span>
+          </div>
+        </div>
+        <div class="reels-actions">
+          <button type="button" class="btn" id="reelsAddBtn">🛒 Adicionar</button>
+          <a class="btn whats" id="reelsWhatsLink" href="https://wa.me/5511997437637" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="compareModal" closedby="any" aria-labelledby="compareTitle">
+    <div class="lightbox-head">
+      <h1 id="compareTitle">⚖ Comparador lado a lado</h1>
+      <button type="button" class="lightbox-close" id="compareCloseBtn">Fechar</button>
+    </div>
+    <div id="compareBody"></div>
+  </dialog>
+
+  <dialog id="spotlightModal" closedby="any" aria-labelledby="spotLabel">
+    <div class="spot-head">
+      <label for="spotInput" id="spotLabel" class="visually-hidden">Busca rápida em todos os 190 SKUs</label>
+      <span aria-hidden="true">🔍</span>
+      <input id="spotInput" type="search" placeholder="Busque por nome, SKU ou categoria..." autocomplete="off">
+      <button type="button" class="lightbox-close" id="spotCloseBtn">Esc</button>
+    </div>
+    <div class="spot-list" id="spotList"></div>
+  </dialog>
+
+  <script src="./experiencia.js" defer></script>
 </body>
 </html>
