@@ -606,7 +606,8 @@ section[aria-roledescription="carousel"] h2::before,
 #produtos h2::before,
 #kits h2::before,
 section:has(.ba) h2::before,
-#carrinho > .wrap > h2::before,
+#carrinho > .wrap > h2:first-of-type::before,
+#tabela-frete::before,
 #politicas h2::before {
   display: block;
   font-family: var(--font-mono);
@@ -623,8 +624,9 @@ section[aria-roledescription="carousel"] h2::before { content: "02 / GALERIA EM 
 #produtos h2::before { content: "04 / INVENTÁRIO COMPLETO"; }
 #kits h2::before { content: "05 / KITS • 10% OFF"; }
 section:has(.ba) h2::before { content: "06 / PROVA DE CONTRASTE"; }
-#carrinho > .wrap > h2::before { content: "07 / PEDIDO, FRETE & PIX"; }
-#politicas h2::before { content: "08 / DIRETRIZES & GARANTIA"; }
+#carrinho > .wrap > h2:first-of-type::before { content: "07 / PEDIDO & PIX"; }
+#tabela-frete::before { content: "08 / TABELA DE FRETE"; }
+#politicas h2::before { content: "09 / DIRETRIZES & GARANTIA"; }
 
 /* =====================================================================
    7. REELS / STORIES BAR & MODAL
@@ -1027,10 +1029,11 @@ dialog#reelsModal {
   -webkit-text-fill-color: var(--ink-muted);
 }
 
-#grid .card .btn.sm {
-  font-size: 0.69rem;
-  letter-spacing: 0.03em;
-  padding: 10px 10px;
+#grid .card .btn {
+  width: 100%;
+  font-size: 0.74rem;
+  letter-spacing: 0.04em;
+  padding: 11px 12px;
   white-space: nowrap;
 }
 
@@ -1374,5 +1377,104 @@ footer a {
   .hero-stage {
     opacity: 1 !important;
     animation: none !important;
+  }
+}
+
+/* =====================================================================
+   12. AUDIT REMEDIATION POLISH (PR #10)
+   ===================================================================== */
+.grid {
+  align-items: start;
+}
+
+.btn svg,
+.compare-toggle svg,
+.stickybar button svg,
+.stickybar a svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.check.is-disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.frete-meter.is-digital {
+  opacity: 0.6;
+}
+
+.pix-stale-note {
+  margin: 2px 0 0;
+  padding: 8px 10px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--volt);
+  background: rgba(217, 249, 59, 0.09);
+  color: var(--volt);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.4;
+}
+
+.ba,
+.ba img,
+.ba .rotulo {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.politicas summary {
+  justify-content: space-between;
+  gap: 12px;
+  list-style: none;
+}
+
+.politicas summary::-webkit-details-marker {
+  display: none;
+}
+
+.politicas summary::after {
+  content: "+";
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--signal-hot);
+  flex-shrink: 0;
+}
+
+.politicas details[open] summary::after {
+  content: "−";
+  color: var(--volt);
+}
+
+.item .item-unit,
+.item .item-sub {
+  white-space: nowrap;
+}
+
+dialog#lightbox img {
+  height: auto;
+  max-height: 74vh;
+}
+
+footer a {
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .item .item-sep {
+    display: none;
+  }
+  .item .item-unit,
+  .item .item-sub {
+    display: block;
   }
 }

@@ -81,7 +81,7 @@
   }
   if (hdrCartBtn) {
     hdrCartBtn.addEventListener("click", () => {
-      $("#carrinho")?.scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth" });
+      const c = $("#carrinho"); if (c) { c.classList.add("on"); c.scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth" }); }
     });
   }
 
@@ -168,7 +168,7 @@
     reelsName.textContent = p.nome;
     reelsSku.textContent = `${p.sku} • ${p.categoria}`;
     reelsPrice.textContent = p.preco != null ? `${brl(p.preco)} à vista` : "Preço sob consulta";
-    reelsAddBtn.textContent = p.preco != null ? "🛒 Adicionar" : "💬 Cotar";
+    reelsAddBtn.textContent = p.preco != null ? "+ Adicionar" : "Cotar item";
     reelsAddBtn.dataset.sku = p.sku;
     const msg = encodeURIComponent(`Olá, BRAUDOCK STORE! Vi o vídeo de ${p.nome} (${p.sku}) e quero mais informações.`);
     reelsWhatsLink.href = `https://wa.me/${WHATS}?text=${msg}`;
@@ -340,7 +340,7 @@
     if (!currentCombo.length) return;
     currentCombo.forEach((p) => addSkuToCart(p.sku));
     showToast(`✨ ${currentCombo.length} itens da missão adicionados ao carrinho!`);
-    $("#carrinho")?.scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth" });
+    const c = $("#carrinho"); if (c) { c.classList.add("on"); c.scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth" }); }
   });
 
   /* -------------------------------------------------------------------
@@ -365,7 +365,9 @@
       btn.dataset.compareSku = sku;
       const active = compareList.includes(sku);
       btn.setAttribute("aria-pressed", String(active));
-      btn.textContent = active ? "✓ Comparando" : "⚖ Comparar";
+      btn.innerHTML = active
+        ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Comparando`
+        : `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1ZM2 16l3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1ZM7 21h10M12 3v18M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg> Comparar`;
       const extra = card.querySelector(".info-extra");
       if (extra) extra.insertAdjacentElement("beforebegin", btn);
       else card.querySelector(".corpo")?.appendChild(btn);
@@ -376,7 +378,9 @@
     $$(".compare-toggle").forEach((btn) => {
       const active = compareList.includes(btn.dataset.compareSku);
       btn.setAttribute("aria-pressed", String(active));
-      btn.textContent = active ? "✓ Comparando" : "⚖ Comparar";
+      btn.innerHTML = active
+        ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Comparando`
+        : `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1ZM2 16l3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1ZM7 21h10M12 3v18M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg> Comparar`;
     });
     if (!compareTray) return;
     if (!compareList.length) {
@@ -552,14 +556,31 @@
   }
 
   /* -------------------------------------------------------------------
-     8. Live Freight Tier Meter inside Cart
+     8. Live Freight Tier Meter & Digital-Only Cart Sync
      ------------------------------------------------------------------- */
   const kmInput = $("#km");
+  const urgenteInput = $("#urgente");
   const freteSteps = $$(".frete-step");
+  const freteMeter = $(".frete-meter");
   const freteMeterLabel = $("#freteMeterLabel");
+
+  function isDigitalOnlyCart() {
+    return ($("#rFrete")?.textContent || "").trim() === "Não se aplica";
+  }
 
   function updateFreightMeter() {
     if (!freteSteps.length || !kmInput) return;
+    const digitalOnly = isDigitalOnlyCart();
+    if (urgenteInput) {
+      urgenteInput.disabled = digitalOnly;
+      urgenteInput.closest(".check")?.classList.toggle("is-disabled", digitalOnly);
+    }
+    if (freteMeter) freteMeter.classList.toggle("is-digital", digitalOnly);
+    if (digitalOnly) {
+      freteSteps.forEach((el) => el.classList.remove("active"));
+      if (freteMeterLabel) freteMeterLabel.textContent = "Não se aplica (item digital)";
+      return;
+    }
     const raw = String(kmInput.value || "").trim().replace(",", ".");
     const v = /^\d*\.?\d+$/.test(raw) ? parseFloat(raw) : NaN;
     let activeTier = -1;
@@ -582,6 +603,7 @@
 
   /* -------------------------------------------------------------------
      9. Real Client-Side EMVCo Pix BR Code Generator (CRC16-CCITT)
+        + Auto-invalidation on cart/freight changes + safety guards
      ------------------------------------------------------------------- */
   function emvField(id, val) {
     const str = String(val);
@@ -620,20 +642,72 @@
     return payload + crc16ccitt(payload);
   }
 
+  function parseBRL(text) {
+    const m = String(text || "").match(/R\$\s*([\d.]+,\d{2})/);
+    return m ? parseFloat(m[1].replace(/\./g, "").replace(",", ".")) : 0;
+  }
+
   const btnGerarPix = $("#btnGerarPix");
   const pixBrcodeBox = $("#pixBrcodeBox");
   const pixBrcodeText = $("#pixBrcodeText");
+  const pixStaleNote = $("#pixStaleNote");
   const btnCopiarBrcode = $("#btnCopiarBrcode");
+  let lastPixSignature = "";
+
+  function getCartStateForPix() {
+    const qtd = Number($("#qtdCarrinho")?.textContent || "0");
+    const sub = parseBRL($("#rSub")?.textContent);
+    const total = parseBRL($("#rTotal")?.textContent);
+    const hasConsulta = !($("#rowConsulta")?.hidden ?? true);
+    const signature = `${qtd}|${sub.toFixed(2)}|${total.toFixed(2)}|${$("#rFrete")?.textContent || ""}|${hasConsulta}`;
+    return { qtd, sub, total, hasConsulta, signature };
+  }
+
+  function syncPixState() {
+    const st = getCartStateForPix();
+    updateFreightMeter();
+    const canGenerate = st.qtd > 0 && st.sub > 0 && st.total > 0;
+    if (btnGerarPix) {
+      btnGerarPix.disabled = !canGenerate;
+      btnGerarPix.title = canGenerate
+        ? (st.hasConsulta ? "Gera Pix parcial apenas dos itens com preço definido + frete." : "Gera Pix Copia e Cola com o total estimado.")
+        : "Adicione pelo menos um item com preço definido para gerar o Pix.";
+    }
+    if (pixBrcodeBox && !pixBrcodeBox.hidden && st.signature !== lastPixSignature) {
+      pixBrcodeBox.hidden = true;
+      if (pixBrcodeText) pixBrcodeText.value = "";
+      if (pixStaleNote) {
+        pixStaleNote.hidden = !canGenerate;
+        pixStaleNote.textContent = canGenerate
+          ? "Carrinho ou frete alterado — gere um novo Pix BR Code atualizado."
+          : "";
+      }
+    } else if (pixStaleNote && !canGenerate) {
+      pixStaleNote.hidden = true;
+      pixStaleNote.textContent = "";
+    }
+  }
 
   btnGerarPix?.addEventListener("click", () => {
-    const totalRaw = ($("#rTotal")?.textContent || "").match(/R\$\s*([\d.]+,\d{2})/);
-    const valor = totalRaw ? parseFloat(totalRaw[1].replace(/\./g, "").replace(",", ".")) : 0;
+    const st = getCartStateForPix();
+    if (st.qtd <= 0) {
+      showToast("Adicione ao menos um produto antes de gerar o Pix.");
+      return;
+    }
+    if (st.sub <= 0) {
+      showToast("Itens sob consulta precisam de confirmação de preço no WhatsApp antes do Pix.");
+      return;
+    }
     const txMatch = ($("#numSolicitacao")?.textContent || "").match(/BRD-[A-Z0-9-]+/);
     const txid = txMatch ? txMatch[0] : "BRAUDOCK";
-    const code = gerarPixBRCode(valor, txid);
+    const code = gerarPixBRCode(st.total, txid);
     pixBrcodeText.value = code;
     pixBrcodeBox.hidden = false;
-    showToast(valor > 0 ? `⚡ Pix BR Code gerado (${brl(valor)})!` : "⚡ Pix BR Code gerado (valor em aberto).");
+    if (pixStaleNote) { pixStaleNote.hidden = true; pixStaleNote.textContent = ""; }
+    lastPixSignature = st.signature;
+    showToast(st.hasConsulta
+      ? `Pix parcial gerado (${brl(st.total)}) — exclui itens sob consulta.`
+      : `Pix BR Code gerado (${brl(st.total)})!`);
   });
 
   btnCopiarBrcode?.addEventListener("click", async () => {
@@ -645,8 +719,23 @@
       pixBrcodeText.select();
       document.execCommand("copy");
     }
-    showToast("📋 Pix Copia e Cola copiado!");
+    showToast("Pix Copia e Cola copiado!");
   });
+
+  // Watch cart total, subtotal, freight & count so Pix never stays stale
+  ["#rTotal", "#rSub", "#rFrete", "#qtdCarrinho"].forEach((sel) => {
+    const el = $(sel);
+    if (el) {
+      new MutationObserver(syncPixState).observe(el, { childList: true, characterData: true, subtree: true });
+    }
+  });
+  const rowConsultaEl = $("#rowConsulta");
+  if (rowConsultaEl) {
+    new MutationObserver(syncPixState).observe(rowConsultaEl, { attributes: true, attributeFilter: ["hidden"] });
+  }
+  kmInput?.addEventListener("input", syncPixState);
+  urgenteInput?.addEventListener("change", syncPixState);
+  setTimeout(syncPixState, 450);
 
   /* -------------------------------------------------------------------
      Bootstrap from ./produtos.json

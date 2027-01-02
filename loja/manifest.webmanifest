@@ -1,0 +1,19 @@
+{
+  "name": "BRAUDOCK STORE — Catálogo Completo",
+  "short_name": "BRAUDOCK",
+  "description": "Catálogo completo com 190 SKUs, 189 fotos reais, Reels de vídeo, comparador e Pix Copia e Cola.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#08080A",
+  "theme_color": "#08080A",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "./img/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
